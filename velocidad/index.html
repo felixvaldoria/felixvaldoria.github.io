@@ -9,7 +9,7 @@
   body {
     font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
     background: #070a10; color: #eef1f6; min-height: 100vh;
-    padding: 22px 16px 30px; display: flex; flex-direction: column; align-items: center;
+    padding: 10px 12px 12px; display: flex; flex-direction: column; align-items: center;
     overflow-x: hidden; position: relative;
   }
   /* Fondo vivo: manchas de luz que derivan */
@@ -23,60 +23,63 @@
   .polvo { position: fixed; bottom: -12px; border-radius: 50%; background: radial-gradient(circle, #f3c969 0%, rgba(243,201,105,0) 70%); pointer-events: none; z-index: 0; animation: subir linear infinite; }
   @keyframes subir { from { transform: translateY(0); opacity: 0; } 12% { opacity: .85; } to { transform: translateY(-108vh); opacity: 0; } }
   .contenido { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
-  h1 { font-size: 27px; letter-spacing: .5px; text-align: center; }
+  h1 { font-size: 22px; letter-spacing: .5px; text-align: center; }
   h1 .oro {
     background: linear-gradient(100deg, #b97f1e 20%, #ffe9a8 40%, #e8b64c 55%, #fff3c4 70%, #b97f1e 90%);
     background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: brillo 4.5s linear infinite;
   }
   @keyframes brillo { from { background-position: 0% 0; } to { background-position: 220% 0; } }
-  .sub { color: #9aa7ba; font-size: 14px; text-align: center; margin: 6px 0 14px; }
+  .sub { color: #9aa7ba; font-size: 13px; text-align: center; margin: 3px 0 8px; }
   /* Latido en vivo */
   .latido {
     width: 100%; max-width: 430px; background: rgba(255,255,255,.045);
-    border: 1px solid rgba(232,182,76,.22); border-radius: 16px; padding: 10px 14px 6px; margin-bottom: 16px;
+    border: 1px solid rgba(232,182,76,.22); border-radius: 14px; padding: 7px 12px 4px; margin-bottom: 10px;
   }
   .latido .cab { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #c6cfdd; }
   .punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #57d977; margin-right: 6px; animation: pulso 1.6s ease-in-out infinite; vertical-align: 1px; }
   @keyframes pulso { 0%,100% { box-shadow: 0 0 0 0 rgba(87,217,119,.5); } 50% { box-shadow: 0 0 0 6px rgba(87,217,119,0); } }
   #vivoMs { font-weight: 800; color: #fff; font-size: 15px; }
-  #grafico { width: 100%; height: 52px; display: block; margin-top: 4px; }
+  #grafico { width: 100%; height: 32px; display: block; margin-top: 2px; }
   #boton {
     background: linear-gradient(180deg, #f3c969, #d99a26); color: #23180a; border: none; border-radius: 999px;
-    font-size: 21px; font-weight: 800; letter-spacing: 1px; padding: 16px 46px; cursor: pointer;
+    font-size: 18px; font-weight: 800; letter-spacing: 1px; padding: 12px 40px; cursor: pointer;
     box-shadow: 0 6px 24px rgba(217,154,38,.35); animation: anillo 2.4s ease-out infinite;
   }
   @keyframes anillo { 0% { box-shadow: 0 6px 24px rgba(217,154,38,.35), 0 0 0 0 rgba(232,182,76,.45); } 70% { box-shadow: 0 6px 24px rgba(217,154,38,.35), 0 0 0 18px rgba(232,182,76,0); } 100% { box-shadow: 0 6px 24px rgba(217,154,38,.35), 0 0 0 0 rgba(232,182,76,0); } }
   #boton:active { transform: scale(.97); }
   #boton[disabled] { opacity: .6; animation: none; }
   /* Relojes */
-  .relojes { width: 100%; max-width: 430px; margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .relojes { width: 100%; max-width: 430px; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .fila { display: flex; gap: 8px; }
   .reloj {
-    background: rgba(255,255,255,.045); border: 1px solid rgba(232,182,76,.22); border-radius: 18px;
-    padding: 8px 14px 12px; text-align: center;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(232,182,76,.22); border-radius: 16px;
+    padding: 6px 10px 8px; text-align: center; flex: 1; min-width: 0;
   }
-  .reloj .titulo { font-size: 15px; color: #c6cfdd; margin-top: 4px; }
-  .reloj .titulo small { display: block; color: #7e8ca1; font-size: 12px; margin-top: 1px; }
-  .reloj svg { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
-  .reloj .digital { font-size: 34px; font-weight: 800; color: #fff; margin-top: -34px; }
-  .reloj .digital small { font-size: 14px; color: #9aa7ba; font-weight: 600; }
+  .reloj .titulo { font-size: 14.5px; color: #c6cfdd; }
+  .reloj .titulo small { display: block; color: #7e8ca1; font-size: 11px; margin-top: 1px; }
+  .reloj svg { width: 100%; max-width: 218px; height: auto; display: block; margin: 0 auto; }
+  .reloj.mitad svg { max-width: 148px; }
+  .reloj .digital { font-size: 29px; font-weight: 800; color: #fff; margin-top: 1px; line-height: 1.1; }
+  .reloj.mitad .digital { font-size: 21px; }
+  .reloj .digital small { font-size: 13px; color: #9aa7ba; font-weight: 600; }
   .reloj .digital.bueno { color: #57d977; }
   .reloj .digital.medio { color: #e8b64c; }
   .reloj .digital.malo { color: #e05d5d; }
   #donde {
-    margin-top: 16px; font-size: 15px; color: #c6cfdd; text-align: center;
-    background: rgba(255,255,255,.04); border-radius: 12px; padding: 10px 14px;
+    margin-top: 10px; font-size: 13.5px; color: #c6cfdd; text-align: center;
+    background: rgba(255,255,255,.04); border-radius: 12px; padding: 7px 10px;
     max-width: 430px; width: 100%; display: none;
   }
   #donde b { color: #e8b64c; }
-  #pie { margin-top: 18px; color: #66738a; font-size: 12.5px; text-align: center; max-width: 430px; line-height: 1.55; }
+  #pie { margin-top: 10px; color: #66738a; font-size: 11.5px; text-align: center; max-width: 430px; line-height: 1.5; }
 </style>
 </head>
 <body>
   <div class="luz luz1"></div><div class="luz luz2"></div><div class="luz luz3"></div>
   <div class="contenido">
     <h1>⚡ Velocidad <span class="oro">Verdadera</span></h1>
-    <p class="sub">Sin trucos: bytes reales, cronometrados de verdad,<br>contra los servidores de Cloudflare.</p>
+    <p class="sub">Sin trucos: bytes reales contra Cloudflare.</p>
 
     <div class="latido">
       <div class="cab"><span><span class="punto"></span>Tu latencia, respirando en vivo</span><span id="vivoMs">… ms</span></div>
@@ -87,24 +90,26 @@
 
     <div class="relojes">
       <div class="reloj">
+        <div class="titulo">🏓 Latencia<small>lo que tarda en ir y volver — manda en los juegos</small></div>
         <svg id="relojLat" viewBox="0 0 200 118"></svg>
         <div class="digital" id="vLat">—</div>
-        <div class="titulo">🏓 Latencia<small>lo que tarda en ir y volver — manda en los juegos</small></div>
       </div>
-      <div class="reloj">
-        <svg id="relojDes" viewBox="0 0 200 118"></svg>
-        <div class="digital" id="vDes">—</div>
-        <div class="titulo">⬇️ Descarga<small>velocidad bajando datos</small></div>
-      </div>
-      <div class="reloj">
-        <svg id="relojSub" viewBox="0 0 200 118"></svg>
-        <div class="digital" id="vSub">—</div>
-        <div class="titulo">⬆️ Subida<small>velocidad subiendo datos</small></div>
+      <div class="fila">
+        <div class="reloj mitad">
+          <div class="titulo">⬇️ Descarga</div>
+          <svg id="relojDes" viewBox="0 0 200 118"></svg>
+          <div class="digital" id="vDes">—</div>
+        </div>
+        <div class="reloj mitad">
+          <div class="titulo">⬆️ Subida</div>
+          <svg id="relojSub" viewBox="0 0 200 118"></svg>
+          <div class="digital" id="vSub">—</div>
+        </div>
       </div>
     </div>
 
     <div id="donde"></div>
-    <p id="pie">Cada medición mueve datos de verdad y los cronometra: nada de números inventados ni servidores escondidos. La latencia manda en los juegos: menos de 60 ms excelente · 60–120 jugable · más de 120, lag. Mientras esta página está abierta, respira: va midiendo tu latencia cada pocos segundos (gasta unos pocos KB). Si tienes el VPN encendido, todo esto mide el camino CON el VPN — que es como juegas.</p>
+    <p id="pie">Latencia: &lt;60 excelente · 60–120 jugable · &gt;120 lag. La página respira sola (gasta unos pocos KB). Con el VPN encendido, mide el camino CON el VPN.</p>
   </div>
 
 <script>
@@ -158,8 +163,8 @@ function crearReloj(svg, zonas, etiquetas) {
 }
 const ZONAS_VEL = [[0, .45, '#57d977'], [.45, .75, '#e8b64c'], [.75, 1, '#e05d5d']];
 const relojLat = crearReloj($('relojLat'), [[0, .35, '#57d977'], [.35, .62, '#e8b64c'], [.62, 1, '#e05d5d']], [[0, '0'], [.35, '60'], [.55, '120'], [.78, '300'], [1, '1000']]);
-const relojDes = crearReloj($('relojDes'), ZONAS_VEL, [[0, '0'], [.3, '1'], [.5, '5'], [.7, '20'], [.86, '50'], [1, '100']]);
-const relojSub = crearReloj($('relojSub'), ZONAS_VEL, [[0, '0'], [.36, '1'], [.58, '5'], [.78, '20'], [1, '50']]);
+const relojDes = crearReloj($('relojDes'), ZONAS_VEL, [[0, '0'], [.5, '5'], [1, '100']]);
+const relojSub = crearReloj($('relojSub'), ZONAS_VEL, [[0, '0'], [.58, '5'], [1, '50']]);
 
 const fracLat = ms => Math.sqrt(Math.min(Math.max(ms, 0), 1000) / 1000);
 const fracDes = v => Math.log(1 + Math.max(v, 0)) / Math.log(1 + 100);
