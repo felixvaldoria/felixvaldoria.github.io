@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Velocidad Verdadera</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120% 100% at 50% 0%, #1a2233 0%, #0b0f16 60%, #06080c 100%);
+    color: #eef1f6; min-height: 100vh; padding: 22px 16px 30px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  h1 { font-size: 26px; letter-spacing: .5px; text-align: center; }
+  h1 .oro { color: #e8b64c; }
+  .sub { color: #9aa7ba; font-size: 14px; text-align: center; margin: 6px 0 20px; }
+  #boton {
+    background: linear-gradient(180deg, #f3c969, #d99a26);
+    color: #23180a; border: none; border-radius: 999px;
+    font-size: 21px; font-weight: 800; letter-spacing: 1px;
+    padding: 16px 46px; cursor: pointer; box-shadow: 0 6px 24px rgba(217,154,38,.35);
+  }
+  #boton:active { transform: scale(.97); }
+  #boton[disabled] { opacity: .55; box-shadow: none; }
+  .tarjetas { width: 100%; max-width: 430px; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .tarjeta {
+    background: rgba(255,255,255,.045); border: 1px solid rgba(232,182,76,.22);
+    border-radius: 16px; padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .tarjeta .nombre { font-size: 15px; color: #c6cfdd; }
+  .tarjeta .nombre small { display: block; color: #7e8ca1; font-size: 12px; margin-top: 2px; }
+  .tarjeta .valor { font-size: 32px; font-weight: 800; color: #fff; white-space: nowrap; }
+  .tarjeta .valor small { font-size: 14px; color: #9aa7ba; font-weight: 600; }
+  .tarjeta .valor.bueno { color: #57d977; }
+  .tarjeta .valor.medio { color: #e8b64c; }
+  .tarjeta .valor.malo { color: #e05d5d; }
+  #donde {
+    margin-top: 16px; font-size: 15px; color: #c6cfdd; text-align: center;
+    background: rgba(255,255,255,.04); border-radius: 12px; padding: 10px 14px;
+    max-width: 430px; width: 100%; display: none;
+  }
+  #donde b { color: #e8b64c; }
+  #pie { margin-top: 18px; color: #66738a; font-size: 12.5px; text-align: center; max-width: 430px; line-height: 1.55; }
+  #barra { width: 100%; max-width: 430px; height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; margin-top: 18px; overflow: hidden; display: none; }
+  #barraInt { height: 100%; width: 0%; background: linear-gradient(90deg, #d99a26, #f3c969); transition: width .25s; }
+</style>
+</head>
+<body>
+  <h1>⚡ Velocidad <span class="oro">Verdadera</span></h1>
+  <p class="sub">Sin trucos: bytes reales, cronometrados de verdad,<br>contra los servidores de Cloudflare.</p>
+
+  <button id="boton">MEDIR AHORA</button>
+  <div id="barra"><div id="barraInt"></div></div>
+
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <div class="nombre">🏓 Latencia<small>lo que tarda en ir y volver — manda en los juegos</small></div>
+      <div class="valor" id="vLat">—</div>
+    </div>
+    <div class="tarjeta">
+      <div class="nombre">⬇️ Descarga<small>velocidad bajando datos</small></div>
+      <div class="valor" id="vDes">—</div>
+    </div>
+    <div class="tarjeta">
+      <div class="nombre">⬆️ Subida<small>velocidad subiendo datos</small></div>
+      <div class="valor" id="vSub">—</div>
+    </div>
+  </div>
+
+  <div id="donde"></div>
+  <p id="pie">Cada medición mueve datos de verdad y los cronometra: nada de números inventados ni servidores escondidos. La latencia manda en los juegos: menos de 60 ms excelente · 60–120 jugable · más de 120, lag. Si tienes el VPN encendido, esto mide el camino CON el VPN — que es como juegas.</p>
+
+<script>
+const DOWN = 'https://speed.cloudflare.com/__down';
+const UP = 'https://speed.cloudflare.com/__up';
+const $ = id => document.getElementById(id);
+const PAISES = { CU:'Cuba', US:'Estados Unidos', ES:'España', MX:'México', NL:'Países Bajos', JP:'Japón', PL:'Polonia', RO:'Rumanía', DE:'Alemania', FR:'Francia', GB:'Reino Unido', CA:'Canadá', BR:'Brasil', CL:'Chile', CO:'Colombia', AR:'Argentina', PE:'Perú', IT:'Italia', CH:'Suiza', SE:'Suecia' };
+let datosUsados = 0;
+
+function fmtMbps(x) { return x >= 100 ? Math.round(x) : x.toFixed(1); }
+function claseLat(ms) { return ms < 60 ? 'bueno' : (ms <= 120 ? 'medio' : 'malo'); }
+
+async function latencia() {
+  try { await fetch(DOWN + '?bytes=0&r=' + Math.random(), { cache: 'no-store' }); } catch (e) {}
+  const tiempos = [];
+  let meta = null;
+  for (let i = 0; i < 10; i++) {
+    const t0 = performance.now();
+    const r = await fetch(DOWN + '?bytes=0&r=' + Math.random(), { cache: 'no-store' });
+    tiempos.push(performance.now() - t0);
+    if (!meta) meta = {
+      colo: r.headers.get('cf-meta-colo'),
+      pais: r.headers.get('cf-meta-country'),
+      ciudad: r.headers.get('cf-meta-city')
+    };
+    await new Promise(res => setTimeout(res, 90));
+  }
+  let jitter = 0;
+  for (let i = 1; i < tiempos.length; i++) jitter += Math.abs(tiempos[i] - tiempos[i - 1]);
+  jitter = jitter / (tiempos.length - 1);
+  const orden = [...tiempos].sort((a, b) => a - b);
+  return { ms: orden[Math.floor(orden.length / 2)], jitter, meta };
+}
+
+async function descarga() {
+  const resp = await fetch(DOWN + '?bytes=25000000&r=' + Math.random(), { cache: 'no-store' });
+  const lector = resp.body.getReader();
+  let bytes = 0;
+  const t0 = performance.now();
+  for (;;) {
+    const { done, value } = await lector.read();
+    if (done) break;
+    bytes += value.length;
+    const segs = (performance.now() - t0) / 1000;
+    if (segs > 0.3) $('vDes').innerHTML = fmtMbps(bytes * 8 / segs / 1e6) + ' <small>Mbps</small>';
+    if (segs >= 9) { try { await lector.cancel(); } catch (e) {} break; }
+  }
+  const segs = (performance.now() - t0) / 1000;
+  datosUsados += bytes;
+  return bytes * 8 / segs / 1e6;
+}
+
+function subida() {
+  return new Promise(resolve => {
+    const tam = 5000000;
+    const datos = new Uint8Array(tam);
+    const baldosa = new Uint8Array(65536);
+    crypto.getRandomValues(baldosa);
+    for (let i = 0; i < tam; i += 65536) datos.set(baldosa.subarray(0, Math.min(65536, tam - i)), i);
+    const xhr = new XMLHttpRequest();
+    const muestras = [];
+    const t0 = performance.now();
+    xhr.open('POST', UP);
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    xhr.upload.onprogress = e => {
+      const ahora = performance.now();
+      muestras.push({ b: e.loaded, t: ahora });
+      const base = muestras[0];
+      if (ahora - base.t > 300) $('vSub').innerHTML = fmtMbps((e.loaded - base.b) * 8 / ((ahora - base.t) / 1000) / 1e6) + ' <small>Mbps</small>';
+      if (ahora - t0 > 9000) xhr.abort();
+    };
+    const fin = () => {
+      const ultima = muestras[muestras.length - 1] || { b: 0, t: t0 };
+      let base = muestras[0] || { b: 0, t: t0 };
+      for (const m of muestras) { if (m.t - t0 >= 400) { base = m; break; } }
+      const segs = Math.max((ultima.t - base.t) / 1000, 0.01);
+      datosUsados += ultima.b;
+      resolve((ultima.b - base.b) * 8 / segs / 1e6);
+    };
+    xhr.onload = fin; xhr.onerror = fin; xhr.onabort = fin;
+    xhr.send(datos);
+  });
+}
+
+async function medir() {
+  const b = $('boton');
+  b.disabled = true; b.textContent = 'MIDIENDO…';
+  $('barra').style.display = 'block';
+  const barra = $('barraInt');
+  datosUsados = 0;
+  try {
+    barra.style.width = '12%';
+    const lat = await latencia();
+    const v = $('vLat');
+    v.innerHTML = Math.round(lat.ms) + ' <small>ms</small>';
+    v.className = 'valor ' + claseLat(lat.ms);
+    v.title = 'variación ±' + Math.round(lat.jitter) + ' ms';
+    if (lat.meta && (lat.meta.ciudad || lat.meta.pais)) {
+      let ciudad = '';
+      try { ciudad = decodeURIComponent(lat.meta.ciudad || ''); } catch (e) { ciudad = lat.meta.ciudad || ''; }
+      const pais = PAISES[lat.meta.pais] || lat.meta.pais || '';
+      $('donde').style.display = 'block';
+      $('donde').innerHTML = '🌎 El servidor te está viendo desde: <b>' + (ciudad ? ciudad + ', ' : '') + pais + '</b>' +
+        (lat.meta.colo ? ' <span style="color:#7e8ca1">(borde ' + lat.meta.colo + ')</span>' : '');
+    }
+    barra.style.width = '38%';
+    const des = await descarga();
+    $('vDes').innerHTML = fmtMbps(des) + ' <small>Mbps</small>';
+    barra.style.width = '70%';
+    const sub = await subida();
+    $('vSub').innerHTML = fmtMbps(sub) + ' <small>Mbps</small>';
+    barra.style.width = '100%';
+    b.textContent = 'MEDIR OTRA VEZ';
+    $('pie').innerHTML = '✅ Medición terminada. Datos usados en esta prueba: <b>' + (datosUsados / 1e6).toFixed(1) + ' MB</b>. Latencia con variación de ±' + Math.round(lat.jitter) + ' ms. Si tienes el VPN encendido, esto midió el camino CON el VPN — que es como juegas.';
+  } catch (e) {
+    b.textContent = 'REINTENTAR';
+    $('pie').innerHTML = '❌ La medición falló — puede que el servidor no se alcance desde tu conexión ahora mismo (sin VPN, algunos caminos están bloqueados). Prueba con el VPN encendido o inténtalo de nuevo.';
+  }
+  b.disabled = false;
+  setTimeout(() => { $('barra').style.display = 'none'; $('barraInt').style.width = '0%'; }, 600);
+}
+
+$('boton').addEventListener('click', medir);
+</script>
+</body>
+</html>
