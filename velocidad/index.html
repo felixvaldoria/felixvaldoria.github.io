@@ -305,19 +305,30 @@ function subida() {
   });
 }
 async function dondeEstoy() {
+  let loc = null, colo = null, ciudad = '';
   try {
     const r = await fetch('https://speed.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' });
     const txt = await r.text();
-    const loc = (txt.match(/^loc=(.+)$/m) || [])[1];
-    const colo = (txt.match(/^colo=(.+)$/m) || [])[1];
-    if (loc) {
-      const pais = PAISES[loc] || loc;
-      const ciudad = COLOS[colo] || '';
-      $('donde').style.display = 'block';
-      $('donde').innerHTML = '🌎 El servidor te está viendo desde: <b>' + (ciudad ? ciudad + ', ' : '') + pais + '</b>' +
-        (colo && !ciudad ? ' <span style="color:#7e8ca1">(borde ' + colo + ')</span>' : '');
-    }
+    loc = (txt.match(/^loc=(.+)$/m) || [])[1];
+    colo = (txt.match(/^colo=(.+)$/m) || [])[1];
   } catch (e) {}
+  if (!loc) {
+    try {
+      const r = await fetch(DOWN + '?bytes=100000&r=' + Math.random(), { cache: 'no-store' });
+      await r.arrayBuffer();
+      loc = r.headers.get('cf-meta-country');
+      colo = r.headers.get('cf-meta-colo');
+      ciudad = r.headers.get('cf-meta-city') || '';
+      if (ciudad) { try { ciudad = decodeURIComponent(ciudad); } catch (e) {} }
+    } catch (e) {}
+  }
+  if (loc) {
+    const pais = PAISES[loc] || loc;
+    if (!ciudad) ciudad = COLOS[colo] || '';
+    $('donde').style.display = 'block';
+    $('donde').innerHTML = '🌎 El servidor te está viendo desde: <b>' + (ciudad ? ciudad + ', ' : '') + pais + '</b>' +
+      (colo && !ciudad ? ' <span style="color:#7e8ca1">(borde ' + colo + ')</span>' : '');
+  }
 }
 function claseLat(ms) { return ms < 60 ? 'bueno' : (ms <= 120 ? 'medio' : 'malo'); }
 
