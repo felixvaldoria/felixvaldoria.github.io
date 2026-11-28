@@ -77,6 +77,23 @@ const DOWN = 'https://speed.cloudflare.com/__down';
 const UP = 'https://speed.cloudflare.com/__up';
 const $ = id => document.getElementById(id);
 const PAISES = { CU:'Cuba', US:'Estados Unidos', ES:'España', MX:'México', NL:'Países Bajos', JP:'Japón', PL:'Polonia', RO:'Rumanía', DE:'Alemania', FR:'Francia', GB:'Reino Unido', CA:'Canadá', BR:'Brasil', CL:'Chile', CO:'Colombia', AR:'Argentina', PE:'Perú', IT:'Italia', CH:'Suiza', SE:'Suecia' };
+const COLOS = { MIA:'Miami', ORD:'Chicago', EWR:'Newark', DFW:'Dallas', LAX:'Los Ángeles', ATL:'Atlanta', IAD:'Washington', SEA:'Seattle', SJC:'San José', DEN:'Denver', BOS:'Boston', PHX:'Phoenix', LAS:'Las Vegas', IAH:'Houston', TPA:'Tampa', MCO:'Orlando', CLT:'Charlotte', MSP:'Minneapolis', SLC:'Salt Lake City', PDX:'Portland', SAN:'San Diego', MSY:'Nueva Orleans', AUS:'Austin', BNA:'Nashville', STL:'San Luis', JAX:'Jacksonville', MAD:'Madrid', BCN:'Barcelona', LHR:'Londres', CDG:'París', FRA:'Fráncfort', AMS:'Ámsterdam', NRT:'Tokio', GRU:'São Paulo', SCL:'Santiago', BOG:'Bogotá', MEX:'Ciudad de México', LIM:'Lima', EZE:'Buenos Aires', PTY:'Panamá', SJO:'San José', SDQ:'Santo Domingo', SJU:'San Juan', YYZ:'Toronto', YVR:'Vancouver', SYD:'Sídney', SIN:'Singapur', HKG:'Hong Kong', ICN:'Seúl', DEL:'Delhi', BOM:'Bombay', JNB:'Johannesburgo', DUB:'Dublín', ZRH:'Zúrich', VIE:'Viena', WAW:'Varsovia', OTP:'Bucarest', PRG:'Praga', BUD:'Budapest', ARN:'Estocolmo', CPH:'Copenhague', OSL:'Oslo', HEL:'Helsinki', LIS:'Lisboa', ATH:'Atenas', IST:'Estambul', DXB:'Dubái', DOH:'Doha' };
+
+async function dondeEstoy() {
+  try {
+    const r = await fetch('https://speed.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' });
+    const txt = await r.text();
+    const loc = (txt.match(/^loc=(.+)$/m) || [])[1];
+    const colo = (txt.match(/^colo=(.+)$/m) || [])[1];
+    if (loc) {
+      const pais = PAISES[loc] || loc;
+      const ciudad = COLOS[colo] || '';
+      $('donde').style.display = 'block';
+      $('donde').innerHTML = '🌎 El servidor te está viendo desde: <b>' + (ciudad ? ciudad + ', ' : '') + pais + '</b>' +
+        (colo && !ciudad ? ' <span style="color:#7e8ca1">(borde ' + colo + ')</span>' : '');
+    }
+  } catch (e) {}
+}
 let datosUsados = 0;
 
 function fmtMbps(x) { return x >= 100 ? Math.round(x) : x.toFixed(1); }
@@ -132,6 +149,7 @@ function subida() {
     const xhr = new XMLHttpRequest();
     const muestras = [];
     const t0 = performance.now();
+    let completo = false;
     xhr.open('POST', UP);
     xhr.setRequestHeader('Content-Type', 'application/octet-stream');
     xhr.upload.onprogress = e => {
@@ -142,14 +160,20 @@ function subida() {
       if (ahora - t0 > 9000) xhr.abort();
     };
     const fin = () => {
-      const ultima = muestras[muestras.length - 1] || { b: 0, t: t0 };
-      let base = muestras[0] || { b: 0, t: t0 };
+      const tFin = performance.now();
+      const enviados = completo ? tam : (muestras.length ? muestras[muestras.length - 1].b : 0);
+      let base = { b: 0, t: t0 };
       for (const m of muestras) { if (m.t - t0 >= 400) { base = m; break; } }
-      const segs = Math.max((ultima.t - base.t) / 1000, 0.01);
-      datosUsados += ultima.b;
-      resolve((ultima.b - base.b) * 8 / segs / 1e6);
+      let ultB = enviados, ultT = tFin;
+      const ultimaMuestra = muestras[muestras.length - 1];
+      if (!completo && ultimaMuestra) { ultB = ultimaMuestra.b; ultT = ultimaMuestra.t; }
+      if (ultB - base.b <= 0) { base = { b: 0, t: t0 }; }
+      const segs = Math.max((ultT - base.t) / 1000, 0.01);
+      datosUsados += enviados;
+      resolve((ultB - base.b) * 8 / segs / 1e6);
     };
-    xhr.onload = fin; xhr.onerror = fin; xhr.onabort = fin;
+    xhr.onload = () => { completo = true; fin(); };
+    xhr.onerror = fin; xhr.onabort = fin;
     xhr.send(datos);
   });
 }
@@ -161,20 +185,14 @@ async function medir() {
   const barra = $('barraInt');
   datosUsados = 0;
   try {
-    barra.style.width = '12%';
+    barra.style.width = '8%';
+    dondeEstoy();
+    barra.style.width = '14%';
     const lat = await latencia();
     const v = $('vLat');
     v.innerHTML = Math.round(lat.ms) + ' <small>ms</small>';
     v.className = 'valor ' + claseLat(lat.ms);
     v.title = 'variación ±' + Math.round(lat.jitter) + ' ms';
-    if (lat.meta && (lat.meta.ciudad || lat.meta.pais)) {
-      let ciudad = '';
-      try { ciudad = decodeURIComponent(lat.meta.ciudad || ''); } catch (e) { ciudad = lat.meta.ciudad || ''; }
-      const pais = PAISES[lat.meta.pais] || lat.meta.pais || '';
-      $('donde').style.display = 'block';
-      $('donde').innerHTML = '🌎 El servidor te está viendo desde: <b>' + (ciudad ? ciudad + ', ' : '') + pais + '</b>' +
-        (lat.meta.colo ? ' <span style="color:#7e8ca1">(borde ' + lat.meta.colo + ')</span>' : '');
-    }
     barra.style.width = '38%';
     const des = await descarga();
     $('vDes').innerHTML = fmtMbps(des) + ' <small>Mbps</small>';
