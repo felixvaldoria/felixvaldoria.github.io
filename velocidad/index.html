@@ -8,34 +8,61 @@
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: radial-gradient(120% 100% at 50% 0%, #1a2233 0%, #0b0f16 60%, #06080c 100%);
-    color: #eef1f6; min-height: 100vh; padding: 22px 16px 30px;
-    display: flex; flex-direction: column; align-items: center;
+    background: #070a10; color: #eef1f6; min-height: 100vh;
+    padding: 22px 16px 30px; display: flex; flex-direction: column; align-items: center;
+    overflow-x: hidden; position: relative;
   }
-  h1 { font-size: 26px; letter-spacing: .5px; text-align: center; }
-  h1 .oro { color: #e8b64c; }
-  .sub { color: #9aa7ba; font-size: 14px; text-align: center; margin: 6px 0 20px; }
+  /* Fondo vivo: manchas de luz que derivan */
+  .luz { position: fixed; border-radius: 50%; filter: blur(70px); opacity: .5; pointer-events: none; z-index: 0; }
+  .luz1 { width: 340px; height: 340px; background: #8a5a12; top: -120px; left: -100px; animation: deriva1 17s ease-in-out infinite alternate; }
+  .luz2 { width: 300px; height: 300px; background: #12365e; bottom: -110px; right: -90px; animation: deriva2 21s ease-in-out infinite alternate; }
+  .luz3 { width: 200px; height: 200px; background: #3d2a6e; top: 42%; left: 55%; animation: deriva1 26s ease-in-out infinite alternate-reverse; }
+  @keyframes deriva1 { from { transform: translate(0,0) scale(1); } to { transform: translate(70px,50px) scale(1.15); } }
+  @keyframes deriva2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-60px,-45px) scale(.95); } }
+  /* Polvo dorado que sube */
+  .polvo { position: fixed; bottom: -12px; border-radius: 50%; background: radial-gradient(circle, #f3c969 0%, rgba(243,201,105,0) 70%); pointer-events: none; z-index: 0; animation: subir linear infinite; }
+  @keyframes subir { from { transform: translateY(0); opacity: 0; } 12% { opacity: .85; } to { transform: translateY(-108vh); opacity: 0; } }
+  .contenido { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+  h1 { font-size: 27px; letter-spacing: .5px; text-align: center; }
+  h1 .oro {
+    background: linear-gradient(100deg, #b97f1e 20%, #ffe9a8 40%, #e8b64c 55%, #fff3c4 70%, #b97f1e 90%);
+    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: brillo 4.5s linear infinite;
+  }
+  @keyframes brillo { from { background-position: 0% 0; } to { background-position: 220% 0; } }
+  .sub { color: #9aa7ba; font-size: 14px; text-align: center; margin: 6px 0 14px; }
+  /* Latido en vivo */
+  .latido {
+    width: 100%; max-width: 430px; background: rgba(255,255,255,.045);
+    border: 1px solid rgba(232,182,76,.22); border-radius: 16px; padding: 10px 14px 6px; margin-bottom: 16px;
+  }
+  .latido .cab { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #c6cfdd; }
+  .punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #57d977; margin-right: 6px; animation: pulso 1.6s ease-in-out infinite; vertical-align: 1px; }
+  @keyframes pulso { 0%,100% { box-shadow: 0 0 0 0 rgba(87,217,119,.5); } 50% { box-shadow: 0 0 0 6px rgba(87,217,119,0); } }
+  #vivoMs { font-weight: 800; color: #fff; font-size: 15px; }
+  #grafico { width: 100%; height: 52px; display: block; margin-top: 4px; }
   #boton {
-    background: linear-gradient(180deg, #f3c969, #d99a26);
-    color: #23180a; border: none; border-radius: 999px;
-    font-size: 21px; font-weight: 800; letter-spacing: 1px;
-    padding: 16px 46px; cursor: pointer; box-shadow: 0 6px 24px rgba(217,154,38,.35);
+    background: linear-gradient(180deg, #f3c969, #d99a26); color: #23180a; border: none; border-radius: 999px;
+    font-size: 21px; font-weight: 800; letter-spacing: 1px; padding: 16px 46px; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(217,154,38,.35); animation: anillo 2.4s ease-out infinite;
   }
+  @keyframes anillo { 0% { box-shadow: 0 6px 24px rgba(217,154,38,.35), 0 0 0 0 rgba(232,182,76,.45); } 70% { box-shadow: 0 6px 24px rgba(217,154,38,.35), 0 0 0 18px rgba(232,182,76,0); } 100% { box-shadow: 0 6px 24px rgba(217,154,38,.35), 0 0 0 0 rgba(232,182,76,0); } }
   #boton:active { transform: scale(.97); }
-  #boton[disabled] { opacity: .55; box-shadow: none; }
-  .tarjetas { width: 100%; max-width: 430px; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
-  .tarjeta {
-    background: rgba(255,255,255,.045); border: 1px solid rgba(232,182,76,.22);
-    border-radius: 16px; padding: 14px 18px;
-    display: flex; align-items: center; justify-content: space-between;
+  #boton[disabled] { opacity: .6; animation: none; }
+  /* Relojes */
+  .relojes { width: 100%; max-width: 430px; margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .reloj {
+    background: rgba(255,255,255,.045); border: 1px solid rgba(232,182,76,.22); border-radius: 18px;
+    padding: 8px 14px 12px; text-align: center;
   }
-  .tarjeta .nombre { font-size: 15px; color: #c6cfdd; }
-  .tarjeta .nombre small { display: block; color: #7e8ca1; font-size: 12px; margin-top: 2px; }
-  .tarjeta .valor { font-size: 32px; font-weight: 800; color: #fff; white-space: nowrap; }
-  .tarjeta .valor small { font-size: 14px; color: #9aa7ba; font-weight: 600; }
-  .tarjeta .valor.bueno { color: #57d977; }
-  .tarjeta .valor.medio { color: #e8b64c; }
-  .tarjeta .valor.malo { color: #e05d5d; }
+  .reloj .titulo { font-size: 15px; color: #c6cfdd; margin-top: 4px; }
+  .reloj .titulo small { display: block; color: #7e8ca1; font-size: 12px; margin-top: 1px; }
+  .reloj svg { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+  .reloj .digital { font-size: 34px; font-weight: 800; color: #fff; margin-top: -34px; }
+  .reloj .digital small { font-size: 14px; color: #9aa7ba; font-weight: 600; }
+  .reloj .digital.bueno { color: #57d977; }
+  .reloj .digital.medio { color: #e8b64c; }
+  .reloj .digital.malo { color: #e05d5d; }
   #donde {
     margin-top: 16px; font-size: 15px; color: #c6cfdd; text-align: center;
     background: rgba(255,255,255,.04); border-radius: 12px; padding: 10px 14px;
@@ -43,34 +70,42 @@
   }
   #donde b { color: #e8b64c; }
   #pie { margin-top: 18px; color: #66738a; font-size: 12.5px; text-align: center; max-width: 430px; line-height: 1.55; }
-  #barra { width: 100%; max-width: 430px; height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; margin-top: 18px; overflow: hidden; display: none; }
-  #barraInt { height: 100%; width: 0%; background: linear-gradient(90deg, #d99a26, #f3c969); transition: width .25s; }
 </style>
 </head>
 <body>
-  <h1>⚡ Velocidad <span class="oro">Verdadera</span></h1>
-  <p class="sub">Sin trucos: bytes reales, cronometrados de verdad,<br>contra los servidores de Cloudflare.</p>
+  <div class="luz luz1"></div><div class="luz luz2"></div><div class="luz luz3"></div>
+  <div class="contenido">
+    <h1>⚡ Velocidad <span class="oro">Verdadera</span></h1>
+    <p class="sub">Sin trucos: bytes reales, cronometrados de verdad,<br>contra los servidores de Cloudflare.</p>
 
-  <button id="boton">MEDIR AHORA</button>
-  <div id="barra"><div id="barraInt"></div></div>
+    <div class="latido">
+      <div class="cab"><span><span class="punto"></span>Tu latencia, respirando en vivo</span><span id="vivoMs">… ms</span></div>
+      <canvas id="grafico"></canvas>
+    </div>
 
-  <div class="tarjetas">
-    <div class="tarjeta">
-      <div class="nombre">🏓 Latencia<small>lo que tarda en ir y volver — manda en los juegos</small></div>
-      <div class="valor" id="vLat">—</div>
+    <button id="boton">MEDIR AHORA</button>
+
+    <div class="relojes">
+      <div class="reloj">
+        <svg id="relojLat" viewBox="0 0 200 118"></svg>
+        <div class="digital" id="vLat">—</div>
+        <div class="titulo">🏓 Latencia<small>lo que tarda en ir y volver — manda en los juegos</small></div>
+      </div>
+      <div class="reloj">
+        <svg id="relojDes" viewBox="0 0 200 118"></svg>
+        <div class="digital" id="vDes">—</div>
+        <div class="titulo">⬇️ Descarga<small>velocidad bajando datos</small></div>
+      </div>
+      <div class="reloj">
+        <svg id="relojSub" viewBox="0 0 200 118"></svg>
+        <div class="digital" id="vSub">—</div>
+        <div class="titulo">⬆️ Subida<small>velocidad subiendo datos</small></div>
+      </div>
     </div>
-    <div class="tarjeta">
-      <div class="nombre">⬇️ Descarga<small>velocidad bajando datos</small></div>
-      <div class="valor" id="vDes">—</div>
-    </div>
-    <div class="tarjeta">
-      <div class="nombre">⬆️ Subida<small>velocidad subiendo datos</small></div>
-      <div class="valor" id="vSub">—</div>
-    </div>
+
+    <div id="donde"></div>
+    <p id="pie">Cada medición mueve datos de verdad y los cronometra: nada de números inventados ni servidores escondidos. La latencia manda en los juegos: menos de 60 ms excelente · 60–120 jugable · más de 120, lag. Mientras esta página está abierta, respira: va midiendo tu latencia cada pocos segundos (gasta unos pocos KB). Si tienes el VPN encendido, todo esto mide el camino CON el VPN — que es como juegas.</p>
   </div>
-
-  <div id="donde"></div>
-  <p id="pie">Cada medición mueve datos de verdad y los cronometra: nada de números inventados ni servidores escondidos. La latencia manda en los juegos: menos de 60 ms excelente · 60–120 jugable · más de 120, lag. Si tienes el VPN encendido, esto mide el camino CON el VPN — que es como juegas.</p>
 
 <script>
 const DOWN = 'https://speed.cloudflare.com/__down';
@@ -78,49 +113,137 @@ const UP = 'https://speed.cloudflare.com/__up';
 const $ = id => document.getElementById(id);
 const PAISES = { CU:'Cuba', US:'Estados Unidos', ES:'España', MX:'México', NL:'Países Bajos', JP:'Japón', PL:'Polonia', RO:'Rumanía', DE:'Alemania', FR:'Francia', GB:'Reino Unido', CA:'Canadá', BR:'Brasil', CL:'Chile', CO:'Colombia', AR:'Argentina', PE:'Perú', IT:'Italia', CH:'Suiza', SE:'Suecia' };
 const COLOS = { MIA:'Miami', ORD:'Chicago', EWR:'Newark', DFW:'Dallas', LAX:'Los Ángeles', ATL:'Atlanta', IAD:'Washington', SEA:'Seattle', SJC:'San José', DEN:'Denver', BOS:'Boston', PHX:'Phoenix', LAS:'Las Vegas', IAH:'Houston', TPA:'Tampa', MCO:'Orlando', CLT:'Charlotte', MSP:'Minneapolis', SLC:'Salt Lake City', PDX:'Portland', SAN:'San Diego', MSY:'Nueva Orleans', AUS:'Austin', BNA:'Nashville', STL:'San Luis', JAX:'Jacksonville', MAD:'Madrid', BCN:'Barcelona', LHR:'Londres', CDG:'París', FRA:'Fráncfort', AMS:'Ámsterdam', NRT:'Tokio', GRU:'São Paulo', SCL:'Santiago', BOG:'Bogotá', MEX:'Ciudad de México', LIM:'Lima', EZE:'Buenos Aires', PTY:'Panamá', SJO:'San José', SDQ:'Santo Domingo', SJU:'San Juan', YYZ:'Toronto', YVR:'Vancouver', SYD:'Sídney', SIN:'Singapur', HKG:'Hong Kong', ICN:'Seúl', DEL:'Delhi', BOM:'Bombay', JNB:'Johannesburgo', DUB:'Dublín', ZRH:'Zúrich', VIE:'Viena', WAW:'Varsovia', OTP:'Bucarest', PRG:'Praga', BUD:'Budapest', ARN:'Estocolmo', CPH:'Copenhague', OSL:'Oslo', HEL:'Helsinki', LIS:'Lisboa', ATH:'Atenas', IST:'Estambul', DXB:'Dubái', DOH:'Doha' };
-
-async function dondeEstoy() {
-  try {
-    const r = await fetch('https://speed.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' });
-    const txt = await r.text();
-    const loc = (txt.match(/^loc=(.+)$/m) || [])[1];
-    const colo = (txt.match(/^colo=(.+)$/m) || [])[1];
-    if (loc) {
-      const pais = PAISES[loc] || loc;
-      const ciudad = COLOS[colo] || '';
-      $('donde').style.display = 'block';
-      $('donde').innerHTML = '🌎 El servidor te está viendo desde: <b>' + (ciudad ? ciudad + ', ' : '') + pais + '</b>' +
-        (colo && !ciudad ? ' <span style="color:#7e8ca1">(borde ' + colo + ')</span>' : '');
-    }
-  } catch (e) {}
-}
 let datosUsados = 0;
+let midiendo = false;
 
+/* ---------- Polvo dorado ---------- */
+for (let i = 0; i < 14; i++) {
+  const p = document.createElement('div');
+  p.className = 'polvo';
+  const t = 5 + Math.random() * 9;
+  p.style.width = p.style.height = t + 'px';
+  p.style.left = (Math.random() * 100) + 'vw';
+  p.style.animationDuration = (11 + Math.random() * 16) + 's';
+  p.style.animationDelay = (-Math.random() * 24) + 's';
+  document.body.appendChild(p);
+}
+
+/* ---------- Relojes (SVG) ---------- */
+function punto(cx, cy, r, frac) {
+  const a = Math.PI * (1 - frac);
+  return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+}
+function arco(cx, cy, r, f0, f1) {
+  const [x0, y0] = punto(cx, cy, r, f0), [x1, y1] = punto(cx, cy, r, f1);
+  return 'M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
+}
+function crearReloj(svg, zonas, etiquetas) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const cx = 100, cy = 104, r = 82;
+  let s = '';
+  s += '<path d="' + arco(cx, cy, r, 0, 1) + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11" stroke-linecap="round"/>';
+  for (const z of zonas) s += '<path d="' + arco(cx, cy, r, z[0], z[1]) + '" fill="none" stroke="' + z[2] + '" stroke-width="11" opacity=".75"/>';
+  for (let i = 0; i <= 10; i++) {
+    const f = i / 10, [x0, y0] = punto(cx, cy, r - 11, f), [x1, y1] = punto(cx, cy, r - (i % 5 === 0 ? 20 : 16), f);
+    s += '<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="rgba(255,255,255,.4)" stroke-width="' + (i % 5 === 0 ? 2 : 1) + '"/>';
+  }
+  for (const e of etiquetas) {
+    const [x, y] = punto(cx, cy, r - 30, e[0]);
+    s += '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="#7e8ca1" font-size="10" text-anchor="middle">' + e[1] + '</text>';
+  }
+  s += '<g class="aguja"><polygon points="' + cx + ',' + (cy - 62) + ' ' + (cx - 4.5) + ',' + cy + ' ' + (cx + 4.5) + ',' + cy + '" fill="#f3c969" stroke="#8a5a12" stroke-width=".6"/></g>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="7.5" fill="#1a2233" stroke="#e8b64c" stroke-width="2"/>';
+  svg.innerHTML = s;
+  return { aguja: svg.querySelector('.aguja'), cx, cy, actual: 0, meta: 0, numActual: 0, numMeta: 0 };
+}
+const ZONAS_VEL = [[0, .45, '#57d977'], [.45, .75, '#e8b64c'], [.75, 1, '#e05d5d']];
+const relojLat = crearReloj($('relojLat'), [[0, .35, '#57d977'], [.35, .62, '#e8b64c'], [.62, 1, '#e05d5d']], [[0, '0'], [.35, '60'], [.55, '120'], [.78, '300'], [1, '1000']]);
+const relojDes = crearReloj($('relojDes'), ZONAS_VEL, [[0, '0'], [.3, '1'], [.5, '5'], [.7, '20'], [.86, '50'], [1, '100']]);
+const relojSub = crearReloj($('relojSub'), ZONAS_VEL, [[0, '0'], [.36, '1'], [.58, '5'], [.78, '20'], [1, '50']]);
+
+const fracLat = ms => Math.sqrt(Math.min(Math.max(ms, 0), 1000) / 1000);
+const fracDes = v => Math.log(1 + Math.max(v, 0)) / Math.log(1 + 100);
+const fracSub = v => Math.log(1 + Math.max(v, 0)) / Math.log(1 + 50);
 function fmtMbps(x) { return x >= 100 ? Math.round(x) : x.toFixed(1); }
-function claseLat(ms) { return ms < 60 ? 'bueno' : (ms <= 120 ? 'medio' : 'malo'); }
 
+function animar() {
+  for (const [reloj, el, fmt] of [
+    [relojLat, $('vLat'), v => Math.round(v) + ' <small>ms</small>'],
+    [relojDes, $('vDes'), v => fmtMbps(v) + ' <small>Mbps</small>'],
+    [relojSub, $('vSub'), v => fmtMbps(v) + ' <small>Mbps</small>']
+  ]) {
+    reloj.actual += (reloj.meta - reloj.actual) * 0.075;
+    if (Math.abs(reloj.meta - reloj.actual) < 0.0005) reloj.actual = reloj.meta;
+    reloj.aguja.setAttribute('transform', 'rotate(' + (-90 + reloj.actual * 180).toFixed(2) + ' ' + reloj.cx + ' ' + reloj.cy + ')');
+    reloj.numActual += (reloj.numMeta - reloj.numActual) * 0.12;
+    if (Math.abs(reloj.numMeta - reloj.numActual) < 0.05) reloj.numActual = reloj.numMeta;
+    if (el.dataset.activo === '1') el.innerHTML = fmt(Math.max(reloj.numActual, 0));
+  }
+  requestAnimationFrame(animar);
+}
+requestAnimationFrame(animar);
+
+/* ---------- Gráfico en vivo ---------- */
+const muestrasGraf = [];
+function dibujarGrafico() {
+  const c = $('grafico');
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth, H = c.clientHeight;
+  if (c.width !== W * dpr) { c.width = W * dpr; c.height = H * dpr; }
+  const g = c.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  if (muestrasGraf.length < 2) {
+    g.strokeStyle = 'rgba(232,182,76,.25)'; g.beginPath(); g.moveTo(0, H - 8); g.lineTo(W, H - 8); g.stroke();
+    return;
+  }
+  const max = Math.max(300, ...muestrasGraf) * 1.15;
+  const paso = W / 39;
+  g.beginPath();
+  muestrasGraf.forEach((v, i) => {
+    const x = W - (muestrasGraf.length - 1 - i) * paso;
+    const y = H - 4 - (Math.min(v, max) / max) * (H - 12);
+    i === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+  });
+  g.strokeStyle = '#e8b64c'; g.lineWidth = 2; g.stroke();
+  g.lineTo(W, H); g.lineTo(W - (muestrasGraf.length - 1) * paso, H); g.closePath();
+  const grad = g.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, 'rgba(232,182,76,.35)'); grad.addColorStop(1, 'rgba(232,182,76,0)');
+  g.fillStyle = grad; g.fill();
+  const ult = muestrasGraf[muestrasGraf.length - 1];
+  const yU = H - 4 - (Math.min(ult, max) / max) * (H - 12);
+  g.beginPath(); g.arc(W - 2, yU, 3.2, 0, Math.PI * 2); g.fillStyle = '#f3c969'; g.fill();
+}
+function empujarMuestra(ms) {
+  muestrasGraf.push(ms);
+  if (muestrasGraf.length > 40) muestrasGraf.shift();
+  $('vivoMs').textContent = Math.round(ms) + ' ms';
+  dibujarGrafico();
+}
+window.addEventListener('resize', dibujarGrafico);
+
+/* ---------- Medición (la de verdad) ---------- */
+async function pingUna() {
+  const t0 = performance.now();
+  await fetch(DOWN + '?bytes=0&r=' + Math.random(), { cache: 'no-store' });
+  return performance.now() - t0;
+}
 async function latencia() {
-  try { await fetch(DOWN + '?bytes=0&r=' + Math.random(), { cache: 'no-store' }); } catch (e) {}
+  try { await pingUna(); } catch (e) {}
   const tiempos = [];
-  let meta = null;
   for (let i = 0; i < 10; i++) {
-    const t0 = performance.now();
-    const r = await fetch(DOWN + '?bytes=0&r=' + Math.random(), { cache: 'no-store' });
-    tiempos.push(performance.now() - t0);
-    if (!meta) meta = {
-      colo: r.headers.get('cf-meta-colo'),
-      pais: r.headers.get('cf-meta-country'),
-      ciudad: r.headers.get('cf-meta-city')
-    };
+    const ms = await pingUna();
+    tiempos.push(ms);
+    empujarMuestra(ms);
+    relojLat.meta = fracLat(ms); relojLat.numMeta = ms;
     await new Promise(res => setTimeout(res, 90));
   }
   let jitter = 0;
   for (let i = 1; i < tiempos.length; i++) jitter += Math.abs(tiempos[i] - tiempos[i - 1]);
   jitter = jitter / (tiempos.length - 1);
   const orden = [...tiempos].sort((a, b) => a - b);
-  return { ms: orden[Math.floor(orden.length / 2)], jitter, meta };
+  return { ms: orden[Math.floor(orden.length / 2)], jitter };
 }
-
 async function descarga() {
   const resp = await fetch(DOWN + '?bytes=25000000&r=' + Math.random(), { cache: 'no-store' });
   const lector = resp.body.getReader();
@@ -131,14 +254,13 @@ async function descarga() {
     if (done) break;
     bytes += value.length;
     const segs = (performance.now() - t0) / 1000;
-    if (segs > 0.3) $('vDes').innerHTML = fmtMbps(bytes * 8 / segs / 1e6) + ' <small>Mbps</small>';
+    if (segs > 0.3) { const v = bytes * 8 / segs / 1e6; relojDes.meta = fracDes(v); relojDes.numMeta = v; }
     if (segs >= 9) { try { await lector.cancel(); } catch (e) {} break; }
   }
   const segs = (performance.now() - t0) / 1000;
   datosUsados += bytes;
   return bytes * 8 / segs / 1e6;
 }
-
 function subida() {
   return new Promise(resolve => {
     const tam = 5000000;
@@ -156,7 +278,7 @@ function subida() {
       const ahora = performance.now();
       muestras.push({ b: e.loaded, t: ahora });
       const base = muestras[0];
-      if (ahora - base.t > 300) $('vSub').innerHTML = fmtMbps((e.loaded - base.b) * 8 / ((ahora - base.t) / 1000) / 1e6) + ' <small>Mbps</small>';
+      if (ahora - base.t > 300) { const v = (e.loaded - base.b) * 8 / ((ahora - base.t) / 1000) / 1e6; relojSub.meta = fracSub(v); relojSub.numMeta = v; }
       if (ahora - t0 > 9000) xhr.abort();
     };
     const fin = () => {
@@ -177,29 +299,38 @@ function subida() {
     xhr.send(datos);
   });
 }
+async function dondeEstoy() {
+  try {
+    const r = await fetch('https://speed.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' });
+    const txt = await r.text();
+    const loc = (txt.match(/^loc=(.+)$/m) || [])[1];
+    const colo = (txt.match(/^colo=(.+)$/m) || [])[1];
+    if (loc) {
+      const pais = PAISES[loc] || loc;
+      const ciudad = COLOS[colo] || '';
+      $('donde').style.display = 'block';
+      $('donde').innerHTML = '🌎 El servidor te está viendo desde: <b>' + (ciudad ? ciudad + ', ' : '') + pais + '</b>' +
+        (colo && !ciudad ? ' <span style="color:#7e8ca1">(borde ' + colo + ')</span>' : '');
+    }
+  } catch (e) {}
+}
+function claseLat(ms) { return ms < 60 ? 'bueno' : (ms <= 120 ? 'medio' : 'malo'); }
 
 async function medir() {
   const b = $('boton');
+  midiendo = true;
   b.disabled = true; b.textContent = 'MIDIENDO…';
-  $('barra').style.display = 'block';
-  const barra = $('barraInt');
   datosUsados = 0;
+  for (const id of ['vLat', 'vDes', 'vSub']) { $(id).dataset.activo = '1'; $(id).className = 'digital'; }
   try {
-    barra.style.width = '8%';
     dondeEstoy();
-    barra.style.width = '14%';
     const lat = await latencia();
-    const v = $('vLat');
-    v.innerHTML = Math.round(lat.ms) + ' <small>ms</small>';
-    v.className = 'valor ' + claseLat(lat.ms);
-    v.title = 'variación ±' + Math.round(lat.jitter) + ' ms';
-    barra.style.width = '38%';
+    relojLat.meta = fracLat(lat.ms); relojLat.numMeta = lat.ms;
+    $('vLat').className = 'digital ' + claseLat(lat.ms);
     const des = await descarga();
-    $('vDes').innerHTML = fmtMbps(des) + ' <small>Mbps</small>';
-    barra.style.width = '70%';
+    relojDes.meta = fracDes(des); relojDes.numMeta = des;
     const sub = await subida();
-    $('vSub').innerHTML = fmtMbps(sub) + ' <small>Mbps</small>';
-    barra.style.width = '100%';
+    relojSub.meta = fracSub(sub); relojSub.numMeta = sub;
     b.textContent = 'MEDIR OTRA VEZ';
     $('pie').innerHTML = '✅ Medición terminada. Datos usados en esta prueba: <b>' + (datosUsados / 1e6).toFixed(1) + ' MB</b>. Latencia con variación de ±' + Math.round(lat.jitter) + ' ms. Si tienes el VPN encendido, esto midió el camino CON el VPN — que es como juegas.';
   } catch (e) {
@@ -207,10 +338,25 @@ async function medir() {
     $('pie').innerHTML = '❌ La medición falló — puede que el servidor no se alcance desde tu conexión ahora mismo (sin VPN, algunos caminos están bloqueados). Prueba con el VPN encendido o inténtalo de nuevo.';
   }
   b.disabled = false;
-  setTimeout(() => { $('barra').style.display = 'none'; $('barraInt').style.width = '0%'; }, 600);
+  midiendo = false;
 }
-
 $('boton').addEventListener('click', medir);
+
+/* ---------- Latido: la página respira sola ---------- */
+(async function latido() {
+  dondeEstoy();
+  for (;;) {
+    if (!midiendo) {
+      try {
+        const ms = await pingUna();
+        empujarMuestra(ms);
+        if ($('vLat').dataset.activo !== '1') { relojLat.meta = fracLat(ms); relojLat.numMeta = ms; $('vLat').dataset.activo = '1'; $('vLat').className = 'digital ' + claseLat(ms); }
+      } catch (e) {}
+    }
+    await new Promise(res => setTimeout(res, 2600));
+  }
+})();
+dibujarGrafico();
 </script>
 </body>
 </html>
