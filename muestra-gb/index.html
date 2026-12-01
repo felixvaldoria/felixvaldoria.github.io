@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestra GB — Game Boy</title>
+<style>
+  body { background:#191926; color:#eee; font-family: system-ui, sans-serif;
+         text-align:center; margin:0; padding:14px; }
+  #game { max-width:480px; margin:10px auto; }
+  p { font-size:15px; line-height:1.55; }
+  h2 { margin: 6px 0 2px; }
+</style>
+</head>
+<body>
+<h2>Muestra GB</h2>
+<p>Un jueguito de Game Boy hecho en casa.<br>
+Pulsa <b>START</b> y camina con la cruceta.<br>
+En el teléfono los botones salen en la pantalla.</p>
+<div id="game"></div>
+<script>
+  EJS_player = '#game';
+  EJS_core = 'gb';
+  EJS_gameUrl = 'muestra.gb';
+  EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+  EJS_startOnLoaded = true;
+</script>
+<script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
