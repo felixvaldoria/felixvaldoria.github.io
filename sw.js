@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-14-v9';
+const VERSION = 'juegos-2026-12-14-v10';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // Los juegos (PBP/ZIP) nunca se guardan: descarga siempre fresca y sin
   // llenar el teléfono. Lo mismo para audio y vídeo.
-  if (/\.(pbp|zip|mp3|mp4)$/i.test(url.pathname)) return;
+  if (/\.(pbp|zip|gz|mp3|mp4)$/i.test(url.pathname)) return;
 
   const esPagina = req.mode === 'navigate' ||
     url.pathname === '/' || url.pathname.endsWith('/') ||
