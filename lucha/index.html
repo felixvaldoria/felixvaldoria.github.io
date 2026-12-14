@@ -1,48 +1,45 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STEEL & SHADOW — Felix</title><meta name="description" content="Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos."><meta property="og:title" content="STEEL & SHADOW — Felix"><meta property="og:description" content="Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos.">
-<meta property="og:image" content="https://felixvaldoria.github.io/lucha/entrega-portada.jpg"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e8eaed}a{color:#8ab4f8;text-decoration:none}
-.top{position:sticky;top:0;background:#171a21ee;backdrop-filter:blur(8px);padding:12px 16px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #262b36;z-index:5}
-.top b{font-size:18px}.top span{color:#9aa0a6;font-size:13px}main{max-width:860px;margin:auto;padding:16px}
-.card{background:#171a21;border:1px solid #262b36;border-radius:20px;padding:18px;margin:0 0 16px}
-.head{display:flex;gap:16px;align-items:center}.icon{width:84px;height:84px;border-radius:20px;object-fit:cover;flex:0 0 auto}
-h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 10px}.autor{color:#8ab4f8;margin:3px 0}.sub{color:#9aa0a6;font-size:14px}
-.stats{display:flex;gap:0;margin:16px 0;text-align:center}.stats div{flex:1;border-right:1px solid #2b303c;padding:0 6px}.stats div:last-child{border:0}
-.stats b{display:block;font-size:17px}.stats span{font-size:12px;color:#9aa0a6}.stars{color:#fbbc04;letter-spacing:2px}
-.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}.shots img{width:78%;max-width:420px;border-radius:14px;scroll-snap-align:start}
+<meta property="og:image" content="https://felixvaldoria.github.io/lucha/entrega-portada.jpg"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#1f1f1f}a{color:#0b57d0;text-decoration:none}
+.top{position:sticky;top:0;background:#fffffff2;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e3e3;z-index:5}
+.top b{font-size:17px;white-space:nowrap}.top span{color:#01875f;font-size:13px;font-weight:700;white-space:nowrap}main{max-width:860px;margin:auto;padding:14px}
+.card{background:#fff;border-bottom:1px solid #e3e3e3;padding:18px 2px 22px;margin:0 0 8px}
+.head{display:flex;gap:16px;align-items:center;min-width:0}.icon{width:84px;height:84px;border-radius:20px;object-fit:cover;flex:0 0 auto;box-shadow:0 1px 5px #0003}
+h1{font-size:26px;margin:0;line-height:1.12}h2{font-size:19px;margin:0 0 10px}.autor{color:#01875f;font-weight:700;margin:3px 0}.sub{color:#5f6368;font-size:14px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 14px;text-align:center}.stats div{min-width:0;border-right:1px solid #e3e3e3;padding:0 4px}.stats div:last-child{border:0}
+.stats b{display:block;font-size:16px;line-height:1.25;white-space:nowrap}.stats span{display:block;font-size:11px;color:#5f6368;margin-top:2px;white-space:nowrap}.stars{color:#f9ab00}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.shots img{width:78%;max-width:420px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#f1f3f4}
 @media(min-width:640px){.shots img{width:46%}}
-.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.dev button{background:#20242e;color:#e8eaed;border:1px solid #343a47;border-radius:999px;padding:11px 4px;font:inherit;font-weight:700;cursor:pointer}
-.dev button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
-.dl{display:block;text-align:center;background:#0b57d0;color:#fff;font-weight:800;border-radius:999px;padding:14px;margin-top:10px}
-.dl[aria-disabled=true]{background:#2b303c;color:#9aa0a6;pointer-events:none}.nota{color:#9aa0a6;font-size:13px}
-.review{border-top:1px solid #262b36;padding:12px 0}.review b{font-size:14px}.review p{margin:5px 0;color:#cfd3da}
-.rate button{background:none;border:0;color:#5f6368;font-size:30px;cursor:pointer;padding:2px}.rate button.on{color:#fbbc04}
-.tag{display:inline-block;background:#20242e;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px;color:#cfd3da}
-footer{color:#9aa0a6;font-size:12px;text-align:center;padding:20px}.form input,.form textarea{width:100%;background:#20242e;border:1px solid #343a47;border-radius:12px;color:#e8eaed;padding:12px;font:inherit;margin:6px 0}
-.form textarea{min-height:84px}.form button.send{background:#0b57d0;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
-.dlprog{display:flex;gap:14px;align-items:center;background:#20242e;border:1px solid #343a47;border-radius:16px;padding:14px;margin-top:10px}
-.dlprog[hidden]{display:none}.ring{--p:0;width:72px;height:72px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#34a853 calc(var(--p)*1%),#343a47 0);position:relative}
-.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#171a21}.ring span{position:relative;font-weight:800;font-size:17px}
-.dlmeta{flex:1;min-width:0}.dlmeta b{display:block;margin-bottom:8px}.bar{height:8px;background:#343a47;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#34a853;border-radius:99px;transition:width .15s}
-.dlmb{display:block;color:#9aa0a6;font-size:13px;margin-top:7px}.dlcancel{background:none;border:1px solid #5f6368;color:#e8eaed;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
-.dl.busy{background:#2b303c;color:#9aa0a6;pointer-events:none}.dev button:disabled{opacity:.55}
-.pend{opacity:.75;border:1px dashed #343a47;border-radius:12px;padding:10px;margin:8px 0}
-img{max-width:100%}p,.nota,.review,.review p,.review b{overflow-wrap:break-word}.review b{overflow-wrap:anywhere}
-.stats b{line-height:1.25;overflow-wrap:anywhere}.dlmeta b,.dlmb{overflow-wrap:break-word}
-@media(max-width:560px){main{padding:12px}.card{padding:15px}.top{flex-wrap:wrap;gap:4px 10px;padding:11px 14px}.top b{font-size:16px}.top span{font-size:12px}
-.head{gap:12px}.icon{width:68px;height:68px;border-radius:16px}h1{font-size:22px;line-height:1.12;overflow-wrap:break-word}.sub{font-size:13px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}.stats div{border:0;padding:0 4px;min-width:0}.stats b{font-size:16px}.stars{letter-spacing:0}
-.dev{gap:6px}.dev button{padding:10px 2px;font-size:14px}.dl{padding:13px 8px;overflow-wrap:break-word}
-.dlprog{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px 12px;padding:12px}.ring{width:62px;height:62px}.ring span{font-size:15px}
-.dlcancel{grid-column:1/-1;justify-self:end;padding:7px 12px}.rate button{font-size:27px}}
-</style></head><body>
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.dev button{background:#f1f3f4;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;padding:11px 4px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.dev button[aria-pressed=true]{background:#01875f;border-color:#01875f;color:#fff}
+.dl{display:block;text-align:center;background:#01875f;color:#fff;font-weight:800;border-radius:999px;padding:14px;margin-top:10px;white-space:nowrap}
+.dl[aria-disabled=true]{background:#e8eaed;color:#80868b;pointer-events:none}.nota{color:#5f6368;font-size:13px;line-height:1.45}
+.review{border-top:1px solid #e3e3e3;padding:12px 0}.review b{font-size:14px}.review p{margin:5px 0;color:#3c4043}
+.rate button{background:none;border:0;color:#dadce0;font-size:32px;cursor:pointer;padding:2px}.rate button.on{color:#f9ab00}
+.tag{display:inline-block;background:#f1f3f4;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px;color:#3c4043}
+footer{color:#5f6368;font-size:12px;text-align:center;padding:20px;line-height:1.5}.form input,.form textarea{width:100%;background:#fff;border:1px solid #dadce0;border-radius:12px;color:#1f1f1f;padding:12px;font:inherit;margin:6px 0}
+.form textarea{min-height:84px}.form button.send{background:#01875f;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
+.dlprog{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:12px;align-items:center;background:#f8f9fa;border:1px solid #e3e3e3;border-radius:16px;padding:14px;margin-top:10px}
+.dlprog[hidden]{display:none}.ring{--p:0;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#01875f calc(var(--p)*1%),#e8eaed 0);position:relative}
+.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}.ring span{position:relative;font-weight:800;font-size:16px}
+.dlmeta{min-width:0}.dlmeta b{display:block;margin-bottom:8px;white-space:nowrap}.bar{height:8px;background:#e8eaed;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#01875f;border-radius:99px;transition:width .15s}
+.dlmb{display:block;color:#5f6368;font-size:13px;margin-top:7px;white-space:nowrap}.dlcancel{background:#fff;border:1px solid #dadce0;color:#1f1f1f;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.dl.busy{background:#e8eaed;color:#80868b;pointer-events:none}.dev button:disabled{opacity:.55}
+.pend{opacity:.8;border:1px dashed #dadce0;border-radius:12px;padding:10px;margin:8px 0}
+img{max-width:100%}p,.nota,.review,.review p{overflow-wrap:break-word}.review b{overflow-wrap:anywhere}
+@media(max-width:560px){main{padding:10px 14px}.card{padding:16px 0 20px}.top{padding:11px 14px}.top b{font-size:15px}.top span{font-size:12px}
+.head{gap:12px}.icon{width:68px;height:68px;border-radius:16px}h1{font-size:22px}.sub{font-size:13px}
+.stats b{font-size:15px}.dev{gap:6px}.dev button{padding:10px 2px;font-size:14px}.dl{padding:13px 8px}
+.dlprog{grid-template-columns:62px minmax(0,1fr);gap:10px 12px;padding:12px}.ring{width:62px;height:62px}.ring span{font-size:15px}
+.dlcancel{grid-column:1/-1;justify-self:end;padding:7px 12px}.rate button{font-size:30px}}</style></head><body>
 <header class="top"><b>🎮 Juegos de Felix y Arlen</b><span>Descargar y jugar</span><a href="../" style="margin-left:auto">Inicio</a></header><main><section class="card" data-juego="steel-and-shadow" data-pbp="SteelAndShadow.PBP" data-zip="steel-and-shadow.zip" data-pbp-peso="11,39 MB" data-zip-peso="4,27 MB" data-pbp-bytes="11392364" data-zip-bytes="4272592">
-<div class="head"><img class="icon" src="entrega-portada.jpg" alt="Icono de STEEL & SHADOW"><div><h1>STEEL & SHADOW</h1><p class="autor">Felix</p><p class="sub">Lucha · Gratis · PPSSPP</p></div></div>
-<div class="stats"><div><b class="stars">★★★★★</b><span>Estrellas</span></div><div><b class="contador">0</b><span>Descargas</span></div><div><b>Versión 1.1</b><span>Versión</span></div><div><b>11,39 MB</b><span>Tamaño</span></div></div>
-<div class="shots"><img loading="lazy" src="entrega-fases-selector.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-tutorial-combos.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-remate-freya.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-moonfury.jpg" alt="Captura de STEEL & SHADOW"> </div><p>Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos.</p><p><span class="tag">5 héroes</span><span class="tag">Combos con lógica</span><span class="tag">Historia por fases</span><span class="tag">Tutorial</span><span class="tag">Remates</span></p>
+<div class="head"><img class="icon" decoding="async" src="entrega-portada-web.webp" alt="Icono de STEEL & SHADOW"><div><h1>STEEL & SHADOW</h1><p class="autor">Felix</p><p class="sub">Lucha · Gratis · PPSSPP</p></div></div>
+<div class="stats"><div><b class="stars">★ —</b><span>Sin reseñas</span></div><div><b class="contador">0</b><span>Descargas</span></div><div><b>1.1</b><span>Versión</span></div><div><b>11,39 MB</b><span>Tamaño</span></div></div>
+<div class="shots"><img loading="lazy" decoding="async" src="entrega-fases-selector-web.webp" alt="Captura de STEEL & SHADOW"> <img loading="lazy" decoding="async" src="entrega-tutorial-combos-web.webp" alt="Captura de STEEL & SHADOW"> <img loading="lazy" decoding="async" src="entrega-remate-freya-web.webp" alt="Captura de STEEL & SHADOW"> <img loading="lazy" decoding="async" src="entrega-moonfury-web.webp" alt="Captura de STEEL & SHADOW"> </div><p>Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos.</p><p><span class="tag">5 héroes</span><span class="tag">Combos con lógica</span><span class="tag">Historia por fases</span><span class="tag">Tutorial</span><span class="tag">Remates</span></p>
 <p class="nota">Próxima actualización en <b class="cuenta">--:--:--</b> (a las <span class="hora">--:--</span>, hora de Cuba). Si ya tienes la 1.1, no necesitas descargar otra vez.</p>
 <p><b>¿Qué dispositivo usas?</b> Elige uno para descargar:</p>
 <div class="dev"><button data-dev="iphone" aria-pressed="false">📱 iPhone</button><button data-dev="android" aria-pressed="false">🤖 Android</button><button data-dev="psp" aria-pressed="false">🎮 PSP</button></div>
-<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><div class="dlprog" hidden role="status" aria-live="polite"><div class="ring"><span class="pct">0%</span></div><div class="dlmeta"><b class="dlstate">Descargando…</b><div class="bar"><i></i></div><span class="dlmb">0,00 MB de 0,00 MB</span></div><button class="dlcancel" type="button">Cancelar</button></div><p class="nota nota-dl"></p>
+<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><div class="dlprog" hidden role="status" aria-live="polite"><div class="ring"><span class="pct">0%</span></div><div class="dlmeta"><b class="dlstate">Descargando…</b><div class="bar"><i></i></div><span class="dlmb">Preparando…</span></div><button class="dlcancel" type="button">Cancelar</button></div><p class="nota nota-dl"></p>
 <h2 style="margin-top:20px">Reseñas</h2><div class="reviews"></div><form class="form"><input name="nombre" maxlength="40" placeholder="Tu nombre (opcional)"><textarea name="texto" maxlength="600" placeholder="¿Qué te parece el juego? ¿Qué está mal?"></textarea><button class="send" type="submit">Enviar reseña</button><p class="nota">Elige tus estrellas abajo y envía. Se guarda en tu dispositivo y se abre GitHub para mandarla; al aprobarla se publica para todos.</p></form><p><b>Valora este juego</b></p><div class="rate"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div><p class="nota tu-rate"></p>
 <p class="nota">Lo nuevo de la 1.1 — Novedad grande: tutorial progresivo de combos. Antes: historia por fases, selector versus, cinemáticas y corrección de rendimiento en Android.</p><p class="nota">Android flojo: PPSSPP a resolución 1x y frameskip en Auto.</p></section>
 <footer>Contador: cuenta cada toque en Descargar; si el servicio público no responde, muestra las descargas de este dispositivo. Sin cifras inventadas.<br><a href="/valdoria.html">VALDORIA (en pausa)</a></footer></main><script>function cuenta(){var n=new Date(),h=new Date(n.toLocaleString('en-US',{timeZone:'America/Havana'}));var nx=new Date(h);nx.setMinutes(0,0,0);nx.setHours(h.getHours()+(h.getHours()%2?1:2));var d=Math.max(0,nx-h);var s=Math.floor(d/1000);var t=[s/3600,s/60%60,s%60].map(function(x){return String(Math.floor(x)).padStart(2,'0')}).join(':');
@@ -50,8 +47,8 @@ document.querySelectorAll('.cuenta').forEach(function(e){e.textContent=t});docum
 cuenta();setInterval(cuenta,1000);
 document.querySelectorAll('[data-juego]').forEach(function(c){var j=c.dataset.juego,dl=c.querySelector('.dl'),nota=c.querySelector('.nota-dl');
 var cnt=c.querySelector('.contador'),local=+(localStorage.getItem('dl-'+j)||0);
-function show(v,src){if(cnt)cnt.textContent=v+' · '+src} show(local,'en este dispositivo');
-fetch('https://abacus.jasoncameron.dev/info/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){});
+function show(v){if(cnt)cnt.textContent=v} show(local);
+fetch('https://abacus.jasoncameron.dev/info/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value)}).catch(function(){});
 c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.querySelectorAll('[data-dev]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var d=b.dataset.dev;selDev=d;
 dl.href=d==='iphone'?c.dataset.pbp:c.dataset.zip;dl.removeAttribute('aria-disabled');
 dl.textContent='Descargar · '+(d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso);
@@ -63,8 +60,8 @@ function setBusy(v){busy=v;dl.classList.toggle('busy',v);c.querySelectorAll('[da
 cancel.onclick=function(){if(ctrl)ctrl.abort()};
 dl.onclick=function(e){if(!dl.href||dl.getAttribute('aria-disabled')==='true'||busy)return;
 if(!window.fetch||!window.ReadableStream||!window.Blob||!window.URL||!URL.createObjectURL)return; // descarga directa antigua
-e.preventDefault();local++;localStorage.setItem('dl-'+j,local);show(local,'en este dispositivo');
-fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){});
+e.preventDefault();local++;localStorage.setItem('dl-'+j,local);show(local);
+fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value)}).catch(function(){});
 var url=dl.href,name=decodeURIComponent(url.split('/').pop().split('?')[0]),label=dl.textContent,expected=+(selDev==='iphone'?c.dataset.pbpBytes:c.dataset.zipBytes)||0;
 prog.hidden=false;cancel.hidden=false;state.textContent='Descargando…';paint(0,expected);setBusy(true);dl.textContent='Descargando…';
 ctrl=window.AbortController?new AbortController():null;
