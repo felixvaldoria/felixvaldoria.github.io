@@ -468,7 +468,7 @@ else fallo('No se pudo bajar el parche','La conexión falló durante la descarga
 }});
 </script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
-window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=15',{updateViaCache:'none'}).then(function(reg){
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=16',{updateViaCache:'none'}).then(function(reg){
 reg.update();setInterval(function(){reg.update()},3600000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
 }).catch(function(){})})}</script><script>function actualizarPagina(){var b=document.getElementById('btn-actualizar');if(b){b.disabled=true;b.textContent='Actualizando…'}var hecho=false;function recargar(){if(hecho)return;hecho=true;var u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}setTimeout(recargar,4000);var tareas=[];if('caches' in window)tareas.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if('serviceWorker' in navigator)tareas.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));Promise.all(tareas).then(recargar).catch(recargar)}</script></body></html>

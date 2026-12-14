@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-14-v15';
+const VERSION = 'juegos-2026-12-14-v16';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
@@ -8,7 +8,7 @@ const PRECACHE = [
   '/lucha/',
   '/aether-core/',
   '/reviews.json',
-  '/lucha/entrega-portada-web.webp',
+  '/lucha/entrega-portada-web.webp','/lucha/entrega-mp-pelea-host-web.webp','/lucha/entrega-dialogo-afilado-web.webp','/lucha/entrega-destellos-kenney-web.webp','/lucha/entrega-mp-host-web.webp',
   '/lucha/entrega-cine-video-freya-web.webp',
   '/lucha/entrega-escenario-fragua-web.webp',
   '/lucha/entrega-escenario-dojo-web.webp',
