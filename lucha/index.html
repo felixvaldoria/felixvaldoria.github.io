@@ -108,10 +108,10 @@ nota.textContent='Tienes la última versión en este dispositivo. Ábrelo con PP
 else if(est==='actualizar-parche'){dl.textContent='Actualizar a '+c.dataset.hasta+' · solo '+c.dataset.parchePeso;
 nota.textContent='Tienes la '+c.dataset.desde+'. Toca Actualizar y elige tu archivo .PBP viejo una sola vez: la página baja solo el parche de '+c.dataset.parchePeso+' y crea el juego '+c.dataset.hasta+'.'}
 else if(est==='actualizar-completo'){dl.textContent='Actualizar a '+c.dataset.hasta+' · '+peso;
-nota.textContent='Tu versión guardada es anterior a la '+c.dataset.desde+', así que esta vez baja el juego completo. La próxima actualización será solo parche.'}
+nota.textContent='Tu versión guardada es anterior a la '+c.dataset.desde+', así que esta vez baja el juego completo. La próxima actualización será solo parche.'+(d==='iphone'?' Es descarga directa de Safari: puedes minimizar y sigue bajando.':'')}
 else{dl.textContent=(d==='iphone'?'Descargar directo · ':'Descargar · ')+peso;
-nota.textContent=d==='iphone'?'En iPhone la descarga es directa: Safari muestra su propio progreso. Ábrelo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}
-if(barBtn)barBtn.hidden=!(d==='iphone'&&(est==='nuevo'||est==='actualizar-completo'));
+nota.textContent=d==='iphone'?'En iPhone la descarga es directa de Safari: puedes minimizar la página o salir a otra app y sigue descargando; el progreso va en la flecha ↓ de Safari. Al terminar, ábrelo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}
+if(barBtn)barBtn.hidden=true; // iPhone: solo descarga nativa de Safari, que sigue al minimizar; la barra se pausaba
 if(c._patchRefresh)c._patchRefresh()}
 c._pintarBoton=function(){if(selDev)pintarBoton(selDev)};
 c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.querySelectorAll('[data-dev]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var d=b.dataset.dev;
@@ -129,7 +129,7 @@ dl.onclick=function(e){if(!dl.href||dl.getAttribute('aria-disabled')==='true'||b
 var est=c.dataset.estado||'nuevo',forzar=c.dataset.forzar==='1';c.dataset.forzar='';
 if(est==='ultima'&&!forzar){e.preventDefault();nota.textContent='Ya tienes la '+c.dataset.hasta+' en este dispositivo ✓. Ábrelo con PPSSPP; si lo borraste, toca «Descargar otra vez» abajo.';return}
 if(est==='actualizar-parche'&&!forzar){e.preventDefault();var pb=c.querySelector('.patchbtn');if(pb){c.dataset.parcheDirecto='1';pb.click()}return}
-if(selDev==='iphone'){contarDescarga();guardarVersion(selDev,c.dataset.hasta);nota.textContent='Descarga directa iniciada: mira el progreso de Safari. Al terminar, ábrelo con PPSSPP, sin descomprimir. La página ya recuerda que tienes la '+c.dataset.hasta+'.';setTimeout(function(){pintarBoton(selDev);nota.textContent='Descarga directa iniciada: mira el progreso de Safari. Al terminar, ábrelo con PPSSPP, sin descomprimir.'},800);return} // Safari muestra su progreso
+if(selDev==='iphone'){contarDescarga();guardarVersion(selDev,c.dataset.hasta);nota.textContent='Descarga directa iniciada: puedes minimizar la página o salir a otra app, Safari sigue descargando. El progreso va en la flecha ↓ de Safari. Al terminar, ábrelo con PPSSPP, sin descomprimir.';setTimeout(function(){pintarBoton(selDev);nota.textContent='Descargando con Safari: puedes minimizar, sigue bajando. Progreso en la flecha ↓ de Safari; al terminar ábrelo con PPSSPP.'},800);return} // Safari muestra su progreso
 iniciarBarra(e)};
 if(barBtn)barBtn.onclick=function(e){if(!dl.href||busy)return;iniciarBarra(e)};
 function iniciarBarra(e){if(!window.XMLHttpRequest||!window.Blob||!window.URL||!URL.createObjectURL)return; // descarga directa antigua
@@ -138,26 +138,42 @@ var url=dl.href,name=decodeURIComponent(url.split('/').pop().split('?')[0]),labe
 prog.hidden=false;cancel.hidden=false;state.textContent='Conectando…';paint(0,expected);setBusy(true);dl.textContent='Descargando…';
 nota.innerHTML='Si la barra no avanza, <a href="'+url+'" download="'+name+'">toca aquí para descarga directa</a>.';
 if(prog.scrollIntoView)try{prog.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){prog.scrollIntoView()}
-var lastDone=0,lastAt=Date.now(),stallShown=false;
+var partes=[],recibido=0,intentos=0,canceladoBarra=false;
+cancel.onclick=function(){canceladoBarra=true;if(xhr)xhr.abort()};
+function intentoBarra(){
+var base=recibido,lastDone=base,lastAt=Date.now(),reanudar=false;
 var watchdog=setInterval(function(){if(!busy){clearInterval(watchdog);return}
-if(Date.now()-lastAt>8000&&!stallShown){stallShown=true;state.textContent='Sigue descargando…';
-nota.innerHTML='La conexión va lenta. Espera o <a href="'+url+'" download="'+name+'">usa la descarga directa sin barra</a>.'}},1000);
-xhr=new XMLHttpRequest();xhr.open('GET',url,true);xhr.responseType='blob';
-xhr.onprogress=function(ev){var done=ev.loaded||0,total=expected||ev.total||0;
+if(document.hidden){state.textContent='En pausa al minimizar…';return}
+if(Date.now()-lastAt>12000){clearInterval(watchdog);reanudar=true;state.textContent='Continuando la descarga…';if(xhr)xhr.abort()}},1000);
+function reintentarBarra(){clearInterval(watchdog);xhr=null;intentos++;
+if(canceladoBarra){setBusy(false);dl.textContent=label;cancel.hidden=true;state.textContent='Descarga cancelada';nota.textContent='Puedes tocar Descargar otra vez cuando quieras.';return}
+if(intentos>40){fail();return}
+state.textContent='Continuando desde donde iba…';
+nota.textContent='Se pausó al minimizar o se cortó la conexión: sigue desde '+fmtSize(recibido)+' sin bajar de nuevo lo ya bajado.';
+setTimeout(intentoBarra,document.hidden?3000:1200)}
+xhr=new XMLHttpRequest();xhr.open('GET',url,true);xhr.responseType='arraybuffer';
+if(expected>0)xhr.setRequestHeader('Range','bytes='+recibido+'-'+(Math.min(expected,recibido+262144)-1));else if(recibido>0)xhr.setRequestHeader('Range','bytes='+recibido+'-');
+xhr.onprogress=function(ev){var done=base+(ev.loaded||0),total=expected||0;
 if(done!==lastDone){lastDone=done;lastAt=Date.now()}
-state.textContent='Descargando…';paint(done,total)};
-xhr.onload=function(){clearInterval(watchdog);var blob=xhr.response;
-if(xhr.status<200||xhr.status>=300||!blob){fail();return}
+state.textContent='Descargando…';paint(Math.min(done,total||done),total)};
+xhr.onload=function(){clearInterval(watchdog);var r=xhr.response,st=xhr.status;xhr=null;
+if(st===206&&r){partes.push(r);recibido+=r.byteLength}
+else if(st===200&&r){partes=[r];recibido=r.byteLength}
+else{reintentarBarra();return}
+paint(recibido,expected||recibido);
+if(expected&&recibido<expected){intentoBarra();return}
+var blob=new Blob(partes);
 paint(blob.size,expected||blob.size);state.textContent='¡Descarga completa! Guardando archivo…';cancel.hidden=true;
 var obj=URL.createObjectURL(blob),a=document.createElement('a');a.href=obj;a.download=name;document.body.appendChild(a);a.click();a.remove();
 setTimeout(function(){URL.revokeObjectURL(obj)},120000);guardarVersion(selDev,c.dataset.hasta);pintarBoton(selDev);
-nota.innerHTML='Listo: '+name+' ('+fmtMB(blob.size)+'). Si no se guardó solo, <a href="'+obj+'" download="'+name+'">toca aquí para guardarlo</a>. Ábrelo con PPSSPP; en Android/PSP descomprime y copia la carpeta PSP, sin renombrar nada.';setBusy(false);xhr=null};
-function fail(){clearInterval(watchdog);setBusy(false);dl.textContent=label;cancel.hidden=true;state.textContent='La conexión falló';
+nota.innerHTML='Listo: '+name+' ('+fmtMB(blob.size)+'). Si no se guardó solo, <a href="'+obj+'" download="'+name+'">toca aquí para guardarlo</a>. Ábrelo con PPSSPP; en Android/PSP descomprime y copia la carpeta PSP, sin renombrar nada.';setBusy(false)};
+function fail(){setBusy(false);dl.textContent=label;cancel.hidden=true;state.textContent='La conexión falló';
 nota.innerHTML='No se pudo completar con la barra. <a href="'+url+'" download="'+name+'">Descarga directa</a> o toca Descargar para reintentarlo.';xhr=null}
-xhr.onerror=fail;
-xhr.onabort=function(){clearInterval(watchdog);setBusy(false);dl.textContent=label;cancel.hidden=true;
-state.textContent='Descarga cancelada';nota.textContent='Puedes tocar Descargar otra vez cuando quieras.';xhr=null};
-xhr.send()};
+xhr.onerror=reintentarBarra;
+xhr.onabort=function(){if(reanudar||!canceladoBarra){reintentarBarra()}else{clearInterval(watchdog);xhr=null;setBusy(false);dl.textContent=label;cancel.hidden=true;
+state.textContent='Descarga cancelada';nota.textContent='Puedes tocar Descargar otra vez cuando quieras.'}};
+xhr.send()}
+intentoBarra()};
 try{var devGuardado=localStorage.getItem('dev-'+j);if(devGuardado){var bd=c.querySelector('[data-dev="'+devGuardado+'"]');if(bd)bd.click()}}catch(e){}
 var r=c.querySelector('.rate');if(r){var v=+(localStorage.getItem('rate-'+j)||0);function paint(){r.querySelectorAll('button').forEach(function(b,i){b.className=i<v?'on':''})}paint();
 r.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){v=i+1;localStorage.setItem('rate-'+j,v);paint();c.querySelector('.tu-rate').textContent='Tu valoración: '+v+' de 5'}})}});
@@ -190,7 +206,7 @@ if(est==='ultima')btn.textContent='Descargar otra vez · '+pesoCompleto();
 else if(est==='actualizar-parche')btn.textContent='¿Prefieres el juego completo? · '+pesoCompleto();
 else btn.textContent=textoBtn;
 if(est==='ultima')nota.innerHTML='Ya tienes la <b>'+c.dataset.hasta+'</b> en este dispositivo. No necesitas descargar nada; solo si lo borraste, usa «Descargar otra vez».';
-else if(est==='actualizar-parche')nota.innerHTML='Actualización lista: toca <b>Actualizar</b> arriba y elige tu .PBP '+c.dataset.desde+'. Solo bajarán <b>'+c.dataset.parchePeso+'</b> en vez del juego entero.';
+else if(est==='actualizar-parche')nota.innerHTML='Actualización lista: toca <b>Actualizar</b> arriba y elige tu .PBP '+c.dataset.desde+'. Solo bajarán <b>'+c.dataset.parchePeso+'</b> en vez del juego entero. Si minimizas la página se pausa, y al volver continúa solo desde donde iba, sin gastar datos otra vez.';
 else nota.innerHTML='¿Ya tienes la '+c.dataset.desde+'? Con <b>Solo parche</b> bajas <b>'+c.dataset.parchePeso+'</b> en vez del juego entero. Toca el botón, elige tu archivo <b>.PBP</b> viejo y la página crea el juego '+c.dataset.hasta+' listo para abrir en PPSSPP.'};
 btn.textContent=textoBtn;if(c.dataset.estado)c._patchRefresh();
 var panel=document.createElement('div');
@@ -227,31 +243,72 @@ paso(1,0,'Elige tu archivo viejo','Busca tu juego '+c.dataset.desde+' (.PBP) y t
 input.click();
 };
 input.onchange=function(){var f=input.files&&input.files[0];input.value='';if(!f){paso(1,0,'No elegiste ningún archivo','Toca otra vez «Actualizar» y elige tu .PBP '+c.dataset.desde+'.');return}aplicar(f)};
-cancelar.onclick=function(){if(xhr)xhr.abort()};
+var cancelarParche=false;
+cancelar.onclick=function(){cancelarParche=true;if(xhr)xhr.abort()};
+// El parche bajado (o a medias) se guarda en el teléfono: si minimizas,
+// Safari pausa la página, pero al volver continúa desde el byte exacto
+// (Range) sin gastar datos de nuevo. iOS no deja aplicar el parche en
+// segundo plano: eso sí necesita la página abierta, y se dice claro.
+function idb(){return new Promise(function(res,rej){try{var r=indexedDB.open('juegos-parches',1);r.onupgradeneeded=function(){r.result.createObjectStore('parches')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
+function idbGet(k){return idb().then(function(db){return new Promise(function(res){var q=db.transaction('parches').objectStore('parches').get(k);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
+function idbPut(k,v){return idb().then(function(db){return new Promise(function(res){var q=db.transaction('parches','readwrite').objectStore('parches').put(v,k);q.onsuccess=function(){res()};q.onerror=function(){res()}})}).catch(function(){})}
 function bajarParche(nombreArchivo){
 return new Promise(function(resolve,reject){
-var esperado=+c.dataset.parcheBytes||0,ultimo=0,ultimoAt=Date.now(),avisado=false;
-paso(2,0,'Descargando el parche…','Archivo elegido: '+nombreArchivo+'. Bajando '+c.dataset.parchePeso+' ('+bytes(esperado)+'). No cierres esta página.');
-cancelar.hidden=false;
+var esperado=+c.dataset.parcheBytes||0,clave='parche:'+c.dataset.parche;
+cancelarParche=false;cancelar.hidden=false;
+idbGet(clave).then(function(guardado){
+var partes=[],recibido=0;
+if(guardado&&guardado.total===esperado&&guardado.buf&&guardado.buf.byteLength>0&&guardado.buf.byteLength<=esperado){partes=[guardado.buf];recibido=guardado.buf.byteLength}
+if(esperado>0&&recibido===esperado){cancelar.hidden=true;paso(2,100,'Parche ya descargado ✓','Ya estaba guardado en tu teléfono: no gastaste datos otra vez.');resolve(guardado.buf);return}
+var intentos=0,terminado=false;
+var colaGuardar=Promise.resolve();function guardar(){var snap=partes.slice();colaGuardar=colaGuardar.then(function(){return new Response(new Blob(snap)).arrayBuffer().then(function(b){return idbPut(clave,{total:esperado,buf:b})})}).catch(function(){});return colaGuardar}
+function alOcultar(){if(document.hidden&&!terminado){guardar();titulo.textContent='Parche en pausa al minimizar';detalle.textContent='Quedó guardado lo bajado ('+fmt(recibido)+' de '+c.dataset.parchePeso+'). Al volver a esta página continúa solo desde ahí.'}}
+document.addEventListener('visibilitychange',alOcultar);
+function fin(fn,v){if(terminado)return;terminado=true;document.removeEventListener('visibilitychange',alOcultar);fn(v)}
+function pintarDl(){var p=esperado?recibido*100/esperado:0;if(recibido>0&&p<1)p=1;titulo.textContent='Descargando el parche…';detalle.textContent='Archivo elegido: '+nombreArchivo+'. Van '+fmt(recibido)+' de '+c.dataset.parchePeso+'. Si minimizas se pausa, y al volver continúa solo desde ahí, sin bajar de nuevo lo ya bajado.';pintar(p)}
+paso(2,esperado?recibido*100/esperado:0,recibido>0?'Continuando el parche…':'Descargando el parche…','Archivo elegido: '+nombreArchivo+'. Bajando '+c.dataset.parchePeso+' ('+bytes(esperado)+').');
+pintarDl();
+function intento(){
+if(cancelarParche){guardar().then(function(){fin(reject,new Error('cancelado'))});return}
+var base=recibido,ultimoVisto=base,ultimoAt=Date.now(),reanudar=false;
 var vigia=setInterval(function(){
-if(!ocupado){clearInterval(vigia);return}
-if(Date.now()-ultimoAt>8000&&!avisado){avisado=true;titulo.textContent='Sigue descargando el parche…';detalle.textContent='La conexión va lenta, pero no está parado: van '+fmt(ultimo)+' de '+c.dataset.parchePeso+'. Espera sin cerrar la página.'}
+if(terminado||cancelarParche||!ocupado){clearInterval(vigia);return}
+if(document.hidden){titulo.textContent='Parche en pausa al minimizar';return}
+if(Date.now()-ultimoAt>12000){clearInterval(vigia);reanudar=true;if(xhr)xhr.abort()}
 },1000);
+function reintentar(){clearInterval(vigia);xhr=null;intentos++;guardar().then(function(){
+if(cancelarParche){fin(reject,new Error('cancelado'));return}
+if(intentos>40){fin(reject,new Error('red'));return}
+titulo.textContent='Continuando el parche…';
+detalle.textContent='Se pausó al minimizar o se cortó la conexión: sigue desde '+fmt(recibido)+' de '+c.dataset.parchePeso+', sin bajar de nuevo lo ya bajado.';
+setTimeout(intento,document.hidden?3000:1200)})}
 xhr=new XMLHttpRequest();xhr.open('GET',c.dataset.parche,true);xhr.responseType='arraybuffer';
-xhr.onprogress=function(ev){
-var hecho=ev.loaded||0,total=esperado||ev.total||0;
-if(hecho!==ultimo){ultimo=hecho;ultimoAt=Date.now()}
-var p=total?hecho*100/total:0;if(hecho>0&&p<1)p=1;
+if(esperado>0)xhr.setRequestHeader('Range','bytes='+recibido+'-'+(Math.min(esperado,recibido+262144)-1));else if(recibido>0)xhr.setRequestHeader('Range','bytes='+recibido+'-');
+xhr.onprogress=function(ev){var hecho=base+(ev.loaded||0);
+if(hecho!==ultimoVisto){ultimoVisto=hecho;ultimoAt=Date.now()}
+var p=esperado?Math.min(100,hecho*100/esperado):0;if(hecho>0&&p<1)p=1;
 titulo.textContent='Descargando el parche…';
-detalle.textContent='Archivo elegido: '+nombreArchivo+'. Van '+fmt(hecho)+' de '+c.dataset.parchePeso+'. No cierres esta página.';
-pintar(p);
-};
-xhr.onload=function(){clearInterval(vigia);cancelar.hidden=true;var r=xhr.response,ok=xhr.status>=200&&xhr.status<300&&r;xhr=null;if(ok){pintar(100);resolve(r)}else reject(new Error('red'))};
-xhr.onerror=function(){clearInterval(vigia);cancelar.hidden=true;xhr=null;reject(new Error('red'))};
-xhr.onabort=function(){clearInterval(vigia);cancelar.hidden=true;xhr=null;reject(new Error('cancelado'))};
+detalle.textContent='Archivo elegido: '+nombreArchivo+'. Van '+fmt(hecho)+' de '+c.dataset.parchePeso+'. Si minimizas se pausa y al volver continúa solo.';
+pintar(p)};
+xhr.onload=function(){clearInterval(vigia);var r=xhr.response,st=xhr.status;xhr=null;
+if(st===206&&r){partes.push(r);recibido+=r.byteLength}
+else if(st===200&&r){partes=[r];recibido=r.byteLength}
+else{reintentar();return}
+pintarDl();
+if(esperado&&recibido<esperado){guardar();intento();return}
+cancelar.hidden=true;pintar(100);
+guardar().then(function(){new Response(new Blob(partes)).arrayBuffer().then(function(b){fin(resolve,b)})})};
+xhr.onerror=reintentar;
+xhr.onabort=function(){if(reanudar||!cancelarParche){reintentar()}else{clearInterval(vigia);xhr=null;guardar().then(function(){fin(reject,new Error('cancelado'))})}};
 xhr.send();
+}
+intento();
+});
 });
 }
+idbGet('parche:'+c.dataset.parche).then(function(g){
+if(g&&g.buf&&g.total===+c.dataset.parcheBytes&&g.buf.byteLength>0&&g.buf.byteLength<g.total&&!ocupado&&(c.dataset.estado||'')!=='ultima'){
+nota.innerHTML='Actualización pausada y guardada en tu teléfono: van <b>'+fmt(g.buf.byteLength)+' de '+c.dataset.parchePeso+'</b>. Toca <b>Actualizar</b>, elige tu .PBP '+c.dataset.desde+' y continúa desde ahí, sin gastar datos de nuevo.'}});
 async function aplicar(f){
 ocupado=true;btn.disabled=true;btn.textContent='Actualizando…';saveBox.innerHTML='';
 if(urlGuardado){URL.revokeObjectURL(urlGuardado);urlGuardado=null}
@@ -293,7 +350,7 @@ while(pos<p.length){var t=p[pos++];
 if(t===0x43){var off=varint(),ln=varint();out.set(old.subarray(off,off+ln),o);o+=ln}
 else if(t===0x49){var ln2=varint();out.set(p.subarray(pos,pos+ln2),o);pos+=ln2;o+=ln2}
 else throw new Error('formato');
-if(o-ultimoPintado>1500000){ultimoPintado=o;pintar(o*100/newLen);detalle.textContent='Creando el juego '+c.dataset.hasta+': '+fmt(o)+' de '+fmt(newLen)+'. No cierres esta página.';await respirar()}
+if(o-ultimoPintado>1500000){ultimoPintado=o;pintar(o*100/newLen);detalle.textContent='Creando el juego '+c.dataset.hasta+': '+fmt(o)+' de '+fmt(newLen)+'. Si minimizas se pausa y al volver sigue creando.';await respirar()}
 }
 if(o!==newLen)throw new Error('formato');
 pintar(100);detalle.textContent='Comprobando que el juego '+c.dataset.hasta+' quedó exacto…';await respirar();
@@ -316,7 +373,7 @@ if(c._guardarVersion)c._guardarVersion(bsel?bsel.dataset.dev:'',c.dataset.hasta)
 paso(5,100,'Ya tienes la '+c.dataset.hasta+' ✓','Ese archivo ya es la última versión: no hay nada que actualizar. La página lo recuerda para la próxima vez.');
 nota.textContent='Ya tienes la '+c.dataset.hasta+' ✓. No necesitas descargar nada.';
 btn.disabled=false;ocupado=false;if(c._pintarBoton)c._pintarBoton()}
-else if(m==='cancelado')fallo('Actualización cancelada','No se creó nada y tu archivo viejo quedó intacto. Toca «Reintentar actualización» cuando quieras.');
+else if(m==='cancelado')fallo('Actualización cancelada','No se creó nada y tu archivo viejo quedó intacto. Lo ya bajado del parche quedó guardado: al reintentar continúa desde ahí sin gastar datos otra vez.');
 else if(m==='version')fallo('Ese archivo no es la versión '+c.dataset.desde,'Elegiste '+nombreArchivo+', pero no coincide con el juego '+c.dataset.desde+' de esta tarjeta. Elige el .PBP viejo correcto o descarga el juego completo con el botón de abajo.');
 else if(m==='sin-gzip'||m==='sin-cripto')fallo('Tu navegador no puede aplicar el parche','Safari no dejó descomprimir o comprobar el parche en este teléfono. Descarga el juego completo arriba.');
 else if(m==='formato')fallo('El parche no se pudo aplicar','El parche bajó incompleto o dañado. Revisa la conexión y toca «Reintentar Solo parche», o descarga el juego completo con el botón de abajo.');
@@ -325,7 +382,7 @@ else fallo('No se pudo bajar el parche','La conexión falló durante la descarga
 }});
 </script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
-window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=13',{updateViaCache:'none'}).then(function(reg){
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=14',{updateViaCache:'none'}).then(function(reg){
 reg.update();setInterval(function(){reg.update()},3600000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
 }).catch(function(){})})}</script><script>function actualizarPagina(){var b=document.getElementById('btn-actualizar');if(b){b.disabled=true;b.textContent='Actualizando…'}var hecho=false;function recargar(){if(hecho)return;hecho=true;var u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}setTimeout(recargar,4000);var tareas=[];if('caches' in window)tareas.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if('serviceWorker' in navigator)tareas.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));Promise.all(tareas).then(recargar).catch(recargar)}</script></body></html>
