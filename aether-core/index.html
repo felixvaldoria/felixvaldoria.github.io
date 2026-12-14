@@ -61,6 +61,16 @@ audio{width:100%;margin-top:10px}
 .descarga-guiada .bajar[aria-disabled="true"]{background:#39415f;color:#aab4d8;pointer-events:none}
 .descarga-guiada .instrucciones{text-align:center;font-size:14px;opacity:.92}
 </style>
+<style>
+.version-box{margin:14px auto;max-width:640px;background:#0d1330e6;border:2px solid #ffc93c;border-radius:16px;padding:14px 16px;text-align:center;color:#eef1ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+.version-box .ver{font-size:22px;font-weight:900;letter-spacing:.04em}
+.version-box .cuenta{font-size:26px;font-weight:900;color:#ffc93c;font-variant-numeric:tabular-nums}
+.version-box .aviso{font-weight:800;color:#7dffd4}
+.version-box ul{text-align:left;margin:8px 0 0;padding-left:20px;display:block}
+.version-box li{margin:4px 0}
+.version-box .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;background:#ffc93c;color:#1a1400}
+.version-box .tag.fix{background:#7dffd4}
+</style>
 </head>
 <body>
 
@@ -74,7 +84,12 @@ audio{width:100%;margin-top:10px}
     Baja solo a un planeta nuevo, explora sus ruinas, despierta a los
     guardianes antiguos y encuentra el Kriptoplas antes de que la
     humanidad se quede sin humanos.</p>
-    <div class="descarga-guiada" data-juego="aether" data-pbp="AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
+    <div class="version-box"><div class="ver">AETHER CORE · Versión 1.0</div>
+<p>13 de diciembre de 2026 · Actualizamos la página cada 2 horas recopilando cambios.</p>
+<p>Próxima actualización en <span class="cuenta cuenta-atras">--:--:--</span> (a las <span class="hora-proxima">--:--</span>, hora de Cuba)</p>
+<p class="aviso">Si ya tienes la 1.0, no necesitas descargar otra vez.</p>
+<p><b>Lo nuevo de la 1.0:</b></p><ul><li><span class='tag'>Novedad</span> Terreno irregular tipo AM2R en todo el planeta y salas de salva físicas.</li><li><span class='tag'>Novedad</span> Cinemática de la nave estrellándose, historia repartida jugando y letras grandes legibles.</li><li><span class='tag fix'>Corrección</span> Cuadros de luz eliminados: halo suave y redondo alrededor de Sara.</li></ul></div>
+<div class="descarga-guiada" data-juego="aether" data-pbp="AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
 <p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
 <div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
 <button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
@@ -246,6 +261,20 @@ document.querySelectorAll('.descarga-guiada').forEach(function(caja){
   });
  });
 });
+</script>
+<script>
+(function(){
+ function tick(){
+  var p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Havana',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date());
+  var h=0,m=0,s=0;p.forEach(function(x){if(x.type==='hour')h=+x.value%24;if(x.type==='minute')m=+x.value;if(x.type==='second')s=+x.value});
+  var ahora=h*3600+m*60+s, prox=Math.ceil((ahora+1)/7200)*7200, falta=prox-ahora;
+  var hh=String(Math.floor(falta/3600)).padStart(2,'0'),mm=String(Math.floor(falta%3600/60)).padStart(2,'0'),ss=String(falta%60).padStart(2,'0');
+  var hora=String(Math.floor(prox/3600)%24).padStart(2,'0')+':00';
+  document.querySelectorAll('.cuenta-atras').forEach(function(e){e.textContent=hh+':'+mm+':'+ss});
+  document.querySelectorAll('.hora-proxima').forEach(function(e){e.textContent=hora});
+ }
+ tick();setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>

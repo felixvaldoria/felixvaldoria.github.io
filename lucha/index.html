@@ -26,12 +26,27 @@
 .descarga-guiada .bajar[aria-disabled="true"]{background:#39415f;color:#aab4d8;pointer-events:none}
 .descarga-guiada .instrucciones{text-align:center;font-size:14px;opacity:.92}
 </style>
+<style>
+.version-box{margin:14px auto;max-width:640px;background:#0d1330e6;border:2px solid #ffc93c;border-radius:16px;padding:14px 16px;text-align:center;color:#eef1ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+.version-box .ver{font-size:22px;font-weight:900;letter-spacing:.04em}
+.version-box .cuenta{font-size:26px;font-weight:900;color:#ffc93c;font-variant-numeric:tabular-nums}
+.version-box .aviso{font-weight:800;color:#7dffd4}
+.version-box ul{text-align:left;margin:8px 0 0;padding-left:20px;display:block}
+.version-box li{margin:4px 0}
+.version-box .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;background:#ffc93c;color:#1a1400}
+.version-box .tag.fix{background:#7dffd4}
+</style>
 </head>
 <body>
   <h1>STEEL &amp; SHADOW</h1>
   <p class="sub">Juego de pelea estilo clásico para PSP / PPSSPP, ahora con <b>cinco luchadores</b>:<br>
   <b>VULCAN</b> el robot · <b>KAGE</b> el ninja · <b>THORNE</b> el espadachín del bosque · <b>FENRIR</b> el lobo guerrero · <b>FREYA</b> la guerrera de hacha</p>
-  <img src="entrega-portada.jpg" alt="Portada de Steel &amp; Shadow: los cinco luchadores">
+  <div class="version-box"><div class="ver">STEEL &amp; SHADOW · Versión 1.0</div>
+<p>13 de diciembre de 2026 · Actualizamos la página cada 2 horas recopilando cambios.</p>
+<p>Próxima actualización en <span class="cuenta cuenta-atras">--:--:--</span> (a las <span class="hora-proxima">--:--</span>, hora de Cuba)</p>
+<p class="aviso">Si ya tienes la 1.0, no necesitas descargar otra vez.</p>
+<p><b>Lo nuevo de la 1.0:</b></p><ul><li><span class='tag'>Novedad</span> Historia tradicional por fases: selector estilo versus, cinemáticas de cada héroe y jefe final.</li><li><span class='tag'>Novedad</span> Combos con lógica Killer Instinct: adelante/atrás + botones, alternar y breaker adivinando la fuerza.</li><li><span class='tag fix'>Corrección</span> Optimizado para Android flojo: corre más fluido sin perder acabado.</li></ul></div>
+<img src="entrega-portada.jpg" alt="Portada de Steel &amp; Shadow: los cinco luchadores">
   <img src="entrega-menu-historia.jpg" alt="Menú principal con HISTORIA">
   <img src="entrega-selector-freya.jpg" alt="Historia: selector estilo versus con retrato grande">
   <img src="entrega-cine-freya.jpg" alt="Cinemática de historia de FREYA">
@@ -133,5 +148,19 @@ document.querySelectorAll('.descarga-guiada').forEach(function(caja){
 </script>
 <h2>¿Tu Android es flojo? Ajustes de PPSSPP para que corra fluido</h2>
 <p>Esta versión ya viene optimizada por dentro. Si aun así va lento, en PPSSPP ve a <b>Ajustes → Gráficos</b> y pon: <b>Resolución de renderizado 1x (480x272)</b>, <b>Frameskip: 1</b> (o «Auto»), desactiva <b>«Renderizado por software»</b> y <b>«Postprocesado»</b>, y en <b>Ajustes → Sistema</b> deja <b>«Memoria rápida» activada</b>. Con eso corre fluido hasta en teléfonos modestos, igual que los clásicos de PSP.</p>
+<script>
+(function(){
+ function tick(){
+  var p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Havana',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date());
+  var h=0,m=0,s=0;p.forEach(function(x){if(x.type==='hour')h=+x.value%24;if(x.type==='minute')m=+x.value;if(x.type==='second')s=+x.value});
+  var ahora=h*3600+m*60+s, prox=Math.ceil((ahora+1)/7200)*7200, falta=prox-ahora;
+  var hh=String(Math.floor(falta/3600)).padStart(2,'0'),mm=String(Math.floor(falta%3600/60)).padStart(2,'0'),ss=String(falta%60).padStart(2,'0');
+  var hora=String(Math.floor(prox/3600)%24).padStart(2,'0')+':00';
+  document.querySelectorAll('.cuenta-atras').forEach(function(e){e.textContent=hh+':'+mm+':'+ss});
+  document.querySelectorAll('.hora-proxima').forEach(function(e){e.textContent=hora});
+ }
+ tick();setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>

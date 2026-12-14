@@ -69,6 +69,16 @@ footer a{color:var(--suave)}
 .descarga-guiada .bajar[aria-disabled="true"]{background:#39415f;color:#aab4d8;pointer-events:none}
 .descarga-guiada .instrucciones{text-align:center;font-size:14px;opacity:.92}
 </style>
+<style>
+.version-box{margin:14px auto;max-width:640px;background:#0d1330e6;border:2px solid #ffc93c;border-radius:16px;padding:14px 16px;text-align:center;color:#eef1ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+.version-box .ver{font-size:22px;font-weight:900;letter-spacing:.04em}
+.version-box .cuenta{font-size:26px;font-weight:900;color:#ffc93c;font-variant-numeric:tabular-nums}
+.version-box .aviso{font-weight:800;color:#7dffd4}
+.version-box ul{text-align:left;margin:8px 0 0;padding-left:20px;display:block}
+.version-box li{margin:4px 0}
+.version-box .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;background:#ffc93c;color:#1a1400}
+.version-box .tag.fix{background:#7dffd4}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -78,6 +88,10 @@ footer a{color:var(--suave)}
 </div>
 <h1>STEEL <span class="oro">&amp;</span> <span class="cian">SHADOW</span> · <span class="menta">AETHER CORE</span></h1>
 <p class="lema">Dos juegos homebrew épicos para PSP. Combos imposibles y un planeta por explorar.</p>
+<div class="version-box"><div class="ver">Versión 1.0 en los dos juegos</div>
+<p>Actualizamos la página cada 2 horas recopilando cambios, para que no descargues por gusto.</p>
+<p>Próxima actualización en <span class="cuenta cuenta-atras">--:--:--</span> (a las <span class="hora-proxima">--:--</span>, hora de Cuba)</p>
+<p class="aviso">Si ya tienes la 1.0, no necesitas descargar otra vez.</p></div>
 <div class="insignias"><span>🎮 PSP / PPSSPP</span><span>📱 iPhone y Android</span><span>⬇ Descarga directa</span><span>🆓 Gratis</span></div>
 </header>
 <main>
@@ -94,7 +108,12 @@ footer a{color:var(--suave)}
 <li>FENRIR se transforma en lobo con MOONFURY</li>
 <li>Entrenamiento, dificultades y anunciador con voz real</li>
 </ul>
-<p class="datos">PSP / PPSSPP · <b>11,39 MB</b> (11.387.956 bytes)</p>
+<p class="datos">Versión <b>1.0</b> · 13 dic 2026 · PSP / PPSSPP · <b>11,39 MB</b> (11.387.956 bytes)</p><div class="version-box"><div class="ver">STEEL &amp; SHADOW · Versión 1.0</div>
+<p>13 de diciembre de 2026 · Actualizamos la página cada 2 horas recopilando cambios.</p>
+<p>Próxima actualización en <span class="cuenta cuenta-atras">--:--:--</span> (a las <span class="hora-proxima">--:--</span>, hora de Cuba)</p>
+<p class="aviso">Si ya tienes la 1.0, no necesitas descargar otra vez.</p>
+<p><b>Lo nuevo de la 1.0:</b></p><ul><li><span class='tag'>Novedad</span> Historia tradicional por fases: selector estilo versus, cinemáticas de cada héroe y jefe final.</li><li><span class='tag'>Novedad</span> Combos con lógica Killer Instinct: adelante/atrás + botones, alternar y breaker adivinando la fuerza.</li><li><span class='tag fix'>Corrección</span> Optimizado para Android flojo: corre más fluido sin perder acabado.</li></ul></div>
+
 <div class="botones">
 <div class="descarga-guiada" data-juego="steel" data-pbp="lucha/SteelAndShadow.PBP" data-pbp-peso="11,39 MB (11.387.956 bytes)" data-zip="lucha/steel-and-shadow.zip" data-zip-peso="4,26 MB (4.260.301 bytes)">
 <p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
@@ -122,7 +141,12 @@ footer a{color:var(--suave)}
 <li>Mapa que se revela, escáner de pasajes ocultos y salas de salva</li>
 <li>Jefes con mecánica y cinemáticas de historia</li>
 </ul>
-<p class="datos">PSP / PPSSPP · <b>1,54 MB</b> (1.537.998 bytes)</p>
+<p class="datos">Versión <b>1.0</b> · 13 dic 2026 · PSP / PPSSPP · <b>1,54 MB</b> (1.537.998 bytes)</p><div class="version-box"><div class="ver">AETHER CORE · Versión 1.0</div>
+<p>13 de diciembre de 2026 · Actualizamos la página cada 2 horas recopilando cambios.</p>
+<p>Próxima actualización en <span class="cuenta cuenta-atras">--:--:--</span> (a las <span class="hora-proxima">--:--</span>, hora de Cuba)</p>
+<p class="aviso">Si ya tienes la 1.0, no necesitas descargar otra vez.</p>
+<p><b>Lo nuevo de la 1.0:</b></p><ul><li><span class='tag'>Novedad</span> Terreno irregular tipo AM2R en todo el planeta y salas de salva físicas.</li><li><span class='tag'>Novedad</span> Cinemática de la nave estrellándose, historia repartida jugando y letras grandes legibles.</li><li><span class='tag fix'>Corrección</span> Cuadros de luz eliminados: halo suave y redondo alrededor de Sara.</li></ul></div>
+
 <div class="botones">
 <div class="descarga-guiada" data-juego="aether" data-pbp="aether-core/AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core/aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
 <p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
@@ -188,6 +212,20 @@ document.querySelectorAll('.descarga-guiada').forEach(function(caja){
   });
  });
 });
+</script>
+<script>
+(function(){
+ function tick(){
+  var p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Havana',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date());
+  var h=0,m=0,s=0;p.forEach(function(x){if(x.type==='hour')h=+x.value%24;if(x.type==='minute')m=+x.value;if(x.type==='second')s=+x.value});
+  var ahora=h*3600+m*60+s, prox=Math.ceil((ahora+1)/7200)*7200, falta=prox-ahora;
+  var hh=String(Math.floor(falta/3600)).padStart(2,'0'),mm=String(Math.floor(falta%3600/60)).padStart(2,'0'),ss=String(falta%60).padStart(2,'0');
+  var hora=String(Math.floor(prox/3600)%24).padStart(2,'0')+':00';
+  document.querySelectorAll('.cuenta-atras').forEach(function(e){e.textContent=hh+':'+mm+':'+ss});
+  document.querySelectorAll('.hora-proxima').forEach(function(e){e.textContent=hora});
+ }
+ tick();setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>
