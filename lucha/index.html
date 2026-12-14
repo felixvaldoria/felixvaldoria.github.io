@@ -1,167 +1,46 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steel &amp; Shadow — juego de pelea para PSP</title>
-<style>
-  body { background:#101623; color:#eee8d5; font-family: Georgia, serif; margin:0; padding:24px 16px; text-align:center; }
-  h1 { color:#f6cc5c; letter-spacing:2px; margin:8px 0 2px; }
-  p.sub { color:#bdb6a4; margin:0 0 20px; }
-  img { width:100%; max-width:480px; border:2px solid #2c3a55; border-radius:6px; margin:10px 0; }
-  a.btn { display:inline-block; background:#b3222c; color:#fff; font-family:Verdana, sans-serif; font-weight:bold;
-          padding:14px 28px; border-radius:8px; text-decoration:none; margin:14px 0 6px; font-size:17px; }
-  a.btn2 { display:inline-block; background:#2c3a55; color:#eee8d5; font-family:Verdana, sans-serif;
-           padding:10px 20px; border-radius:8px; text-decoration:none; margin:6px 0 14px; font-size:14px; }
-  .ctrl { font-family:Verdana, sans-serif; font-size:14px; color:#cfc9ba; line-height:1.7; max-width:540px; margin:0 auto; text-align:left; }
-  .ctrl b { color:#f6cc5c; }
-</style>
-<style>
-.descarga-guiada{display:grid;gap:9px;text-align:left}
-.descarga-guiada .pregunta{font-weight:800;text-align:center}
-.dispositivos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.dispositivos button{cursor:pointer;border:2px solid #3a4780;background:#141d3d;color:#eef1ff;border-radius:12px;padding:12px 4px;font:inherit;font-weight:800}
-.dispositivos button[aria-pressed="true"]{border-color:#ffc93c;background:#3a2f08;box-shadow:0 0 0 2px #ffc93c55}
-.descarga-guiada .bajar{display:block;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:13px;background:linear-gradient(180deg,#ffd95e,#ffc93c);color:#1a1400}
-.descarga-guiada .bajar[aria-disabled="true"]{background:#39415f;color:#aab4d8;pointer-events:none}
-.descarga-guiada .instrucciones{text-align:center;font-size:14px;opacity:.92}
-</style>
-<style>
-.version-box{margin:14px auto;max-width:640px;background:#0d1330e6;border:2px solid #ffc93c;border-radius:16px;padding:14px 16px;text-align:center;color:#eef1ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
-.version-box .ver{font-size:22px;font-weight:900;letter-spacing:.04em}
-.version-box .cuenta{font-size:26px;font-weight:900;color:#ffc93c;font-variant-numeric:tabular-nums}
-.version-box .aviso{font-weight:800;color:#7dffd4}
-.version-box ul{text-align:left;margin:8px 0 0;padding-left:20px;display:block}
-.version-box li{margin:4px 0}
-.version-box .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;background:#ffc93c;color:#1a1400}
-.version-box .tag.fix{background:#7dffd4}
-</style>
-</head>
-<body>
-  <h1>STEEL &amp; SHADOW</h1>
-  <p class="sub">Juego de pelea estilo clásico para PSP / PPSSPP, ahora con <b>cinco luchadores</b>:<br>
-  <b>VULCAN</b> el robot · <b>KAGE</b> el ninja · <b>THORNE</b> el espadachín del bosque · <b>FENRIR</b> el lobo guerrero · <b>FREYA</b> la guerrera de hacha</p>
-  <div class="version-box"><div class="ver">STEEL &amp; SHADOW · Versión 1.1</div>
-<p>14 de diciembre de 2026 · Actualizamos la página cada 2 horas recopilando cambios.</p>
-<p>Próxima actualización en <span class="cuenta cuenta-atras">--:--:--</span> (a las <span class="hora-proxima">--:--</span>, hora de Cuba)</p>
-<p class="aviso">Si ya tienes la 1.1, no necesitas descargar otra vez.</p>
-<p><b>Lo nuevo de la 1.1 (14 de diciembre de 2026):</b></p><ul><li><span class='tag'>Novedad grande</span> Tutorial progresivo de combos en entrenamiento, de fácil a difícil: apertura, auto-doble alternando, enlazador adelante y atrás, shadow, combo completo con ender/ULTRA y remate L+R. La secuencia va arriba solo con iconos de botones y direcciones, marca tu avance y si fallas repites esa lección.</li></ul><p><b>Registro de la 1.0 (13 de diciembre de 2026):</b></p><ul><li><span class='tag'>Novedad grande</span> Historia tradicional por fases: selector estilo versus, cinemáticas de cada héroe y jefe final.</li><li><span class='tag'>Novedad grande</span> Combos con lógica Killer Instinct: adelante/atrás + botones, alternar y breaker adivinando la fuerza.</li><li><span class='tag fix'>Corrección de error</span> Optimizado para Android flojo: corre más fluido sin perder acabado.</li></ul></div>
-<img src="entrega-portada.jpg" alt="Portada de Steel &amp; Shadow: los cinco luchadores">
-  <img src="entrega-menu-historia.jpg" alt="Menú principal con HISTORIA">
-  <img src="entrega-selector-freya.jpg" alt="Historia: selector estilo versus con retrato grande">
-  <img src="entrega-cine-freya.jpg" alt="Cinemática de historia de FREYA">
-  <img src="entrega-fases-dialogo.jpg" alt="Diálogo antes de la fase">
-  <img src="entrega-fases-fase1.jpg" alt="Fase 1 de la ruta de VULCAN">
-  <img src="entrega-tutorial-combos.jpg" alt="Tutorial progresivo de combos en entrenamiento">
-  <img src="entrega-fases-combo.jpg" alt="Combo con lógica: breaker y lockout">
-  <img src="entrega-historia-vulcan.jpg" alt="Diálogo en el capítulo de VULCAN">
-  <img src="entrega-jefe-golem.jpg" alt="Jefe Guardián del Taller">
-  <img src="entrega-jefe-ronin.jpg" alt="Jefe Ronin de la Llama Azul">
-  <img src="entrega-jefe-musgo.jpg" alt="Jefe Caballero de Musgo">
-  <img src="entrega-jefe-corona.jpg" alt="Jefe Rey Slime Coronado">
-  <img src="entrega-historia-final.jpg" alt="Capítulo final: La Corona Hambrienta">
-  <img src="entrega-selector-5.jpg" alt="Selector con los cinco luchadores">
-  <img src="entrega-nombres-pelea.jpg" alt="Pelea con los nombres nuevos en el HUD">
-  <img src="entrega-thorne-intro.jpg" alt="Intro de THORNE">
-  <img src="entrega-fenrir-intro.jpg" alt="Intro de FENRIR: entra como lobo y se transforma">
-  <img src="entrega-moonfury.jpg" alt="MOONFURY: FENRIR en forma bestia">
-  <img src="entrega-freya-intro.jpg" alt="Intro de FREYA con su juramento">
-  <br>
-  <div class="descarga-guiada" data-juego="steel" data-pbp="SteelAndShadow.PBP" data-pbp-peso="11,39 MB (11.392.364 bytes)" data-zip="steel-and-shadow.zip" data-zip-peso="4,27 MB (4.272.592 bytes)">
-<p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
-<div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
-<button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
-<button type="button" data-dispositivo="android" aria-pressed="false">🤖 Android</button>
-<button type="button" data-dispositivo="psp" aria-pressed="false">🎮 PSP</button>
-</div>
-<a class="bajar" aria-disabled="true">Elige tu dispositivo para descargar</a>
-<p class="instrucciones">Así bajas el archivo correcto y no te confundes.</p>
-</div>
-  <p class="ctrl">
-  <b>Los cinco luchadores</b><br>
-  <b>VULCAN</b> (cian): robot de combate, especial con proyectil de energía, golpes de metal, servos y láser.<br>
-  <b>KAGE</b> (dorado): ninja veloz, especial con dash y corte de katana, viento y tela.<br>
-  <b>THORNE</b> (esmeralda): espadachín del bosque, especial con golpe al suelo que retumba y levanta hojas; espada ancha y madera.<br>
-  <b>FENRIR</b> (plateado lunar): lobo guerrero con espadón, gruñidos y aullidos. Su mecánica única es <b>MOONFURY</b>: una vez por round, cuando su vida baja del 30&nbsp;%, aúlla, aparece la luna y se transforma en forma bestia el resto del round: se mueve mucho más rápido (+39&nbsp;%), pega un 25&nbsp;% más fuerte y su especial es un pounce que cierra distancia… pero <b>no puede bloquear</b>. Si está recibiendo un combo, la transformación espera a que termine o a que se levante, para no interrumpir nada injustamente.<br>
-  <b>FREYA</b> (carmesí): guerrera de hacha pelirroja, especial Earth Shatter que clava el hacha y levanta runas carmesí; hacha pesada cortando el aire y grito de guerra. Su juramento al entrar: «I swear to protect my people with my last breath».<br>
-  La CPU elige entre los otros cuatro luchadores, sabe usar a cada uno (planes de combo, breaker, shadow) y también sabe pelear contra ellos: contra FENRIR transformado juega más defensiva y a distancia.<br><br>
-  <b>Intros con voz propia</b><br>
-  Cada luchador entra a su manera y <b>habla con su voz de identidad</b> al escogerlo, en su intro y al ganar: VULCAN con voz robótica («Systems online. Target locked.»), KAGE grave y calmado («You will not see me coming.»), THORNE áspero y fanfarrón («Thorne cuts deep.»), FENRIR bestial con gruñido («Fenrir. Fear the moon.») y FREYA grave y segura, que entra al galope, clava el hacha con Earth Shatter y jura proteger a su pueblo hasta su último aliento. FENRIR entra <b>como lobo</b>, trotando bajo hasta su posición, aúlla bajo la luna y se transforma en su forma humana levantando el espadón. Las intros se saltan con cualquier botón y no salen en entrenamiento.<br><br>
-  <b>El remate cinematográfico</b><br>
-  Cuando al rival le queda <b>10&nbsp;% de vida o menos</b>, su barra parpadea y aparece el aviso <b>«¡REMATA! L+R»</b>. Acércate y pulsa <b>L+R a la vez</b> (distinto del shadow, que es L o R suelto en combo) para desatar el remate único de tu luchador: una secuencia larga con bandas de cine, nombre épico y grito del anunciador. Es golpe de gracia garantizado: si entra, el rival muere con la secuencia. Si pulsas fuera de alcance, solo haces un gesto de fallo y puedes reintentarlo. Una vez por round. En <b>Difícil</b>, la CPU también puede rematarte, con el mismo aviso previo («¡CUIDADO! REMATE CPU»).<br>
-  <b>VULCAN — OVERDRIVE</b>: sobrecarga del núcleo y ráfaga de láseres.<br>
-  <b>KAGE — MOONFALL</b>: tormenta de cortes con fantasmas bajo la luna.<br>
-  <b>THORNE — WRATH OF ROOTS</b>: raíces que brotan y sujetan al rival.<br>
-  <b>FENRIR — CALL OF THE PACK</b>: aullido, manada espectral atacando por turnos desde ambos lados, transformación en lobo cuadrúpedo real y mordida final.<br>
-  <b>FREYA — VALKYRIE'S CALL</b>: grito de guerra, círculo de runas carmesí bajo el rival y golpe final Earth Shatter.<br>
-  Cada remate dura unos 9 segundos, tiene su propia coreografía completa con todas las habilidades reales de su pack y se puede saltar con un botón tras el arranque.<br><br>
-  <b>Modo HISTORIA: fases de pelea tradicionales</b><br>
-  Sin exploración: como los clásicos. Elige tu héroe en un <b>selector estilo versus</b>, con su retrato grande y sus contrincantes fase a fase, mira la <b>cinemática de su historia</b> —generada como un video, con tu héroe en grande, saltable con ✕— y recorre su <b>ruta de 5 fases</b>: 4 rivales en orden y un <b>jefe final</b> con presentación cinematográfica, con diálogos cortos con retrato antes y después de cada combate y el final de su historia con su cinemática de cierre. Dificultad creciente: fases 1-2 en Fácil, 3-4 en Normal y el jefe en Difícil. Cinco rutas (VULCAN, KAGE, THORNE, FENRIR, FREYA) más el capítulo final <b>LA CORONA HAMBRIENTA</b>, que se desbloquea al completar las cinco. Cada ruta tiene su música original y el progreso se guarda en la tarjeta.<br><br>
-  <b>Menú y entrenamiento</b><br>
-  El menú tiene su propio ambiente épico: música original de tambores de guerra y bordón grave, sonidos metálicos al moverte y confirmar, y cada luchador suena con su identidad (servo, katana, hojas, gruñido, hacha) al cambiar en el selector. El juego además trae su <b>portada</b>: icono y fondo a pantalla completa en la lista de PPSSPP, como los grandes títulos.<br>
-  <b>PELEA</b> contra la CPU · <b>HISTORIA</b> · <b>ENTRENAMIENTO</b> · <b>CÓMO JUGAR</b> · <b>AJUSTES</b> (dificultad Fácil/Normal/Difícil, escenario Azotea al atardecer / Dojo de noche / Aleatorio, volúmenes). En entrenamiento la vida se regenera, nadie muere y con <b>START</b> cambias el rival (QUIETO / BLOQUEA / SALTA / ATACA), fuerzas la <b>forma bestia de FENRIR</b> (MOONFURY: HUMANO/BESTIA) y fuerzas el <b>aviso de remate</b> para practicarlo con L+R sin montar la situación a mano. <b>SELECT</b> reinicia posiciones. Y ahora el entrenamiento trae un <b>tutorial progresivo de combos</b>: 7 lecciones de fácil a difícil (apertura, auto-doble alternando, enlazador adelante y atrás, shadow, combo completo con ender/ULTRA y remate L+R), con la secuencia arriba solo en iconos de botones y direcciones, marcando tu avance; si fallas, repites esa lección.<br><br>
-  <b>La voz del anunciador</b><br>
-  El anunciador es una voz humana real e intimidante (DRAGON de VoiceBosch): «Select Your Champion», «First Round», «Fight!», «K.O.!», «Victor»… En combos largos grita «Berserk!» y «Killing Frenzy!», al romper «Ferocity!», al morder un cebo «Decimation!», el ULTRA cierra con «Execution!» y «Apocalypse!», si fallas al romper «Disappointing…» y si el combo revienta por KV, «Savagery!». Los temblores de pantalla van solo donde toca: golpes fuertes sueltos, enders, derribos, breaker, MOONFURY, remates y KO. Nada de temblar a cada golpe ligero.<br><br>
-  <b>Controles básicos</b><br>
-  Cruceta o analógico: moverte · hacia atrás: bloquear · arriba: saltar · abajo: agacharte<br>
-  ▢ puño ligero · △ puño fuerte · ✕ patada ligera · ○ patada fuerte<br>
-  <b>Especial:</b> adelante + puño (proyectil / dash / golpe al suelo / espadón o pounce en bestia / Earth Shatter).<br>
-  <b>Remate:</b> rival al 10&nbsp;% o menos + <b>L+R</b> a la vez, de cerca.<br><br>
-  <b>El sistema de combos (con lógica, estilo Killer Instinct)</b><br>
-  No es tocar y listo: cada golpe tiene su porqué y machacar castiga.<br>
-  1. <b>Apertura:</b> un golpe que conecte, un especial (<b>adelante o atrás + puño</b>) o el barrido (<b>atrás + patada</b>).<br>
-  2. <b>Auto-doubles alternando:</b> en combo, botón sin dirección pega 2 veces. <b>No repitas el mismo botón</b> (aviso «¡ALTERNA!» y el KV sube) ni la misma fuerza seguida («¡PREDECIBLE!»: el rival adivina fácil y el KV castiga). Alterna ▢ → ✕ → △ → ○ mezclando ligero y fuerte.<br>
-  3. <b>Enlazador (linker):</b> <b>adelante o atrás + puño</b> tras un auto-double; baja el medidor KV. Tras un linker o shadow toca auto-double: no se encadenan entre sí («¡AUTO PRIMERO!»).<br>
-  4. <b>Shadow linker:</b> media barra de energía y <b>L o R</b> en combo: 5 golpes morados que bajan mucho el KV.<br>
-  5. <b>Ender:</b> <b>adelante o atrás + patada</b> cierra derribando, pero solo tras construir el combo (antes avisa «¡CONSTRUYE EL COMBO!»). Con 10 golpes o más… ¡ULTRA!<br>
-  Si el medidor KV se llena, el combo revienta (BLOWOUT) y el rival sale libre. El daño baja golpe a golpe dentro del combo: los combos largos lucen, no borran media vida.<br><br>
-  <b>Counter breaker y combo breaker</b><br>
-  En tu combo, <b>▢ + ✕</b> pone un cebo: si el rival intenta romper, LOCKOUT largo y sigues pegando; si no muerde, tu combo se corta y quedas expuesto. Para romper el combo rival, espera a ver las chispas y adivina la fuerza: <b>amarillas</b> = ligero (▢/✕), <b>naranjas o moradas</b> = fuerte (△/○). La ventana es justa: solo tras el primer golpe del auto-double, linker o shadow. Si fallas: LOCKOUT y a aguantar.<br><br>
-  Rounds al mejor de 3, 99 segundos. START en pelea: pausa. Al terminar: START revancha, SELECT menú.<br><br>
-  <b>Créditos</b><br>
-  Voces de anunciador: VoiceBosch (pack DRAGON, OpenGameArt), licencia CC-BY-SA 4.0. VULCAN, KAGE y THORNE: packs SpriteCanvas CC0. FENRIR: Wolfkin Warrior de hsdsz (itch.io), usado y modificado según su licencia (uso en juegos personales y comerciales; prohibido revender o redistribuir los archivos como assets). FREYA: Battle Axemaiden de <b>elie automata</b> (itch.io), usado y modificado según su licencia (uso comercial y no comercial permitido con crédito a «elie automata»; prohibido revender o redistribuir los assets). Lobo cuadrúpedo de FENRIR: Free Wolf de <b>SovDigital</b> (itch.io), uso en juegos personales y comerciales permitido con crédito apreciado. Jefes y personajes de historia: packs SpriteCanvas CC0. Letras: Metal Mania y Rajdhani (SIL Open Font License). Escenarios, música, efectos, voces de luchador y código: originales.
-  </p>
-  <img src="entrega-remate-vulcan.jpg" alt="Remate OVERDRIVE de VULCAN">
-  <img src="entrega-remate-kage.jpg" alt="Remate MOONFALL de KAGE">
-  <img src="entrega-remate-thorne.jpg" alt="Remate WRATH OF ROOTS de THORNE">
-  <img src="entrega-remate-fenrir.jpg" alt="Remate CALL OF THE PACK de FENRIR">
-  <img src="entrega-remate-freya.jpg" alt="Remate VALKYRIE'S CALL de FREYA">
-  <img src="entrega-thorne-combo.jpg" alt="Combo de THORNE">
-  <img src="entrega-fenrir-combo.jpg" alt="Combo de FENRIR">
-  <img src="entrega-freya-combo.jpg" alt="Combo de FREYA">
-  <img src="entrega-freya-victoria.jpg" alt="Victoria de FREYA">
-<script>
-document.querySelectorAll('.descarga-guiada').forEach(function(caja){
- caja.querySelectorAll('[data-dispositivo]').forEach(function(boton){
-  boton.addEventListener('click',function(){
-   var d=boton.dataset.dispositivo;
-   document.querySelectorAll('.descarga-guiada[data-juego="'+caja.dataset.juego+'"]').forEach(function(c){
-    c.querySelectorAll('[data-dispositivo]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dispositivo===d?'true':'false')});
-    var bajar=c.querySelector('.bajar'), ins=c.querySelector('.instrucciones');
-    bajar.removeAttribute('aria-disabled');
-    if(d==='iphone'){bajar.href=c.dataset.pbp;bajar.textContent='⬇ Descargar para iPhone · '+c.dataset.pbpPeso;ins.textContent='📱 Abre el PBP directo con PPSSPP. Sin descomprimir nada.'}
-    else{bajar.href=c.dataset.zip;bajar.textContent='⬇ Descargar para '+(d==='android'?'Android':'PSP')+' · '+c.dataset.zipPeso;
-     ins.textContent=d==='android'?'🤖 Descomprime el ZIP y copia la carpeta PSP a la raíz de tu almacenamiento. Aparece en PPSSPP, sin renombrar nada.':'🎮 Descomprime el ZIP y copia la carpeta PSP a la Memory Stick. Aparece en Juegos, sin renombrar nada.'}
-   });
-  });
- });
-});
-</script>
-<h2>¿Tu Android es flojo? Ajustes de PPSSPP para que corra fluido</h2>
-<p>Esta versión ya viene optimizada por dentro. Si aun así va lento, en PPSSPP ve a <b>Ajustes → Gráficos</b> y pon: <b>Resolución de renderizado 1x (480x272)</b>, <b>Frameskip: 1</b> (o «Auto»), desactiva <b>«Renderizado por software»</b> y <b>«Postprocesado»</b>, y en <b>Ajustes → Sistema</b> deja <b>«Memoria rápida» activada</b>. Con eso corre fluido hasta en teléfonos modestos, igual que los clásicos de PSP.</p>
-<script>
-(function(){
- function tick(){
-  var p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Havana',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date());
-  var h=0,m=0,s=0;p.forEach(function(x){if(x.type==='hour')h=+x.value%24;if(x.type==='minute')m=+x.value;if(x.type==='second')s=+x.value});
-  var ahora=h*3600+m*60+s, prox=Math.ceil((ahora+1)/7200)*7200, falta=prox-ahora;
-  var hh=String(Math.floor(falta/3600)).padStart(2,'0'),mm=String(Math.floor(falta%3600/60)).padStart(2,'0'),ss=String(falta%60).padStart(2,'0');
-  var hora=String(Math.floor(prox/3600)%24).padStart(2,'0')+':00';
-  document.querySelectorAll('.cuenta-atras').forEach(function(e){e.textContent=hh+':'+mm+':'+ss});
-  document.querySelectorAll('.hora-proxima').forEach(function(e){e.textContent=hora});
- }
- tick();setInterval(tick,1000);
-})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEEL & SHADOW — Felix</title><meta name="description" content="Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos."><meta property="og:title" content="STEEL & SHADOW — Felix"><meta property="og:description" content="Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos.">
+<meta property="og:image" content="https://felixvaldoria.github.io/lucha/entrega-portada.jpg"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e8eaed}a{color:#8ab4f8;text-decoration:none}
+.top{position:sticky;top:0;background:#171a21ee;backdrop-filter:blur(8px);padding:12px 16px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #262b36;z-index:5}
+.top b{font-size:18px}.top span{color:#9aa0a6;font-size:13px}main{max-width:860px;margin:auto;padding:16px}
+.card{background:#171a21;border:1px solid #262b36;border-radius:20px;padding:18px;margin:0 0 16px}
+.head{display:flex;gap:16px;align-items:center}.icon{width:84px;height:84px;border-radius:20px;object-fit:cover;flex:0 0 auto}
+h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 10px}.autor{color:#8ab4f8;margin:3px 0}.sub{color:#9aa0a6;font-size:14px}
+.stats{display:flex;gap:0;margin:16px 0;text-align:center}.stats div{flex:1;border-right:1px solid #2b303c;padding:0 6px}.stats div:last-child{border:0}
+.stats b{display:block;font-size:17px}.stats span{font-size:12px;color:#9aa0a6}.stars{color:#fbbc04;letter-spacing:2px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}.shots img{width:78%;max-width:420px;border-radius:14px;scroll-snap-align:start}
+@media(min-width:640px){.shots img{width:46%}}
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.dev button{background:#20242e;color:#e8eaed;border:1px solid #343a47;border-radius:999px;padding:11px 4px;font:inherit;font-weight:700;cursor:pointer}
+.dev button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.dl{display:block;text-align:center;background:#0b57d0;color:#fff;font-weight:800;border-radius:999px;padding:14px;margin-top:10px}
+.dl[aria-disabled=true]{background:#2b303c;color:#9aa0a6;pointer-events:none}.nota{color:#9aa0a6;font-size:13px}
+.review{border-top:1px solid #262b36;padding:12px 0}.review b{font-size:14px}.review p{margin:5px 0;color:#cfd3da}
+.rate button{background:none;border:0;color:#5f6368;font-size:30px;cursor:pointer;padding:2px}.rate button.on{color:#fbbc04}
+.tag{display:inline-block;background:#20242e;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px;color:#cfd3da}
+footer{color:#9aa0a6;font-size:12px;text-align:center;padding:20px}</style></head><body>
+<header class="top"><b>🎮 Juegos de Felix y Arlen</b><span>Descargar y jugar</span><a href="../" style="margin-left:auto">Inicio</a></header><main><section class="card" data-juego="steel-and-shadow" data-pbp="SteelAndShadow.PBP" data-zip="steel-and-shadow.zip" data-pbp-peso="11,39 MB" data-zip-peso="4,27 MB">
+<div class="head"><img class="icon" src="entrega-portada.jpg" alt="Icono de STEEL & SHADOW"><div><h1>STEEL & SHADOW</h1><p class="autor">Felix</p><p class="sub">Lucha · Gratis · PPSSPP</p></div></div>
+<div class="stats"><div><b class="stars">★★★★★</b><span>Valoración de la casa</span></div><div><b class="contador">0</b><span>Descargas</span></div><div><b>Versión 1.1</b><span>Versión</span></div><div><b>11,39 MB</b><span>Tamaño</span></div></div>
+<div class="shots"><img loading="lazy" src="entrega-fases-selector.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-tutorial-combos.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-remate-freya.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-moonfury.jpg" alt="Captura de STEEL & SHADOW"> </div><p>Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos.</p><p><span class="tag">5 héroes</span><span class="tag">Combos con lógica</span><span class="tag">Historia por fases</span><span class="tag">Tutorial</span><span class="tag">Remates</span></p>
+<p class="nota">Próxima actualización en <b class="cuenta">--:--:--</b> (a las <span class="hora">--:--</span>, hora de Cuba). Si ya tienes la 1.1, no necesitas descargar otra vez.</p>
+<p><b>¿Qué dispositivo usas?</b> Elige uno para descargar:</p>
+<div class="dev"><button data-dev="iphone" aria-pressed="false">📱 iPhone</button><button data-dev="android" aria-pressed="false">🤖 Android</button><button data-dev="psp" aria-pressed="false">🎮 PSP</button></div>
+<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><p class="nota nota-dl"></p>
+<h2 style="margin-top:20px">Reseñas</h2><div class="review"><b>Felix, autor</b> <span class="stars">★★★★★</span><p>El combo ya tiene lógica: alternar, enlazar y rematar, nada de machacar.</p></div><div class="review"><b>Arlen, probando en Android</b> <span class="stars">★★★★☆</span><p>En mi teléfono flojo ya corre mejor con la optimización.</p></div>
+<p><b>Valora este juego</b></p><div class="rate"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div><p class="nota tu-rate"></p>
+<p class="nota">Lo nuevo de la 1.1 — Novedad grande: tutorial progresivo de combos. Antes: historia por fases, selector versus, cinemáticas y corrección de rendimiento en Android.</p><p class="nota">Android flojo: PPSSPP a resolución 1x y frameskip en Auto.</p></section>
+<footer>Contador: cuenta cada toque en Descargar; si el servicio público no responde, muestra las descargas de este dispositivo. Sin cifras inventadas.<br><a href="/valdoria.html">VALDORIA (en pausa)</a></footer></main><script>function cuenta(){var n=new Date(),h=new Date(n.toLocaleString('en-US',{timeZone:'America/Havana'}));var nx=new Date(h);nx.setMinutes(0,0,0);nx.setHours(h.getHours()+(h.getHours()%2?1:2));var d=Math.max(0,nx-h);var s=Math.floor(d/1000);var t=[s/3600,s/60%60,s%60].map(function(x){return String(Math.floor(x)).padStart(2,'0')}).join(':');
+document.querySelectorAll('.cuenta').forEach(function(e){e.textContent=t});document.querySelectorAll('.hora').forEach(function(e){e.textContent=String(nx.getHours()).padStart(2,'0')+':00'})}
+cuenta();setInterval(cuenta,1000);
+document.querySelectorAll('[data-juego]').forEach(function(c){var j=c.dataset.juego,dl=c.querySelector('.dl'),nota=c.querySelector('.nota-dl');
+var cnt=c.querySelector('.contador'),local=+(localStorage.getItem('dl-'+j)||0);
+function show(v,src){if(cnt)cnt.textContent=v+' · '+src} show(local,'en este dispositivo');
+fetch('https://abacus.jasoncameron.dev/info/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){});
+c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.querySelectorAll('[data-dev]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var d=b.dataset.dev;
+dl.href=d==='iphone'?c.dataset.pbp:c.dataset.zip;dl.removeAttribute('aria-disabled');
+dl.textContent='Descargar · '+(d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso);
+nota.textContent=d==='iphone'?'Ábrelo directo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}});
+dl.onclick=function(){local++;localStorage.setItem('dl-'+j,local);show(local,'en este dispositivo');
+fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){})};
+var r=c.querySelector('.rate');if(r){var v=+(localStorage.getItem('rate-'+j)||0);function paint(){r.querySelectorAll('button').forEach(function(b,i){b.className=i<v?'on':''})}paint();
+r.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){v=i+1;localStorage.setItem('rate-'+j,v);paint();c.querySelector('.tu-rate').textContent='Tu valoración: '+v+' de 5'}})}});</script></body></html>

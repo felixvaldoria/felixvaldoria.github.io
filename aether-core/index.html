@@ -1,280 +1,46 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AETHER CORE — trae la cura o no vuelvas</title>
-<meta name="description" content="AETHER CORE: metroidvania para PSP y PPSSPP. Año 4002, Nasgar Crous baja solo a un planeta nuevo a por el Kriptoplas, la cura contra los zombies espaciales. Creado por Arlen.">
-<style>
-:root{--fondo:#070b14;--panel:#0e1626;--cian:#38d8e8;--verde:#52e89a;--oro:#ffb84a;--rosa:#ff5d8f;--texto:#d7e3ee;--suave:#93a7ba}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-img{max-width:100%;display:block}
-.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.hero img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.25),rgba(7,11,20,.15) 40%,rgba(7,11,20,.92) 82%,var(--fondo))}
-.hero .dentro{position:relative;z-index:2;padding:24px 20px 34px;max-width:860px;margin:0 auto;width:100%}
-.sello{display:inline-block;border:1px solid var(--cian);color:var(--cian);border-radius:999px;padding:3px 14px;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;background:rgba(7,11,20,.55)}
-h1{font-size:clamp(2.6rem,11vw,5.2rem);line-height:.98;margin:14px 0 6px;letter-spacing:3px;color:#fff;text-shadow:0 0 26px rgba(56,216,232,.65),0 3px 0 rgba(0,0,0,.5)}
-h1 .core{color:var(--cian)}
-.lema{font-size:clamp(1.05rem,4vw,1.4rem);color:var(--oro);font-weight:700;margin:0 0 10px;text-shadow:0 2px 8px #000}
-.hero p{max-width:620px;margin:0 0 20px;text-shadow:0 2px 8px #000}
-.dl{display:block;text-align:center;background:linear-gradient(135deg,#0e5a6e,#123f8f);border:2px solid var(--cian);color:#fff;font-size:1.25rem;font-weight:800;text-decoration:none;padding:17px 14px;border-radius:16px;box-shadow:0 0 24px rgba(56,216,232,.45)}
-.dl small{display:block;font-size:.82rem;font-weight:600;color:#bfeffb;margin-top:3px}
-.nota{font-size:.88rem;color:var(--suave);text-align:center;margin:10px 0 0}
-main{max-width:860px;margin:0 auto;padding:8px 20px 50px}
-section{margin:44px 0}
-h2{font-size:clamp(1.5rem,6vw,2.1rem);color:#fff;letter-spacing:1px;margin:0 0 12px}
-h2 .n{color:var(--cian)}
-.tarjeta{background:linear-gradient(160deg,var(--panel),#0a1120);border:1px solid #1d2c47;border-radius:18px;padding:20px}
-.cita{border-left:4px solid var(--oro);padding:4px 0 4px 16px;font-style:italic;color:#f3e2c2}
-.galeria{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.galeria{grid-template-columns:1fr 1fr}.galeria figure.ancha{grid-column:1/-1}}
-figure{margin:0}
-figure img{width:100%;border-radius:14px;border:1px solid #22365a}
-figcaption{font-size:.88rem;color:var(--suave);padding:7px 2px 0}
-.rejilla{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.rejilla{grid-template-columns:1fr 1fr}}
-.mini{background:var(--panel);border:1px solid #1d2c47;border-radius:16px;padding:17px}
-.mini h3{margin:0 0 6px;color:var(--verde);font-size:1.08rem}
-.mini p{margin:0;font-size:.95rem}
-.mini.oro h3{color:var(--oro)}.mini.rosa h3{color:var(--rosa)}.mini.cian h3{color:var(--cian)}
-code{background:#18263e;border:1px solid #2a4166;padding:1px 8px;border-radius:6px;color:#fff;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:.96rem}
-td{padding:9px 6px;border-bottom:1px solid #1d2c47;vertical-align:top}
-td:first-child{white-space:nowrap;width:42%}
-.creador{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.avatar{width:92px;height:92px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900;color:#04121a;background:radial-gradient(circle at 32% 28%,#a8f4ff,var(--cian) 55%,#0e5a6e);box-shadow:0 0 26px rgba(56,216,232,.5)}
-.creador .txt{flex:1;min-width:240px}
-.creditos{font-size:.9rem;color:var(--suave)}
-footer{text-align:center;color:var(--suave);font-size:.9rem;padding:26px 20px 44px;border-top:1px solid #16233c}
-footer .orden{color:var(--oro);font-weight:800;letter-spacing:1px}
-audio{width:100%;margin-top:10px}
-</style>
-<style>
-.descarga-guiada{display:grid;gap:9px;text-align:left}
-.descarga-guiada .pregunta{font-weight:800;text-align:center}
-.dispositivos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.dispositivos button{cursor:pointer;border:2px solid #3a4780;background:#141d3d;color:#eef1ff;border-radius:12px;padding:12px 4px;font:inherit;font-weight:800}
-.dispositivos button[aria-pressed="true"]{border-color:#ffc93c;background:#3a2f08;box-shadow:0 0 0 2px #ffc93c55}
-.descarga-guiada .bajar{display:block;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:13px;background:linear-gradient(180deg,#ffd95e,#ffc93c);color:#1a1400}
-.descarga-guiada .bajar[aria-disabled="true"]{background:#39415f;color:#aab4d8;pointer-events:none}
-.descarga-guiada .instrucciones{text-align:center;font-size:14px;opacity:.92}
-</style>
-<style>
-.version-box{margin:14px auto;max-width:640px;background:#0d1330e6;border:2px solid #ffc93c;border-radius:16px;padding:14px 16px;text-align:center;color:#eef1ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
-.version-box .ver{font-size:22px;font-weight:900;letter-spacing:.04em}
-.version-box .cuenta{font-size:26px;font-weight:900;color:#ffc93c;font-variant-numeric:tabular-nums}
-.version-box .aviso{font-weight:800;color:#7dffd4}
-.version-box ul{text-align:left;margin:8px 0 0;padding-left:20px;display:block}
-.version-box li{margin:4px 0}
-.version-box .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;background:#ffc93c;color:#1a1400}
-.version-box .tag.fix{background:#7dffd4}
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <img class="fondo" src="entrega-cine-entrada.jpg" alt="La nave entrando al planeta en la cinemática de arranque">
-  <div class="dentro">
-    <span class="sello">Metroidvania · PSP / PPSSPP</span>
-    <h1>AETHER <span class="core">CORE</span></h1>
-    <p class="lema">Trae la cura o no vuelvas.</p>
-    <p>Año 4002. La Tierra no cayó por una guerra: cayó por un accidente.
-    Baja solo a un planeta nuevo, explora sus ruinas, despierta a los
-    guardianes antiguos y encuentra el Kriptoplas antes de que la
-    humanidad se quede sin humanos.</p>
-    <div class="version-box"><div class="ver">AETHER CORE · Versión 1.0</div>
-<p>13 de diciembre de 2026 · Actualizamos la página cada 2 horas recopilando cambios.</p>
-<p>Próxima actualización en <span class="cuenta cuenta-atras">--:--:--</span> (a las <span class="hora-proxima">--:--</span>, hora de Cuba)</p>
-<p class="aviso">Si ya tienes la 1.0, no necesitas descargar otra vez.</p>
-<p><b>Lo nuevo de la 1.0:</b></p><ul><li><span class='tag'>Novedad</span> Terreno irregular tipo AM2R en todo el planeta y salas de salva físicas.</li><li><span class='tag'>Novedad</span> Cinemática de la nave estrellándose, historia repartida jugando y letras grandes legibles.</li><li><span class='tag fix'>Corrección</span> Cuadros de luz eliminados: halo suave y redondo alrededor de Sara.</li></ul></div>
-<div class="descarga-guiada" data-juego="aether" data-pbp="AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
-<p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
-<div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
-<button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
-<button type="button" data-dispositivo="android" aria-pressed="false">🤖 Android</button>
-<button type="button" data-dispositivo="psp" aria-pressed="false">🎮 PSP</button>
-</div>
-<a class="bajar" aria-disabled="true">Elige tu dispositivo para descargar</a>
-<p class="instrucciones">Así bajas el archivo correcto y no te confundes.</p>
-</div>
-  </div>
-</header>
-
-<main>
-
-<section>
-  <h2>La <span class="n">historia</span></h2>
-  <div class="tarjeta">
-    <p>En la planta científica de Nuevo Gibraltar, un reactor de plasma
-    experimental se abrió como una herida. La onda no mató a los que
-    estaban dentro: los cambió. Los altos mandos los nombraron en los
-    informes con dos palabras que nadie se atrevía a decir en voz alta:
-    <b>zombies espaciales</b>.</p>
-    <p>Meses antes, una sonda había encontrado un planeta nuevo más allá
-    del cinturón de asteroides. Entre ruinas que nadie construyó brillaba
-    un mineral que no existía en ninguna tabla: el <b>Kriptoplas</b>.
-    Los análisis, guardados bajo secreto militar, dijeron lo imposible:
-    el mineral revertía la mutación. Era la cura.</p>
-    <p>Había un problema. El planeta no estaba vacío.</p>
-    <p>Por eso eligieron a <b>Nasgar Crous</b>, piloto del ejército de 23
-    años, el único que volvió vivo de la zona muerta. La expedición que
-    aterrizó antes envió tres mensajes: «Hay estructuras». «Hay
-    criaturas». El tercero fue solo ruido.</p>
-    <p class="cita">Lo que Nasgar no sabe es que la planta de Nuevo
-    Gibraltar no fue un accidente. Alguien abrió el reactor desde dentro.
-    Y ese alguien lleva meses esperando en el planeta nuevo, entre las
-    criaturas, a que el ejército mande a su mejor piloto.</p>
-    <p>La historia no te la cuentan de golpe: va entrando mientras
-    juegas, en bitácoras de la expedición perdida, cinemáticas de cada
-    sector y la presentación de cada jefe.</p>
-  </div>
-</section>
-
-<section>
-  <h2>El <span class="n">creador</span></h2>
-  <div class="tarjeta creador">
-    <div class="avatar" aria-hidden="true">A</div>
-    <div class="txt">
-      <h3 style="margin:0 0 6px;color:#fff;font-size:1.35rem">Arlen</h3>
-      <p style="margin:0">Autor de AETHER CORE:
-      el concepto, los sectores, las mejoras del traje y el código base
-      nacieron en su documento de diseño, pensado al estilo de los
-      clásicos de SNES. Esta versión para PSP es su idea hecha jugable:
-      el planeta interconectado, los guardianes que entregan los módulos
-      y los jefes con mecánica que él imaginó, ahora en tu bolsillo.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>El <span class="n">planeta</span></h2>
-  <div class="galeria">
-    <figure class="ancha"><img src="entrega-terreno-am2r.jpg" alt="Explorando el terreno del planeta">
-      <figcaption>Terreno irregular estilo AM2R en todo el planeta: pendientes caminables, suelos orgánicos y luz de cristales.</figcaption></figure>
-    <figure><img src="entrega-terreno-aterrizaje.jpg" alt="Zona de Aterrizaje">
-      <figcaption>Zona de Aterrizaje, junto a los restos de la nave.</figcaption></figure>
-    <figure><img src="entrega-sala-salva.jpg" alt="Sala de salva en las Ruinas">
-      <figcaption>Ruinas con terreno irregular y sala de salva física: guarda y cura al pisar su plataforma.</figcaption></figure>
-    <figure><img src="entrega-luz-suave.jpg" alt="Luz suave alrededor de la protagonista">
-      <figcaption>Luz radial suave alrededor de la protagonista y de los cristales, sin cuadros.</figcaption></figure>
-    <figure><img src="entrega-terreno-nido.jpg" alt="Nido Biológico">
-      <figcaption>Nido Biológico, estación invadida por vegetación alienígena.</figcaption></figure>
-    <figure><img src="entrega-terreno-veta.jpg" alt="Veta Madre de Kriptoplas">
-      <figcaption>La Veta Madre: la cura, custodiada.</figcaption></figure>
-    <figure><img src="entrega-mapa-nuevo.jpg" alt="Mapa del planeta">
-      <figcaption>Mapa que se revela sala a sala. Los iconos salen al explorar; los ocultos, solo con el Escáner.</figcaption></figure>
-    <figure><img src="entrega-cine-jefe.jpg" alt="Cinemática de presentación del jefe">
-      <figcaption>Cada jefe se presenta con su cinemática antes de pelear.</figcaption></figure>
-  </div>
-</section>
-
-<section>
-  <h2>Cómo se <span class="n">juega</span></h2>
-  <div class="rejilla">
-    <div class="mini cian"><h3>Explora como en Super Metroid</h3>
-      <p>Salas interconectadas, puertas de colores, atajos que se abren
-      desde el otro lado y vuelta atrás con mejoras nuevas. Cada sector
-      tiene varias salas y un jefe con mecánica al final.</p></div>
-    <div class="mini"><h3>Guardianes antiguos</h3>
-      <p>Las estatuas de la civilización perdida sostienen los módulos
-      del traje: Deslizamiento, Salto Propulsado, Escáner de Kriptoplas,
-      Rayo Perforador, Rayo de Hielo…</p></div>
-    <div class="mini oro"><h3>Cada disparo, su animación</h3>
-      <p>Plasma, Cargado, Perforador, Hielo, Kriptoplas, Ondulado y
-      misiles: cada rayo se reconoce por cómo sale, vuela e impacta.
-      Y disparo diagonal animado en las 8 direcciones.</p></div>
-    <div class="mini rosa"><h3>Criaturas y jefes</h3>
-      <p>Drones y torretas de la expedición, aliens del planeta,
-      arañitas y la Aracno-Reina. ¿Y los zombies? Están en la Tierra…
-      salvo los que escaparon en una nave ya infectados.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>En qué se <span class="n">juega</span></h2>
-  <div class="tarjeta">
-    <p><b>PPSSPP</b> en iPhone y Android, o una <b>PSP</b> de verdad.</p>
-    <p>📱 <b>iPhone:</b> descarga <code>AetherCore.PBP</code> y ábrelo directamente con PPSSPP, sin descomprimir.</p>
-    <p>🤖 <b>Android / PSP:</b> descarga el ZIP listo, descomprímelo y copia la carpeta <code>PSP</code> que trae dentro a la raíz de tu almacenamiento (en PSP, a la Memory Stick). Queda <code>PSP/GAME/AetherCore/EBOOT.PBP</code> y aparece en la lista de PPSSPP. Sin renombrar nada.</p>
-    <table>
-      <tr><td>Cruceta / analógico</td><td>Moverse · abajo, agacharse</td></tr>
-      <tr><td><code>✕</code></td><td>Saltar (otra vez en el aire con Salto Propulsado)</td></tr>
-      <tr><td><code>▢</code></td><td>Disparar · mantener, disparo cargado</td></tr>
-      <tr><td><code>L</code> / <code>R</code> + <code>▢</code></td><td>Disparo diagonal arriba / abajo</td></tr>
-      <tr><td><code>△</code></td><td>Cambiar de rayo</td></tr>
-      <tr><td><code>○</code></td><td>Deslizarse con el módulo</td></tr>
-      <tr><td><code>SELECT</code></td><td>Mapa del planeta</td></tr>
-      <tr><td>Arriba junto a consola</td><td>Leer bitácora de la expedición</td></tr>
-      <tr><td><code>START</code></td><td>Pausa</td></tr>
-    </table>
-    <p style="margin-bottom:0">Música envolvente por sector, sintetizada para el juego:</p>
-    <audio controls preload="none" src="muestra-musica.mp3"></audio>
-  </div>
-</section>
-
-<section>
-  <h2>Descarga</h2>
-  <div class="descarga-guiada" data-juego="aether" data-pbp="AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
-<p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
-<div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
-<button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
-<button type="button" data-dispositivo="android" aria-pressed="false">🤖 Android</button>
-<button type="button" data-dispositivo="psp" aria-pressed="false">🎮 PSP</button>
-</div>
-<a class="bajar" aria-disabled="true">Elige tu dispositivo para descargar</a>
-<p class="instrucciones">Así bajas el archivo correcto y no te confundes.</p>
-</div>
-</section>
-
-<section>
-  <h2>Créditos</h2>
-  <p class="creditos">Concepto, diseño y código base: <b>Arlen</b>.
-  Historia de Nasgar Crous: Arlen. Protagonista con diagonal: Space Sara
-  de Emcee Flesher (OGA-BY 3.0). Nano-traje, dron y cyber trooper:
-  Assets by SiriusForge (Neon Sovereign). Escenarios: Super Grotto Escape
-  y Bulkhead Walls de ansimuz (CC0), Space Station Biosphere de
-  lukyaforge. Ítems: Neon Salvage de NKKstudio. Música y efectos
-  sintetizados para el juego. Super Metroid y AM2R son solo la
-  inspiración: arte, historia y música son propios o con licencia libre.</p>
-</section>
-
-</main>
-<footer>
-  <p class="orden">TRAE LA CURA O NO VUELVAS</p>
-  <p>AETHER CORE · un juego de Arlen · año 4002</p>
-</footer>
-<script>
-document.querySelectorAll('.descarga-guiada').forEach(function(caja){
- caja.querySelectorAll('[data-dispositivo]').forEach(function(boton){
-  boton.addEventListener('click',function(){
-   var d=boton.dataset.dispositivo;
-   document.querySelectorAll('.descarga-guiada[data-juego="'+caja.dataset.juego+'"]').forEach(function(c){
-    c.querySelectorAll('[data-dispositivo]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dispositivo===d?'true':'false')});
-    var bajar=c.querySelector('.bajar'), ins=c.querySelector('.instrucciones');
-    bajar.removeAttribute('aria-disabled');
-    if(d==='iphone'){bajar.href=c.dataset.pbp;bajar.textContent='⬇ Descargar para iPhone · '+c.dataset.pbpPeso;ins.textContent='📱 Abre el PBP directo con PPSSPP. Sin descomprimir nada.'}
-    else{bajar.href=c.dataset.zip;bajar.textContent='⬇ Descargar para '+(d==='android'?'Android':'PSP')+' · '+c.dataset.zipPeso;
-     ins.textContent=d==='android'?'🤖 Descomprime el ZIP y copia la carpeta PSP a la raíz de tu almacenamiento. Aparece en PPSSPP, sin renombrar nada.':'🎮 Descomprime el ZIP y copia la carpeta PSP a la Memory Stick. Aparece en Juegos, sin renombrar nada.'}
-   });
-  });
- });
-});
-</script>
-<script>
-(function(){
- function tick(){
-  var p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Havana',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date());
-  var h=0,m=0,s=0;p.forEach(function(x){if(x.type==='hour')h=+x.value%24;if(x.type==='minute')m=+x.value;if(x.type==='second')s=+x.value});
-  var ahora=h*3600+m*60+s, prox=Math.ceil((ahora+1)/7200)*7200, falta=prox-ahora;
-  var hh=String(Math.floor(falta/3600)).padStart(2,'0'),mm=String(Math.floor(falta%3600/60)).padStart(2,'0'),ss=String(falta%60).padStart(2,'0');
-  var hora=String(Math.floor(prox/3600)%24).padStart(2,'0')+':00';
-  document.querySelectorAll('.cuenta-atras').forEach(function(e){e.textContent=hh+':'+mm+':'+ss});
-  document.querySelectorAll('.hora-proxima').forEach(function(e){e.textContent=hora});
- }
- tick();setInterval(tick,1000);
-})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHER CORE — Arlen</title><meta name="description" content="Nasgar Crous busca el Kriptoplas, la cura de la mutación que arrasa la Tierra. Explora el planeta, consigue módulos de los guardianes y enfrenta jefes con mecánica."><meta property="og:title" content="AETHER CORE — Arlen"><meta property="og:description" content="Nasgar Crous busca el Kriptoplas, la cura de la mutación que arrasa la Tierra. Explora el planeta, consigue módulos de los guardianes y enfrenta jefes con mecánica.">
+<meta property="og:image" content="https://felixvaldoria.github.io/lucha/entrega-portada.jpg"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e8eaed}a{color:#8ab4f8;text-decoration:none}
+.top{position:sticky;top:0;background:#171a21ee;backdrop-filter:blur(8px);padding:12px 16px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #262b36;z-index:5}
+.top b{font-size:18px}.top span{color:#9aa0a6;font-size:13px}main{max-width:860px;margin:auto;padding:16px}
+.card{background:#171a21;border:1px solid #262b36;border-radius:20px;padding:18px;margin:0 0 16px}
+.head{display:flex;gap:16px;align-items:center}.icon{width:84px;height:84px;border-radius:20px;object-fit:cover;flex:0 0 auto}
+h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 10px}.autor{color:#8ab4f8;margin:3px 0}.sub{color:#9aa0a6;font-size:14px}
+.stats{display:flex;gap:0;margin:16px 0;text-align:center}.stats div{flex:1;border-right:1px solid #2b303c;padding:0 6px}.stats div:last-child{border:0}
+.stats b{display:block;font-size:17px}.stats span{font-size:12px;color:#9aa0a6}.stars{color:#fbbc04;letter-spacing:2px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}.shots img{width:78%;max-width:420px;border-radius:14px;scroll-snap-align:start}
+@media(min-width:640px){.shots img{width:46%}}
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.dev button{background:#20242e;color:#e8eaed;border:1px solid #343a47;border-radius:999px;padding:11px 4px;font:inherit;font-weight:700;cursor:pointer}
+.dev button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.dl{display:block;text-align:center;background:#0b57d0;color:#fff;font-weight:800;border-radius:999px;padding:14px;margin-top:10px}
+.dl[aria-disabled=true]{background:#2b303c;color:#9aa0a6;pointer-events:none}.nota{color:#9aa0a6;font-size:13px}
+.review{border-top:1px solid #262b36;padding:12px 0}.review b{font-size:14px}.review p{margin:5px 0;color:#cfd3da}
+.rate button{background:none;border:0;color:#5f6368;font-size:30px;cursor:pointer;padding:2px}.rate button.on{color:#fbbc04}
+.tag{display:inline-block;background:#20242e;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px;color:#cfd3da}
+footer{color:#9aa0a6;font-size:12px;text-align:center;padding:20px}</style></head><body>
+<header class="top"><b>🎮 Juegos de Felix y Arlen</b><span>Descargar y jugar</span><a href="../" style="margin-left:auto">Inicio</a></header><main><section class="card" data-juego="aether-core" data-pbp="AetherCore.PBP" data-zip="aether-core.zip" data-pbp-peso="1,54 MB" data-zip-peso="0,17 MB">
+<div class="head"><img class="icon" src="entrega-cine-entrada.jpg" alt="Icono de AETHER CORE"><div><h1>AETHER CORE</h1><p class="autor">Arlen</p><p class="sub">Metroidvania · Gratis · PPSSPP</p></div></div>
+<div class="stats"><div><b class="stars">★★★★★</b><span>Valoración de la casa</span></div><div><b class="contador">0</b><span>Descargas</span></div><div><b>Versión 1.0</b><span>Versión</span></div><div><b>1,54 MB</b><span>Tamaño</span></div></div>
+<div class="shots"><img loading="lazy" src="entrega-terreno-am2r.jpg" alt="Captura de AETHER CORE"> <img loading="lazy" src="entrega-sala-salva.jpg" alt="Captura de AETHER CORE"> <img loading="lazy" src="entrega-mapa-nuevo.jpg" alt="Captura de AETHER CORE"> <img loading="lazy" src="entrega-luz-suave.jpg" alt="Captura de AETHER CORE"> </div><p>Nasgar Crous busca el Kriptoplas, la cura de la mutación que arrasa la Tierra. Explora el planeta, consigue módulos de los guardianes y enfrenta jefes con mecánica.</p><p><span class="tag">Exploración</span><span class="tag">Mapa</span><span class="tag">Guardianes</span><span class="tag">Jefes</span><span class="tag">Historia</span></p>
+<p class="nota">Próxima actualización en <b class="cuenta">--:--:--</b> (a las <span class="hora">--:--</span>, hora de Cuba). Si ya tienes la 1.0, no necesitas descargar otra vez.</p>
+<p><b>¿Qué dispositivo usas?</b> Elige uno para descargar:</p>
+<div class="dev"><button data-dev="iphone" aria-pressed="false">📱 iPhone</button><button data-dev="android" aria-pressed="false">🤖 Android</button><button data-dev="psp" aria-pressed="false">🎮 PSP</button></div>
+<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><p class="nota nota-dl"></p>
+<h2 style="margin-top:20px">Reseñas</h2><div class="review"><b>Arlen, autor</b> <span class="stars">★★★★★</span><p>Mi juego, dibujando los escenarios con terreno irregular.</p></div><div class="review"><b>Felix, probándolo</b> <span class="stars">★★★★★</span><p>La sala de salva con la cápsula quedó como Metroid.</p></div>
+<p><b>Valora este juego</b></p><div class="rate"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div><p class="nota tu-rate"></p>
+<p class="nota">Lo nuevo de la 1.0 — Novedad grande: terreno irregular, salas de salva físicas y cinemática de estrellada. Corrección de error: cuadros de luz eliminados.</p><p class="nota">Créditos de packs en la página del juego. Autor solo Arlen.</p></section>
+<footer>Contador: cuenta cada toque en Descargar; si el servicio público no responde, muestra las descargas de este dispositivo. Sin cifras inventadas.<br><a href="/valdoria.html">VALDORIA (en pausa)</a></footer></main><script>function cuenta(){var n=new Date(),h=new Date(n.toLocaleString('en-US',{timeZone:'America/Havana'}));var nx=new Date(h);nx.setMinutes(0,0,0);nx.setHours(h.getHours()+(h.getHours()%2?1:2));var d=Math.max(0,nx-h);var s=Math.floor(d/1000);var t=[s/3600,s/60%60,s%60].map(function(x){return String(Math.floor(x)).padStart(2,'0')}).join(':');
+document.querySelectorAll('.cuenta').forEach(function(e){e.textContent=t});document.querySelectorAll('.hora').forEach(function(e){e.textContent=String(nx.getHours()).padStart(2,'0')+':00'})}
+cuenta();setInterval(cuenta,1000);
+document.querySelectorAll('[data-juego]').forEach(function(c){var j=c.dataset.juego,dl=c.querySelector('.dl'),nota=c.querySelector('.nota-dl');
+var cnt=c.querySelector('.contador'),local=+(localStorage.getItem('dl-'+j)||0);
+function show(v,src){if(cnt)cnt.textContent=v+' · '+src} show(local,'en este dispositivo');
+fetch('https://abacus.jasoncameron.dev/info/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){});
+c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.querySelectorAll('[data-dev]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var d=b.dataset.dev;
+dl.href=d==='iphone'?c.dataset.pbp:c.dataset.zip;dl.removeAttribute('aria-disabled');
+dl.textContent='Descargar · '+(d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso);
+nota.textContent=d==='iphone'?'Ábrelo directo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}});
+dl.onclick=function(){local++;localStorage.setItem('dl-'+j,local);show(local,'en este dispositivo');
+fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){})};
+var r=c.querySelector('.rate');if(r){var v=+(localStorage.getItem('rate-'+j)||0);function paint(){r.querySelectorAll('button').forEach(function(b,i){b.className=i<v?'on':''})}paint();
+r.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){v=i+1;localStorage.setItem('rate-'+j,v);paint();c.querySelector('.tu-rate').textContent='Tu valoración: '+v+' de 5'}})}});</script></body></html>
