@@ -19,15 +19,21 @@ h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 10px}.autor{color:#8ab4f
 .tag{display:inline-block;background:#20242e;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px;color:#cfd3da}
 footer{color:#9aa0a6;font-size:12px;text-align:center;padding:20px}.form input,.form textarea{width:100%;background:#20242e;border:1px solid #343a47;border-radius:12px;color:#e8eaed;padding:12px;font:inherit;margin:6px 0}
 .form textarea{min-height:84px}.form button.send{background:#0b57d0;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
+.dlprog{display:flex;gap:14px;align-items:center;background:#20242e;border:1px solid #343a47;border-radius:16px;padding:14px;margin-top:10px}
+.dlprog[hidden]{display:none}.ring{--p:0;width:72px;height:72px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#34a853 calc(var(--p)*1%),#343a47 0);position:relative}
+.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#171a21}.ring span{position:relative;font-weight:800;font-size:17px}
+.dlmeta{flex:1;min-width:0}.dlmeta b{display:block;margin-bottom:8px}.bar{height:8px;background:#343a47;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#34a853;border-radius:99px;transition:width .15s}
+.dlmb{display:block;color:#9aa0a6;font-size:13px;margin-top:7px}.dlcancel{background:none;border:1px solid #5f6368;color:#e8eaed;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.dl.busy{background:#2b303c;color:#9aa0a6;pointer-events:none}.dev button:disabled{opacity:.55}
 .pend{opacity:.75;border:1px dashed #343a47;border-radius:12px;padding:10px;margin:8px 0}</style></head><body>
-<header class="top"><b>🎮 Juegos de Felix y Arlen</b><span>Descargar y jugar</span><a href="../" style="margin-left:auto">Inicio</a></header><main><section class="card" data-juego="steel-and-shadow" data-pbp="SteelAndShadow.PBP" data-zip="steel-and-shadow.zip" data-pbp-peso="11,39 MB" data-zip-peso="4,27 MB">
+<header class="top"><b>🎮 Juegos de Felix y Arlen</b><span>Descargar y jugar</span><a href="../" style="margin-left:auto">Inicio</a></header><main><section class="card" data-juego="steel-and-shadow" data-pbp="SteelAndShadow.PBP" data-zip="steel-and-shadow.zip" data-pbp-peso="11,39 MB" data-zip-peso="4,27 MB" data-pbp-bytes="11392364" data-zip-bytes="4272592">
 <div class="head"><img class="icon" src="entrega-portada.jpg" alt="Icono de STEEL & SHADOW"><div><h1>STEEL & SHADOW</h1><p class="autor">Felix</p><p class="sub">Lucha · Gratis · PPSSPP</p></div></div>
 <div class="stats"><div><b class="stars">★★★★★</b><span>Estrellas</span></div><div><b class="contador">0</b><span>Descargas</span></div><div><b>Versión 1.1</b><span>Versión</span></div><div><b>11,39 MB</b><span>Tamaño</span></div></div>
 <div class="shots"><img loading="lazy" src="entrega-fases-selector.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-tutorial-combos.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-remate-freya.jpg" alt="Captura de STEEL & SHADOW"> <img loading="lazy" src="entrega-moonfury.jpg" alt="Captura de STEEL & SHADOW"> </div><p>Lucha estilo Killer Instinct con cinco héroes, combos con lógica de adelante y atrás, historia por fases con cinemáticas, remates únicos y tutorial progresivo solo con iconos.</p><p><span class="tag">5 héroes</span><span class="tag">Combos con lógica</span><span class="tag">Historia por fases</span><span class="tag">Tutorial</span><span class="tag">Remates</span></p>
 <p class="nota">Próxima actualización en <b class="cuenta">--:--:--</b> (a las <span class="hora">--:--</span>, hora de Cuba). Si ya tienes la 1.1, no necesitas descargar otra vez.</p>
 <p><b>¿Qué dispositivo usas?</b> Elige uno para descargar:</p>
 <div class="dev"><button data-dev="iphone" aria-pressed="false">📱 iPhone</button><button data-dev="android" aria-pressed="false">🤖 Android</button><button data-dev="psp" aria-pressed="false">🎮 PSP</button></div>
-<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><p class="nota nota-dl"></p>
+<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><div class="dlprog" hidden role="status" aria-live="polite"><div class="ring"><span class="pct">0%</span></div><div class="dlmeta"><b class="dlstate">Descargando…</b><div class="bar"><i></i></div><span class="dlmb">0,00 MB de 0,00 MB</span></div><button class="dlcancel" type="button">Cancelar</button></div><p class="nota nota-dl"></p>
 <h2 style="margin-top:20px">Reseñas</h2><div class="reviews"></div><form class="form"><input name="nombre" maxlength="40" placeholder="Tu nombre (opcional)"><textarea name="texto" maxlength="600" placeholder="¿Qué te parece el juego? ¿Qué está mal?"></textarea><button class="send" type="submit">Enviar reseña</button><p class="nota">Elige tus estrellas abajo y envía. Se guarda en tu dispositivo y se abre GitHub para mandarla; al aprobarla se publica para todos.</p></form><p><b>Valora este juego</b></p><div class="rate"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div><p class="nota tu-rate"></p>
 <p class="nota">Lo nuevo de la 1.1 — Novedad grande: tutorial progresivo de combos. Antes: historia por fases, selector versus, cinemáticas y corrección de rendimiento en Android.</p><p class="nota">Android flojo: PPSSPP a resolución 1x y frameskip en Auto.</p></section>
 <footer>Contador: cuenta cada toque en Descargar; si el servicio público no responde, muestra las descargas de este dispositivo. Sin cifras inventadas.<br><a href="/valdoria.html">VALDORIA (en pausa)</a></footer></main><script>function cuenta(){var n=new Date(),h=new Date(n.toLocaleString('en-US',{timeZone:'America/Havana'}));var nx=new Date(h);nx.setMinutes(0,0,0);nx.setHours(h.getHours()+(h.getHours()%2?1:2));var d=Math.max(0,nx-h);var s=Math.floor(d/1000);var t=[s/3600,s/60%60,s%60].map(function(x){return String(Math.floor(x)).padStart(2,'0')}).join(':');
@@ -37,12 +43,33 @@ document.querySelectorAll('[data-juego]').forEach(function(c){var j=c.dataset.ju
 var cnt=c.querySelector('.contador'),local=+(localStorage.getItem('dl-'+j)||0);
 function show(v,src){if(cnt)cnt.textContent=v+' · '+src} show(local,'en este dispositivo');
 fetch('https://abacus.jasoncameron.dev/info/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){});
-c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.querySelectorAll('[data-dev]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var d=b.dataset.dev;
+c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.querySelectorAll('[data-dev]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var d=b.dataset.dev;selDev=d;
 dl.href=d==='iphone'?c.dataset.pbp:c.dataset.zip;dl.removeAttribute('aria-disabled');
 dl.textContent='Descargar · '+(d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso);
 nota.textContent=d==='iphone'?'Ábrelo directo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}});
-dl.onclick=function(){local++;localStorage.setItem('dl-'+j,local);show(local,'en este dispositivo');
-fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){})};
+var prog=c.querySelector('.dlprog'),ring=c.querySelector('.ring'),pct=c.querySelector('.pct'),bar=c.querySelector('.bar i'),mb=c.querySelector('.dlmb'),state=c.querySelector('.dlstate'),cancel=c.querySelector('.dlcancel'),busy=false,ctrl=null,selDev='';
+function fmtMB(n){return (n/1000000).toFixed(2).replace('.',',')+' MB'}
+function paint(done,total){var p=total?Math.min(100,Math.floor(done*100/total)):0;ring.style.setProperty('--p',p);pct.textContent=p+'%';bar.style.width=p+'%';mb.textContent=fmtMB(done)+' de '+(total?fmtMB(total):'-- MB')}
+function setBusy(v){busy=v;dl.classList.toggle('busy',v);c.querySelectorAll('[data-dev]').forEach(function(x){x.disabled=v})}
+cancel.onclick=function(){if(ctrl)ctrl.abort()};
+dl.onclick=function(e){if(!dl.href||dl.getAttribute('aria-disabled')==='true'||busy)return;
+if(!window.fetch||!window.ReadableStream||!window.Blob||!window.URL||!URL.createObjectURL)return; // descarga directa antigua
+e.preventDefault();local++;localStorage.setItem('dl-'+j,local);show(local,'en este dispositivo');
+fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value,'descargas públicas')}).catch(function(){});
+var url=dl.href,name=decodeURIComponent(url.split('/').pop().split('?')[0]),label=dl.textContent,expected=+(selDev==='iphone'?c.dataset.pbpBytes:c.dataset.zipBytes)||0;
+prog.hidden=false;cancel.hidden=false;state.textContent='Descargando…';paint(0,expected);setBusy(true);dl.textContent='Descargando…';
+ctrl=window.AbortController?new AbortController():null;
+fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);var total=+(r.headers.get('content-length')||0)||expected;
+if(!r.body||!r.body.getReader)return r.blob().then(function(b){paint(b.size,total||b.size);return b});
+var reader=r.body.getReader(),chunks=[],done=0;
+function step(){return reader.read().then(function(x){if(x.done)return new Blob(chunks,{type:r.headers.get('content-type')||'application/octet-stream'});chunks.push(x.value);done+=x.value.length;paint(done,total);return step()})}
+return step()}).then(function(blob){paint(blob.size,blob.size);state.textContent='¡Descarga completa! Guardando archivo…';cancel.hidden=true;
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href)},60000);dl.textContent='Descargar otra vez · '+label.replace(/^Descargar · /,'');
+nota.textContent='Listo: '+name+' ('+fmtMB(blob.size)+'). Ábrelo con PPSSPP; en Android/PSP descomprime y copia la carpeta PSP, sin renombrar nada.';setBusy(false)})
+.catch(function(err){setBusy(false);dl.textContent=label;cancel.hidden=true;
+if(err&&err.name==='AbortError'){state.textContent='Descarga cancelada';nota.textContent='Puedes tocar Descargar otra vez cuando quieras.'}
+else{state.textContent='La conexión falló';nota.innerHTML='No se pudo completar. <a href="'+url+'">Descarga directa</a> o toca Descargar para reintentarlo.'}})};
 var r=c.querySelector('.rate');if(r){var v=+(localStorage.getItem('rate-'+j)||0);function paint(){r.querySelectorAll('button').forEach(function(b,i){b.className=i<v?'on':''})}paint();
 r.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){v=i+1;localStorage.setItem('rate-'+j,v);paint();c.querySelector('.tu-rate').textContent='Tu valoración: '+v+' de 5'}})}});
 document.querySelectorAll('[data-juego]').forEach(function(c){var j=c.dataset.juego,box=c.querySelector('.reviews'),form=c.querySelector('.form');
