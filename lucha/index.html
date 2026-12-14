@@ -131,7 +131,7 @@ window.open('https://github.com/felixvaldoria/felixvaldoria.github.io/issues/new
 form.texto.value='';alert('Reseña guardada aquí y abierta en GitHub para enviarla. Al aprobarla aparecerá para todos.')}});
 </script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
-window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').then(function(reg){
-setInterval(function(){reg.update()},3600000);
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=6',{updateViaCache:'none'}).then(function(reg){
+reg.update();setInterval(function(){reg.update()},3600000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
 }).catch(function(){})})}</script></body></html>

@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-14-v5';
+const VERSION = 'juegos-2026-12-14-v6';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
@@ -23,7 +23,9 @@ const PRECACHE = [
   '/aether-core/entrega-capsula-capas-web.webp',
   '/aether-core/entrega-minimapa-hud-web.webp',
   '/aether-core/entrega-hud-misiles-web.webp',
-  '/aether-core/entrega-terreno-am2r-web.webp'
+  '/aether-core/entrega-terreno-am2r-web.webp',
+  '/tutorial/iphone-1-tienda.webp','/tutorial/iphone-2-web.webp','/tutorial/iphone-3-archivo.webp','/tutorial/iphone-4-abrir.webp','/tutorial/iphone-5-juego.webp',
+  '/tutorial/android-1-tienda.webp','/tutorial/android-2-web.webp','/tutorial/android-3-zip.webp','/tutorial/android-4-carpeta.webp','/tutorial/android-5-juego.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -57,17 +59,17 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.html') || url.pathname.endsWith('reviews.json');
 
   if (esPagina) {
-    // Página al instante desde caché y actualización en segundo plano:
-    // la próxima visita ya trae la versión nueva, sin quedarse en lo viejo.
+    // HTML siempre fresco primero (sin caché HTTP): nadie se queda viendo
+    // la página vieja. La caché solo rescata si no hay conexión.
     event.respondWith(
       caches.open(CACHE).then(async (cache) => {
-        const cached = await cache.match(req, { ignoreSearch: true });
-        const red = fetch(req).then((res) => {
+        try {
+          const res = await fetch(req, { cache: 'no-store' });
           if (res && res.ok) cache.put(req, res.clone());
           return res;
-        }).catch(() => cached);
-        event.waitUntil(red.catch(() => {}));
-        return cached || red;
+        } catch (e) {
+          return (await cache.match(req, { ignoreSearch: true })) || Response.error();
+        }
       })
     );
     return;
