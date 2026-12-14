@@ -102,7 +102,7 @@ function parchesJuego(){try{return JSON.parse(c.dataset.parches||'[]')}catch(e){
 function parchePara(v){var ps=parchesJuego();for(var i=0;i<ps.length;i++)if(ps[i].desde===v)return ps[i];return null}
 function estadoJuego(d){var v=versionGuardada(d);
 if(v&&verNum(v)>=verNum(c.dataset.hasta))return 'ultima';
-if(parchePara(v))return 'actualizar-parche'; // 1.0, 1.1 o 1.2: directo a la actual
+if(parchePara(v))return 'actualizar-parche'; // cualquier versión anterior: directo a la actual
 if(v&&verNum(v)<verNum(c.dataset.hasta))return 'actualizar-completo';
 if(!v&&local>0)return 'actualizar-parche'; // ya lo bajó antes de existir este recuerdo
 return 'nuevo'}
@@ -114,7 +114,7 @@ if(est==='ultima'){dl.textContent='Ya lo tienes · '+c.dataset.hasta+' ✓';
 nota.textContent='Tienes la última versión en este dispositivo. Ábrelo con PPSSPP; si lo borraste, abajo puedes descargarlo otra vez.'}
 else if(est==='actualizar-parche'){var pp=parchePara(versionGuardada(d));
 dl.textContent='Actualizar a '+c.dataset.hasta+' · solo '+(pp?pp.peso:c.dataset.parchePeso);
-nota.textContent='Toca Actualizar y elige tu archivo .PBP: vale la 1.0, la 1.1 o la 1.2. La página detecta tu versión y baja solo el parche correcto directo a la '+c.dataset.hasta+', sin pasar por las del medio.'}
+nota.textContent='Toca Actualizar y elige tu archivo .PBP: vale cualquier versión anterior. La página detecta tu versión y baja solo el parche correcto directo a la '+c.dataset.hasta+', sin pasar por las del medio.'}
 else if(est==='actualizar-completo'){dl.textContent='Actualizar a '+c.dataset.hasta+' · '+peso;
 nota.textContent='Tu versión guardada no tiene parche directo, así que esta vez baja el juego completo. La próxima actualización será solo parche.'+(d==='iphone'?' Es descarga directa de Safari: puedes minimizar y sigue bajando.':'')}
 else{dl.textContent=(d==='iphone'?'Descargar directo · ':'Descargar · ')+peso;
@@ -245,15 +245,15 @@ form.texto.value='';alert('Reseña guardada aquí y abierta en GitHub para envia
 document.querySelectorAll('[data-juego][data-parche]').forEach(function(c){
 var btn=c.querySelector('.patchbtn'),input=c.querySelector('.patchfile'),nota=c.querySelector('.patchnota');
 if(!btn||!input)return;
-var textoBtn='Solo parche · desde 1.0, 1.1 o 1.2 → '+c.dataset.hasta;
+var textoBtn='Solo parche · desde cualquier versión anterior → '+c.dataset.hasta;
 function pesoCompleto(){var b=c.querySelector('[data-dev][aria-pressed="true"]');var d=b?b.dataset.dev:'';return d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso}
 c._patchRefresh=function(){var est=c.dataset.estado||'nuevo';
 if(est==='ultima')btn.textContent='Descargar otra vez · '+pesoCompleto();
 else if(est==='actualizar-parche')btn.textContent='¿Prefieres el juego completo? · '+pesoCompleto();
 else btn.textContent=textoBtn;
 if(est==='ultima')nota.innerHTML='Ya tienes la <b>'+c.dataset.hasta+'</b> en este dispositivo. No necesitas descargar nada; solo si lo borraste, usa «Descargar otra vez».';
-else if(est==='actualizar-parche')nota.innerHTML='Actualización lista: toca <b>Actualizar</b> arriba y elige tu .PBP, vale la <b>1.0, 1.1 o 1.2</b>: la página detecta tu versión y baja solo el parche correcto directo a la '+c.dataset.hasta+'. Si minimizas se pausa y al volver continúa solo desde lo guardado, sin gastar datos otra vez.';
-else nota.innerHTML='¿Ya tienes la <b>1.0, 1.1 o 1.2</b>? Con <b>Solo parche</b> actualizas directo a la '+c.dataset.hasta+' bajando solo lo que cambió. Toca el botón, elige tu archivo <b>.PBP</b> y la página detecta tu versión y crea el juego nuevo listo para PPSSPP.'};
+else if(est==='actualizar-parche')nota.innerHTML='Actualización lista: toca <b>Actualizar</b> arriba y elige tu .PBP, vale <b>cualquier versión anterior</b>: la página detecta tu versión y baja solo el parche correcto directo a la '+c.dataset.hasta+'. Si minimizas se pausa y al volver continúa solo desde lo guardado, sin gastar datos otra vez.';
+else nota.innerHTML='¿Ya tienes una <b>versión anterior</b>? Con <b>Solo parche</b> actualizas directo a la '+c.dataset.hasta+' bajando solo lo que cambió. Toca el botón, elige tu archivo <b>.PBP</b> y la página detecta tu versión y crea el juego nuevo listo para PPSSPP.'};
 btn.textContent=textoBtn;if(c.dataset.estado)c._patchRefresh();
 var panel=document.createElement('div');
 panel.className='patchprog';panel.hidden=true;panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');
@@ -285,10 +285,10 @@ var est=c.dataset.estado||'nuevo';
 if(c.dataset.parcheDirecto==='1'){c.dataset.parcheDirecto=''}
 else if(est==='ultima'||est==='actualizar-parche'){c.dataset.forzar='1';var dl=c.querySelector('.dl');if(dl)dl.click();return}
 saveBox.innerHTML='';cancelar.hidden=true;
-paso(1,0,'Elige tu archivo viejo','Busca tu juego (.PBP, vale 1.0, 1.1 o 1.2) y tócalo. La página detecta tu versión y baja solo el parche correcto.');
+paso(1,0,'Elige tu archivo viejo','Busca tu juego (.PBP de cualquier versión anterior) y tócalo. La página detecta tu versión y baja solo el parche correcto.');
 input.click();
 };
-input.onchange=function(){var f=input.files&&input.files[0];input.value='';if(!f){paso(1,0,'No elegiste ningún archivo','Toca otra vez «Actualizar» y elige tu .PBP (1.0, 1.1 o 1.2).');return}aplicar(f)};
+input.onchange=function(){var f=input.files&&input.files[0];input.value='';if(!f){paso(1,0,'No elegiste ningún archivo','Toca otra vez «Actualizar» y elige tu .PBP anterior.');return}aplicar(f)};
 var cancelarParche=false;
 cancelar.onclick=function(){cancelarParche=true;if(xhr)xhr.abort()};
 // El parche bajado (o a medias) se guarda en el teléfono: si minimizas,
@@ -465,7 +465,7 @@ paso(5,100,'Ya tienes la '+c.dataset.hasta+' ✓','Ese archivo ya es la última 
 nota.textContent='Ya tienes la '+c.dataset.hasta+' ✓. No necesitas descargar nada.';
 btn.disabled=false;ocupado=false;if(c._pintarBoton)c._pintarBoton()}
 else if(m==='cancelado')fallo('Actualización cancelada','No se creó nada y tu archivo viejo quedó intacto. Lo ya bajado del parche quedó guardado: al reintentar continúa desde ahí sin gastar datos otra vez.');
-else if(m==='version')fallo('Ese archivo no es una versión conocida','Elegiste '+nombreArchivo+', pero no coincide con la 1.0, 1.1 ni 1.2 de esta tarjeta. Elige tu .PBP de este juego o descarga el juego completo con el botón de abajo.');
+else if(m==='version')fallo('Ese archivo no es una versión conocida','Elegiste '+nombreArchivo+', pero no coincide con ninguna versión anterior de esta tarjeta. Elige tu .PBP de este juego o descarga el juego completo con el botón de abajo.');
 else if(m==='sin-gzip'||m==='sin-cripto')fallo('Tu navegador no puede aplicar el parche','Safari no dejó descomprimir o comprobar el parche en este teléfono. Descarga el juego completo arriba.');
 else if(m==='formato')fallo('El parche no se pudo aplicar','El parche bajó incompleto o dañado. Revisa la conexión y toca «Reintentar actualización», o descarga el juego completo con el botón de abajo.');
 else fallo('No se pudo bajar el parche','La conexión falló durante la descarga. Tu archivo viejo quedó intacto y lo bajado quedó guardado: revisa la conexión y toca «Reintentar actualización», continúa desde ahí.');
@@ -473,7 +473,7 @@ else fallo('No se pudo bajar el parche','La conexión falló durante la descarga
 }});
 </script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
-window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=20',{updateViaCache:'none'}).then(function(reg){
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=21',{updateViaCache:'none'}).then(function(reg){
 reg.update();setInterval(function(){reg.update()},3600000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
 }).catch(function(){})})}</script><script>function actualizarPagina(){var b=document.getElementById('btn-actualizar');if(b){b.disabled=true;b.textContent='Actualizando…'}var hecho=false;function recargar(){if(hecho)return;hecho=true;var u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}setTimeout(recargar,4000);var tareas=[];if('caches' in window)tareas.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if('serviceWorker' in navigator)tareas.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));Promise.all(tareas).then(recargar).catch(recargar)}</script><script>(function(){document.querySelectorAll('.shots').forEach(function(s){var card=s.closest('[data-juego]');var esLucha=card&&card.dataset.juego==='steel-and-shadow';s.querySelectorAll('img').forEach(function(img,i){var f=document.createElement('figure');img.parentNode.insertBefore(f,img);f.appendChild(img);if(esLucha&&i===0){var b=document.createElement('span');b.className='badge';b.textContent='★ NUEVA HEROÍNA: YISI';f.appendChild(b);}var c=document.createElement('figcaption');c.textContent=img.alt||'';f.appendChild(c);});var pausa=false;s.addEventListener('touchstart',function(){pausa=true;},{passive:true});s.addEventListener('mouseenter',function(){pausa=true;});setInterval(function(){if(pausa||document.hidden)return;var w=s.clientWidth*.8;if(s.scrollLeft+s.clientWidth>=s.scrollWidth-10){s.scrollTo({left:0,behavior:'smooth'});}else{s.scrollBy({left:w,behavior:'smooth'});}},4200);});})();</script>
