@@ -100,4 +100,9 @@ var r={nombre:nombre||'Anónimo',estrellas:estrellas,texto:texto};mine.unshift(r
 var titulo='Reseña '+j+' · '+estrellas+' estrellas',cuerpo='Juego: '+j+'\nNombre: '+r.nombre+'\nEstrellas: '+estrellas+'/5\n\n'+texto;
 window.open('https://github.com/felixvaldoria/felixvaldoria.github.io/issues/new?title='+encodeURIComponent(titulo)+'&body='+encodeURIComponent(cuerpo),'_blank');
 form.texto.value='';alert('Reseña guardada aquí y abierta en GitHub para enviarla. Al aprobarla aparecerá para todos.')}});
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').then(function(reg){
+setInterval(function(){reg.update()},3600000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
+}).catch(function(){})})}</script></body></html>
