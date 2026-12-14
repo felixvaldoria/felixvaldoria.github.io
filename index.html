@@ -3,46 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STEEL &amp; SHADOW · AETHER CORE — Juegos PSP</title>
-<meta name="description" content="Dos juegos homebrew para PSP y PPSSPP: STEEL & SHADOW, lucha estilo Killer Instinct, y AETHER CORE, metroidvania de Arlen.">
+<title>STEEL &amp; SHADOW · AETHER CORE — Juegos para PSP</title>
+<meta name="description" content="Dos juegos homebrew épicos para PSP y PPSSPP: STEEL & SHADOW, lucha de combos estilo Killer Instinct, y AETHER CORE, metroidvania de Arlen. Descarga directa, sin descomprimir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STEEL & SHADOW · AETHER CORE — Juegos para PSP">
+<meta property="og:description" content="Lucha de combos y metroidvania espacial. Gratis, descarga directa para PPSSPP en iPhone, Android o PSP.">
+<meta property="og:url" content="https://felixvaldoria.github.io/">
+<meta property="og:image" content="https://felixvaldoria.github.io/lucha/entrega-portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STEEL & SHADOW · AETHER CORE">
+<meta name="twitter:description" content="Dos juegos homebrew épicos para PSP y PPSSPP. Descarga directa.">
+<meta name="twitter:image" content="https://felixvaldoria.github.io/lucha/entrega-portada.jpg">
+<meta name="theme-color" content="#070a16">
 <style>
 *{box-sizing:border-box;margin:0}
-body{background:#0b0e1a;color:#eef1ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
-header{text-align:center;padding:28px 16px 8px}
-header h1{font-size:clamp(22px,6vw,34px);letter-spacing:.04em}
-header p{color:#aab4d8;margin-top:6px}
-main{display:grid;gap:18px;padding:18px 14px 10px;max-width:980px;margin:auto}
-@media(min-width:760px){main{grid-template-columns:1fr 1fr}}
-.card{background:#141a30;border:1px solid #2a3460;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:480/272;object-fit:cover;display:block}
-.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-h2{font-size:24px;letter-spacing:.03em}
-.steel{color:#cfd8ff}.steel b{color:#ffc93c}.steel span{color:#57d7ff}
-.aether{color:#7dffd4}
-.autor{color:#aab4d8;font-size:14px}
-.historia{color:#d6dcf5;font-size:15px}
+:root{--fondo:#070a16;--panel:#111830;--borde:#2a3460;--texto:#eef1ff;--suave:#aab4d8;--oro:#ffc93c;--cian:#57d7ff;--menta:#7dffd4}
+body{background:radial-gradient(900px 500px at 50% -100px,#1d2a5e 0,var(--fondo) 60%);color:var(--texto);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+a{color:inherit}
+.hero{position:relative;text-align:center;padding:34px 16px 22px;overflow:hidden}
+.hero .arte{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:980px;margin:0 auto 18px}
+.hero .arte img{width:100%;aspect-ratio:480/272;object-fit:cover;border-radius:14px;border:1px solid var(--borde);box-shadow:0 12px 40px #000a}
+.hero h1{font-size:clamp(28px,7vw,52px);letter-spacing:.05em;text-shadow:0 0 24px #57d7ff66,0 4px 0 #000}
+.hero h1 .oro{color:var(--oro)} .hero h1 .cian{color:var(--cian)} .hero h1 .menta{color:var(--menta)}
+.lema{color:var(--suave);font-size:clamp(15px,4vw,19px);margin-top:8px}
+.insignias{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.insignias span{background:#ffffff14;border:1px solid var(--borde);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+main{max-width:980px;margin:auto;padding:6px 14px 8px;display:grid;gap:18px}
+@media(min-width:780px){.juegos{grid-template-columns:1fr 1fr}}
+.juegos{display:grid;gap:18px}
+.card{background:linear-gradient(180deg,#16204a,var(--panel));border:1px solid var(--borde);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 44px #0009}
+.card>img{width:100%;aspect-ratio:480/272;object-fit:cover;display:block}
+.body{padding:18px;display:flex;flex-direction:column;gap:11px;flex:1}
+h2{font-size:clamp(24px,6vw,32px);letter-spacing:.04em}
+.steel b{color:var(--oro)} .steel span{color:var(--cian)} .aether{color:var(--menta);text-shadow:0 0 18px #7dffd455}
+.autor{color:var(--suave);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.historia{color:#d6dcf5}
+ul{list-style:none;display:grid;gap:6px;color:#d6dcf5;font-size:15px}
+ul li::before{content:"◆ ";color:var(--oro)}
+.aether-lista li::before{color:var(--menta)}
 .datos{color:#8fa0cc;font-size:13px}
 .botones{margin-top:auto;display:grid;gap:8px}
-a.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px;border-radius:12px}
-.descargar{background:#ffc93c;color:#1a1400}
-.ver{background:#232c52;color:#eef1ff;border:1px solid #3a4780}
-footer{text-align:center;color:#7d89b5;font-size:13px;padding:14px 16px 30px}
-footer a{color:#aab4d8}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:13px;font-size:16px}
+.descargar{background:linear-gradient(180deg,#ffd95e,var(--oro));color:#1a1400;box-shadow:0 8px 24px #ffc93c44}
+.descargar.menta{background:linear-gradient(180deg,#a8ffe4,var(--menta));box-shadow:0 8px 24px #7dffd444}
+.ver{background:#232c52;border:1px solid #3a4780}
+section.bloque{background:#0d1330cc;border:1px solid var(--borde);border-radius:20px;padding:18px}
+section.bloque h3{font-size:20px;margin-bottom:10px;letter-spacing:.03em}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:780px){.galeria{grid-template-columns:repeat(3,1fr)}}
+.galeria img{width:100%;aspect-ratio:480/272;object-fit:cover;border-radius:10px;border:1px solid var(--borde)}
+.columnas{display:grid;gap:14px}
+@media(min-width:780px){.columnas{grid-template-columns:1fr 1fr}}
+.columnas p,.columnas li{color:#d6dcf5;font-size:15px}
+kbd{background:#232c52;border:1px solid #3a4780;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:700}
+footer{text-align:center;color:#7d89b5;font-size:13px;padding:16px 16px 34px}
+footer a{color:var(--suave)}
 </style>
 </head>
 <body>
-<header>
-<h1>🎮 Nuestros juegos para PSP</h1>
-<p>Dos juegos homebrew, listos para abrir en PPSSPP o en tu PSP. Sin descomprimir nada.</p>
+<header class="hero">
+<div class="arte">
+<img src="lucha/entrega-portada.jpg" alt="STEEL &amp; SHADOW: los cinco héroes">
+<img src="aether-core/entrega-cine-entrada.jpg" alt="AETHER CORE: la nave ardiendo en la reentrada">
+</div>
+<h1>STEEL <span class="oro">&amp;</span> <span class="cian">SHADOW</span> · <span class="menta">AETHER CORE</span></h1>
+<p class="lema">Dos juegos homebrew épicos para PSP. Combos imposibles y un planeta por explorar.</p>
+<div class="insignias"><span>🎮 PSP / PPSSPP</span><span>📱 iPhone y Android</span><span>⬇ Descarga directa</span><span>🆓 Gratis</span></div>
 </header>
 <main>
+<div class="juegos">
 <section class="card">
-<img src="lucha/entrega-portada.jpg" alt="STEEL &amp; SHADOW: los cinco héroes">
+<img src="lucha/entrega-portada.jpg" alt="Los cinco héroes de STEEL &amp; SHADOW" loading="lazy">
 <div class="body">
-<h2 class="steel">STEEL <b>&amp;</b> <span>SHADOW</span></h2>
 <p class="autor">Juego de pelea de Felix</p>
-<p class="historia">Cinco héroes —VULCAN el robot, KAGE el ninja, THORNE, FENRIR el lobo y FREYA del hacha— se enfrentan en combos largos estilo Killer Instinct: breakers, shadow, ULTRA y remates cinematográficos únicos. Cada héroe pelea su propia ruta de fases hasta su jefe final.</p>
-<p class="datos">PSP / PPSSPP · Descarga directa · <b>11,4 MB</b> (11.382.292 bytes)</p>
+<h2 class="steel">STEEL <b>&amp;</b> <span>SHADOW</span></h2>
+<p class="historia">Cinco héroes —VULCAN el robot, KAGE el ninja, THORNE del musgo, FENRIR el lobo y FREYA del hacha— chocan en la azotea y el dojo. Cada uno pelea su ruta de fases hasta su jefe final, con su historia, su voz y su remate.</p>
+<ul>
+<li>Combos largos estilo Killer Instinct: breakers, counter, shadow y ULTRA</li>
+<li>Remates cinematográficos únicos con el rival al 10% de vida</li>
+<li>FENRIR se transforma en lobo con MOONFURY</li>
+<li>Entrenamiento, dificultades y anunciador con voz real</li>
+</ul>
+<p class="datos">PSP / PPSSPP · <b>11,4 MB</b> (11.382.292 bytes)</p>
 <div class="botones">
 <a class="btn descargar" href="lucha/SteelAndShadow.PBP">⬇ Descargar STEEL &amp; SHADOW</a>
 <a class="btn ver" href="lucha/">Ver el juego</a>
@@ -50,19 +92,55 @@ footer a{color:#aab4d8}
 </div>
 </section>
 <section class="card">
-<img src="aether-core/entrega-terreno-am2r.jpg" alt="AETHER CORE: terreno irregular del planeta">
+<img src="aether-core/entrega-terreno-am2r.jpg" alt="Terreno irregular del planeta en AETHER CORE" loading="lazy">
 <div class="body">
-<h2 class="aether">AETHER CORE</h2>
 <p class="autor">Metroidvania de Arlen</p>
-<p class="historia">Año 4002. Un incidente en la planta de Nuevo Gibraltar convirtió a la gente en zombies espaciales. Nasgar Crous se estrella en un planeta desconocido buscando el Kriptoplas, el mineral que es la cura. Trae la cura… o no vuelvas.</p>
-<p class="datos">PSP / PPSSPP · Descarga directa · <b>1,54 MB</b> (1.540.514 bytes)</p>
+<h2 class="aether">AETHER CORE</h2>
+<p class="historia">Año 4002. Un incidente en la planta de Nuevo Gibraltar convirtió a la gente en zombies espaciales. Nasgar Crous se estrella en un planeta desconocido buscando el Kriptoplas, el mineral que es la cura. <b>Trae la cura… o no vuelvas.</b></p>
+<ul class="aether-lista">
+<li>Exploración estilo Super Metroid: sectores, puertas y atajos</li>
+<li>Guardianes antiguos que entregan módulos y rayos</li>
+<li>Mapa que se revela, escáner de pasajes ocultos y salas de salva</li>
+<li>Jefes con mecánica y cinemáticas de historia</li>
+</ul>
+<p class="datos">PSP / PPSSPP · <b>1,54 MB</b> (1.537.998 bytes)</p>
 <div class="botones">
-<a class="btn descargar" href="aether-core/AetherCore.PBP">⬇ Descargar AETHER CORE</a>
+<a class="btn descargar menta" href="aether-core/AetherCore.PBP">⬇ Descargar AETHER CORE</a>
 <a class="btn ver" href="aether-core/">Ver el juego</a>
 </div>
 </div>
 </section>
+</div>
+
+<section class="bloque">
+<h3>📸 Capturas</h3>
+<div class="galeria">
+<img src="lucha/entrega-remate-vulcan.jpg" alt="Remate de VULCAN" loading="lazy">
+<img src="aether-core/entrega-luz-suave.jpg" alt="Luz suave en la caverna" loading="lazy">
+<img src="lucha/entrega-jefe-golem.jpg" alt="Jefe Guardián del Taller" loading="lazy">
+<img src="aether-core/entrega-cine-jefe.jpg" alt="Cinemática de la Aracno-Reina" loading="lazy">
+<img src="lucha/entrega-moonfury.jpg" alt="FENRIR en forma bestia" loading="lazy">
+<img src="aether-core/entrega-sala-salva.jpg" alt="Sala de salva" loading="lazy">
+</div>
+</section>
+
+<section class="bloque">
+<h3>🕹 Cómo jugar</h3>
+<div class="columnas">
+<div>
+<p><b>En qué se juega:</b> PPSSPP en iPhone o Android, o una PSP de verdad. Descargas el archivo y lo abres directo en el emulador: sin descomprimir, sin pasos raros.</p>
+<p style="margin-top:8px"><b>STEEL &amp; SHADOW:</b> <kbd>▢</kbd> puño ligero · <kbd>△</kbd> puño fuerte · <kbd>✕</kbd> patada ligera · <kbd>○</kbd> patada fuerte · adelante+puño especial · <kbd>L</kbd>/<kbd>R</kbd> shadow en combo · <kbd>L</kbd>+<kbd>R</kbd> remate con el rival casi muerto.</p>
+</div>
+<div>
+<p><b>AETHER CORE:</b> cruceta o stick para moverte · <kbd>✕</kbd> saltar · <kbd>▢</kbd> disparar (mantén para cargado) · <kbd>L</kbd>/<kbd>R</kbd> apuntar en diagonal · <kbd>○</kbd> deslizar · <kbd>△</kbd> cambiar rayo · <kbd>SELECT</kbd> mapa · <kbd>START</kbd> pausa.</p>
+<p style="margin-top:8px">Comparte esta página con quien quieras: los dos juegos son gratis y pesan poco.</p>
+</div>
+</div>
+</section>
 </main>
-<footer>Hechos con packs gratuitos y créditos en cada página · <a href="valdoria.html">VALDORIA (en pausa)</a></footer>
+<footer>
+Créditos: STEEL &amp; SHADOW — SpriteCanvas (CC0), hsdsz, elie automata, SovDigital, voz DRAGON de VoiceBosch (CC-BY-SA 4.0), fuentes Metal Mania y Rajdhani (OFL). AETHER CORE, de Arlen — Space Sara de Emcee Flesher (OGA-BY 3.0), SiriusForge, ansimuz (CC0), lukyaforge, Neon Salvage de NKKstudio. Detalle completo en la página de cada juego.<br>
+<a href="valdoria.html">VALDORIA (en pausa)</a>
+</footer>
 </body>
 </html>
