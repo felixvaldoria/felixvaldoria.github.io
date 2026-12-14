@@ -53,6 +53,7 @@ img{max-width:100%}p,.nota,.review,.review p{overflow-wrap:break-word}.review b{
 .camino figcaption{font-size:12.5px;color:#3c4043;line-height:1.35;margin-top:6px}
 .camino figcaption b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#01875f;color:#fff;font-size:12px;margin-bottom:3px}
 .patchbtn{display:block;width:100%;background:#e6f4ea;color:#01875f;border:1px dashed #01875f;font:inherit;font-weight:800;border-radius:999px;padding:12px;margin-top:8px;cursor:pointer}.patchbtn:disabled{opacity:.55;cursor:default}.patchnota{margin:8px 2px 0}
+.patchprog{margin-top:12px;border:2px solid #01875f;background:#f2fbf6;border-radius:18px;padding:16px;text-align:left}.patchprog[hidden]{display:none}.patchprog.error{border-color:#b3261e;background:#fff4f2}.patchprog h3{margin:0 0 6px;font-size:19px}.patchdetail{margin:6px 0 12px;color:#3c4043;overflow-wrap:anywhere}.patchbar{height:14px;background:#dcebe2;border-radius:999px;overflow:hidden}.patchbar i{display:block;height:100%;width:0;background:#01875f;border-radius:999px;transition:width .2s}.patchpct{font-size:28px;font-weight:900;color:#01875f;margin:8px 0 2px}.patchsteps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;color:#80868b;font-size:15px}.patchsteps li:before{content:'○ ';font-weight:900}.patchsteps li.activo{color:#1f1f1f;font-weight:800}.patchsteps li.activo:before{content:'● ';color:#01875f}.patchsteps li.hecho{color:#01875f}.patchsteps li.hecho:before{content:'✓ '}.patchsave{display:block;text-align:center;background:#01875f;color:#fff!important;text-decoration:none;font-weight:900;border-radius:999px;padding:15px;margin-top:14px;font-size:17px}.patchcancel{margin-top:12px;border:1px solid #80868b;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700}.patchcancel[hidden]{display:none}
 </style></head><body>
 <header class="top"><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.7 1.6a2.4 2.4 0 0 1-3.6 1L15.5 16h-7l-1.8 1.6a2.4 2.4 0 0 1-3.6-1L2.4 15A5 5 0 0 1 7 8z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r=".7" fill="currentColor"/><circle cx="18" cy="14" r=".7" fill="currentColor"/></svg>Juegos de Felix y Arlen</b><button id="btn-actualizar" type="button" onclick="actualizarPagina()" style="border:1px solid #01875f;background:#fff;color:#01875f;border-radius:999px;padding:7px 12px;font:600 13px system-ui;white-space:nowrap;cursor:pointer">↻ Actualizar página</button></header><main><section class="card" data-juego="steel-and-shadow" data-pbp="lucha/SteelAndShadow.PBP" data-zip="lucha/steel-and-shadow.zip" data-pbp-peso="18,92 MB" data-zip-peso="11,67 MB" data-pbp-bytes="18921472" data-zip-bytes="11669158" data-parche="lucha/SteelAndShadow-parche-1.2-a-1.3.gz" data-parche-peso="1,99 MB" data-parche-bytes="1988357" data-desde="1.2" data-hasta="1.3">
 <div class="head"><img class="icon" decoding="async" src="lucha/entrega-portada-web.webp" alt="Icono de STEEL & SHADOW"><div><h1>STEEL & SHADOW</h1><p class="autor">Felix</p><p class="sub">Lucha · Gratis · PPSSPP</p></div></div>
@@ -161,20 +162,76 @@ form.texto.value='';alert('Reseña guardada aquí y abierta en GitHub para envia
 // juego nuevo en el navegador desde el .PBP viejo del usuario. Formato
 // FPCH1 (ver ~/workspace/psp-game/tools/parche.py): cabecera con tamaños
 // y SHA-256 de viejo/nuevo + operaciones COPY/INSERT, todo en gzip.
+// UX iOS: panel grande paso a paso; nunca dejar al usuario sin saber qué pasa.
 document.querySelectorAll('[data-juego][data-parche]').forEach(function(c){
 var btn=c.querySelector('.patchbtn'),input=c.querySelector('.patchfile'),nota=c.querySelector('.patchnota');
 if(!btn||!input)return;
-btn.textContent='Solo parche '+c.dataset.desde+' → '+c.dataset.hasta+' · '+c.dataset.parchePeso;
+var textoBtn='Solo parche '+c.dataset.desde+' → '+c.dataset.hasta+' · '+c.dataset.parchePeso;
+btn.textContent=textoBtn;
+var panel=document.createElement('div');
+panel.className='patchprog';panel.hidden=true;panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');
+panel.innerHTML='<h3 class="patchtitle">Solo parche</h3><p class="patchdetail"></p><div class="patchpct">0%</div><div class="patchbar"><i></i></div><ol class="patchsteps"><li data-paso="1">Archivo elegido</li><li data-paso="2">Descargando el parche</li><li data-paso="3">Comprobando tu juego '+c.dataset.desde+'</li><li data-paso="4">Creando el juego '+c.dataset.hasta+'</li><li data-paso="5">Guardar el juego nuevo</li></ol><button class="patchcancel" type="button" hidden>Cancelar descarga</button><span class="patchsavebox"></span>';
+nota.parentNode.insertBefore(panel,nota.nextSibling);
+var titulo=panel.querySelector('.patchtitle'),detalle=panel.querySelector('.patchdetail'),pct=panel.querySelector('.patchpct'),barra=panel.querySelector('.patchbar i'),cancelar=panel.querySelector('.patchcancel'),saveBox=panel.querySelector('.patchsavebox');
+var xhr=null,ocupado=false,urlGuardado=null;
+function fmt(n){return n<1000000?Math.max(1,Math.round(n/1000))+' KB':(n/1000000).toFixed(2).replace('.',',')+' MB'}
+function bytes(n){return n.toLocaleString('es-ES')+' bytes'}
+function pintar(p){p=Math.max(0,Math.min(100,Math.floor(p)));pct.textContent=p+'%';barra.style.width=p+'%'}
+function paso(n,p,t,d){
+panel.hidden=false;panel.classList.remove('error');
+panel.querySelectorAll('.patchsteps li').forEach(function(li){var x=+li.dataset.paso;li.className=x<n?'hecho':(x===n?'activo':'')});
+titulo.textContent=t;detalle.textContent=d;pintar(p);
+if(panel.scrollIntoView)try{panel.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){panel.scrollIntoView()}
+}
+function fallo(t,d){
+panel.hidden=false;panel.classList.add('error');titulo.textContent=t;detalle.textContent=d;pintar(0);cancelar.hidden=true;saveBox.innerHTML='';
+nota.textContent=d;btn.disabled=false;btn.textContent='Reintentar Solo parche · '+c.dataset.parchePeso;ocupado=false;
+if(panel.scrollIntoView)try{panel.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){panel.scrollIntoView()}
+}
 function hex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
-btn.onclick=function(){input.click()};
-input.onchange=function(){var f=input.files&&input.files[0];input.value='';if(!f)return;aplicar(f)};
+function respirar(){return new Promise(function(r){setTimeout(r,0)})}
+btn.onclick=function(){
+if(ocupado)return;
+saveBox.innerHTML='';cancelar.hidden=true;
+paso(1,0,'Elige tu archivo viejo','Busca tu juego '+c.dataset.desde+' (.PBP) y tócalo. Al elegirlo, aquí verás su nombre y empezará la descarga del parche de '+c.dataset.parchePeso+'.');
+input.click();
+};
+input.onchange=function(){var f=input.files&&input.files[0];input.value='';if(!f){paso(1,0,'No elegiste ningún archivo','Toca otra vez «Solo parche» y elige tu .PBP '+c.dataset.desde+'.');return}aplicar(f)};
+cancelar.onclick=function(){if(xhr)xhr.abort()};
+function bajarParche(nombreArchivo){
+return new Promise(function(resolve,reject){
+var esperado=+c.dataset.parcheBytes||0,ultimo=0,ultimoAt=Date.now(),avisado=false;
+paso(2,0,'Descargando el parche…','Archivo elegido: '+nombreArchivo+'. Bajando '+c.dataset.parchePeso+' ('+bytes(esperado)+'). No cierres esta página.');
+cancelar.hidden=false;
+var vigia=setInterval(function(){
+if(!ocupado){clearInterval(vigia);return}
+if(Date.now()-ultimoAt>8000&&!avisado){avisado=true;titulo.textContent='Sigue descargando el parche…';detalle.textContent='La conexión va lenta, pero no está parado: van '+fmt(ultimo)+' de '+c.dataset.parchePeso+'. Espera sin cerrar la página.'}
+},1000);
+xhr=new XMLHttpRequest();xhr.open('GET',c.dataset.parche,true);xhr.responseType='arraybuffer';
+xhr.onprogress=function(ev){
+var hecho=ev.loaded||0,total=esperado||ev.total||0;
+if(hecho!==ultimo){ultimo=hecho;ultimoAt=Date.now()}
+var p=total?hecho*100/total:0;if(hecho>0&&p<1)p=1;
+titulo.textContent='Descargando el parche…';
+detalle.textContent='Archivo elegido: '+nombreArchivo+'. Van '+fmt(hecho)+' de '+c.dataset.parchePeso+'. No cierres esta página.';
+pintar(p);
+};
+xhr.onload=function(){clearInterval(vigia);cancelar.hidden=true;var r=xhr.response,ok=xhr.status>=200&&xhr.status<300&&r;xhr=null;if(ok){pintar(100);resolve(r)}else reject(new Error('red'))};
+xhr.onerror=function(){clearInterval(vigia);cancelar.hidden=true;xhr=null;reject(new Error('red'))};
+xhr.onabort=function(){clearInterval(vigia);cancelar.hidden=true;xhr=null;reject(new Error('cancelado'))};
+xhr.send();
+});
+}
 async function aplicar(f){
-btn.disabled=true;
+ocupado=true;btn.disabled=true;btn.textContent='Aplicando parche…';saveBox.innerHTML='';
+if(urlGuardado){URL.revokeObjectURL(urlGuardado);urlGuardado=null}
+var nombreArchivo=f.name+' · '+fmt(f.size)+' ('+bytes(f.size)+')';
 try{
-nota.textContent='Bajando solo el parche ('+c.dataset.parchePeso+')…';
-var res=await fetch(c.dataset.parche,{cache:'no-store'});
-if(!res.ok)throw new Error('red');
-var gz=await res.arrayBuffer();
+paso(1,100,'Archivo elegido ✓',nombreArchivo+'. Ahora sí empieza la descarga del parche.');
+await respirar();
+var gz=await bajarParche(nombreArchivo);
+paso(3,0,'Parche descargado ✓','Descomprimiendo y comprobando que tu archivo sea de verdad la versión '+c.dataset.desde+'…');
+await respirar();
 var raw;
 if(window.DecompressionStream){
 var ds=new DecompressionStream('gzip');
@@ -186,35 +243,44 @@ function u64(){var v=0;for(var i=7;i>=0;i--)v=v*256+p[pos+i];pos+=8;return v}
 function hash32(){var h=hex(p.slice(pos,pos+32));pos+=32;return h}
 if(texto(5)!=='FPCH1')throw new Error('formato');
 var oldLen=u64(),oldHash=hash32(),newLen=u64(),newHash=hash32();
-nota.textContent='Comprobando tu juego '+c.dataset.desde+'…';
+if(f.size!==oldLen)throw new Error('version');
+detalle.textContent='Leyendo tu archivo '+nombreArchivo+'…';await respirar();
 var oldBuf=await f.arrayBuffer();
-if(oldBuf.byteLength!==oldLen)throw new Error('version');
-var old=new Uint8Array(oldBuf);
+detalle.textContent='Comprobando la huella de tu juego '+c.dataset.desde+'… puede tardar unos segundos.';await respirar();
+if(!window.crypto||!crypto.subtle)throw new Error('sin-cripto');
 if(hex(await crypto.subtle.digest('SHA-256',oldBuf))!==oldHash)throw new Error('version');
-nota.textContent='Creando el juego '+c.dataset.hasta+' en tu teléfono…';
-var out=new Uint8Array(newLen),o=0;
+var old=new Uint8Array(oldBuf);
+paso(4,0,'Creando el juego '+c.dataset.hasta+'…','Tu archivo es correcto ✓. Creando el juego nuevo en tu teléfono, sin bajarlo entero.');
+await respirar();
+var out=new Uint8Array(newLen),o=0,ultimoPintado=0;
 function varint(){var v=0,s=0;while(true){var b=p[pos++];v+=(b&0x7f)*Math.pow(2,s);s+=7;if(!(b&0x80))return v}}
 while(pos<p.length){var t=p[pos++];
 if(t===0x43){var off=varint(),ln=varint();out.set(old.subarray(off,off+ln),o);o+=ln}
 else if(t===0x49){var ln2=varint();out.set(p.subarray(pos,pos+ln2),o);pos+=ln2;o+=ln2}
-else throw new Error('formato')}
+else throw new Error('formato');
+if(o-ultimoPintado>1500000){ultimoPintado=o;pintar(o*100/newLen);detalle.textContent='Creando el juego '+c.dataset.hasta+': '+fmt(o)+' de '+fmt(newLen)+'. No cierres esta página.';await respirar()}
+}
 if(o!==newLen)throw new Error('formato');
+pintar(100);detalle.textContent='Comprobando que el juego '+c.dataset.hasta+' quedó exacto…';await respirar();
 if(hex(await crypto.subtle.digest('SHA-256',out))!==newHash)throw new Error('formato');
 var name=c.dataset.pbp.split('/').pop();
-var obj=URL.createObjectURL(new Blob([out],{type:'application/octet-stream'}));
-var a=document.createElement('a');a.href=obj;a.download=name;document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(obj)},120000);
-nota.innerHTML='¡Listo! Juego '+c.dataset.hasta+' creado sin bajarlo entero. Si no se guardó solo, <a href="'+obj+'" download="'+name+'">toca aquí para guardarlo</a> y ábrelo con PPSSPP.';
+urlGuardado=URL.createObjectURL(new Blob([out],{type:'application/octet-stream'}));
+paso(5,100,'¡Listo! Juego '+c.dataset.hasta+' creado ✓','Falta solo guardarlo: toca el botón verde de abajo. Quedará como '+name+' ('+fmt(newLen)+', '+bytes(newLen)+') y se abre con PPSSPP.');
+saveBox.innerHTML='<a class="patchsave" href="'+urlGuardado+'" download="'+name+'">Guardar juego '+c.dataset.hasta+' · '+fmt(newLen)+'</a>';
+nota.textContent='Parche aplicado. Toca «Guardar juego '+c.dataset.hasta+'» en el recuadro verde y luego ábrelo con PPSSPP.';
+btn.disabled=false;btn.textContent=textoBtn;ocupado=false;
 }catch(e){
-if(e&&e.message==='version')nota.textContent='Ese archivo no es la versión '+c.dataset.desde+' de este juego. Elige tu .PBP viejo correcto o descarga el juego completo arriba.';
-else if(e&&e.message==='sin-gzip')nota.textContent='Tu navegador no puede aplicar el parche. Descarga el juego completo arriba.';
-else nota.textContent='No se pudo bajar el parche. Revisa la conexión e inténtalo otra vez, o descarga el juego completo arriba.';
+var m=e&&e.message;
+if(m==='cancelado')fallo('Descarga del parche cancelada','No se creó nada y tu archivo viejo quedó intacto. Toca «Reintentar Solo parche» cuando quieras.');
+else if(m==='version')fallo('Ese archivo no es la versión '+c.dataset.desde,'Elegiste '+nombreArchivo+', pero no coincide con el juego '+c.dataset.desde+' de esta tarjeta. Elige el .PBP viejo correcto o descarga el juego completo arriba.');
+else if(m==='sin-gzip'||m==='sin-cripto')fallo('Tu navegador no puede aplicar el parche','Safari no dejó descomprimir o comprobar el parche en este teléfono. Descarga el juego completo arriba.');
+else if(m==='formato')fallo('El parche no se pudo aplicar','El parche bajó incompleto o dañado. Revisa la conexión y toca «Reintentar Solo parche», o descarga el juego completo arriba.');
+else fallo('No se pudo bajar el parche','La conexión falló durante la descarga. Tu archivo viejo quedó intacto: revisa la conexión y toca «Reintentar Solo parche».');
 }
-btn.disabled=false;
 }});
 </script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
-window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=10',{updateViaCache:'none'}).then(function(reg){
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=12',{updateViaCache:'none'}).then(function(reg){
 reg.update();setInterval(function(){reg.update()},3600000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
 }).catch(function(){})})}</script><script>function actualizarPagina(){var b=document.getElementById('btn-actualizar');if(b){b.disabled=true;b.textContent='Actualizando…'}var hecho=false;function recargar(){if(hecho)return;hecho=true;var u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}setTimeout(recargar,4000);var tareas=[];if('caches' in window)tareas.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if('serviceWorker' in navigator)tareas.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));Promise.all(tareas).then(recargar).catch(recargar)}</script></body></html>
