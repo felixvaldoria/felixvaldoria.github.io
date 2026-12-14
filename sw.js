@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-14-v4';
+const VERSION = 'juegos-2026-12-14-v5';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
@@ -9,13 +9,18 @@ const PRECACHE = [
   '/aether-core/',
   '/reviews.json',
   '/lucha/entrega-portada-web.webp',
-  '/lucha/entrega-fases-selector-web.webp',
-  '/lucha/entrega-tutorial-combos-web.webp',
-  '/lucha/entrega-remate-freya-web.webp',
-  '/lucha/entrega-moonfury-web.webp',
+  '/lucha/entrega-cine-video-freya-web.webp',
+  '/lucha/entrega-escenario-fragua-web.webp',
+  '/lucha/entrega-escenario-dojo-web.webp',
+  '/lucha/entrega-escenario-bosque-web.webp',
+  '/lucha/entrega-escenario-luna-web.webp',
+  '/lucha/entrega-escenario-aldea-web.webp',
+  '/lucha/entrega-demo-atraccion-web.webp',
+  '/lucha/entrega-tipografia-selector-web.webp',
   '/aether-core/entrega-cine-entrada-web.webp',
+  '/aether-core/entrega-iconos-mapa-web.webp',
+  '/aether-core/entrega-mapa-marco-web.webp',
   '/aether-core/entrega-capsula-capas-web.webp',
-  '/aether-core/entrega-mapa-planeta-web.webp',
   '/aether-core/entrega-minimapa-hud-web.webp',
   '/aether-core/entrega-hud-misiles-web.webp',
   '/aether-core/entrega-terreno-am2r-web.webp'
