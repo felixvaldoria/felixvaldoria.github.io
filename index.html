@@ -100,29 +100,40 @@ c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.quer
 dl.href=d==='iphone'?c.dataset.pbp:c.dataset.zip;dl.removeAttribute('aria-disabled');
 dl.textContent='Descargar · '+(d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso);
 nota.textContent=d==='iphone'?'Ábrelo directo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}});
-var prog=c.querySelector('.dlprog'),ring=c.querySelector('.ring'),pct=c.querySelector('.pct'),bar=c.querySelector('.bar i'),mb=c.querySelector('.dlmb'),state=c.querySelector('.dlstate'),cancel=c.querySelector('.dlcancel'),busy=false,ctrl=null,selDev='';
+var prog=c.querySelector('.dlprog'),ring=c.querySelector('.ring'),pct=c.querySelector('.pct'),bar=c.querySelector('.bar i'),mb=c.querySelector('.dlmb'),state=c.querySelector('.dlstate'),cancel=c.querySelector('.dlcancel'),busy=false,xhr=null,selDev='';
 function fmtMB(n){return (n/1000000).toFixed(2).replace('.',',')+' MB'}
-function paint(done,total){var p=total?Math.min(100,Math.floor(done*100/total)):0;ring.style.setProperty('--p',p);pct.textContent=p+'%';bar.style.width=p+'%';mb.textContent=fmtMB(done)+' de '+(total?fmtMB(total):'-- MB')}
+function fmtSize(n){return n<1000000?Math.max(1,Math.round(n/1000))+' KB':fmtMB(n)}
+function paint(done,total){var p=total?Math.min(100,Math.floor(done*100/total)):0;if(done>0&&p<1)p=1;ring.style.setProperty('--p',p);pct.textContent=p+'%';bar.style.width=p+'%';mb.textContent=(done?fmtSize(done):'0 KB')+' de '+(total?fmtMB(total):'-- MB')}
 function setBusy(v){busy=v;dl.classList.toggle('busy',v);c.querySelectorAll('[data-dev]').forEach(function(x){x.disabled=v})}
-cancel.onclick=function(){if(ctrl)ctrl.abort()};
+cancel.onclick=function(){if(xhr)xhr.abort()};
 dl.onclick=function(e){if(!dl.href||dl.getAttribute('aria-disabled')==='true'||busy)return;
-if(!window.fetch||!window.ReadableStream||!window.Blob||!window.URL||!URL.createObjectURL)return; // descarga directa antigua
+if(!window.XMLHttpRequest||!window.Blob||!window.URL||!URL.createObjectURL)return; // descarga directa antigua
 e.preventDefault();local++;localStorage.setItem('dl-'+j,local);show(local);
 fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value)}).catch(function(){});
 var url=dl.href,name=decodeURIComponent(url.split('/').pop().split('?')[0]),label=dl.textContent,expected=+(selDev==='iphone'?c.dataset.pbpBytes:c.dataset.zipBytes)||0;
-prog.hidden=false;cancel.hidden=false;state.textContent='Descargando…';paint(0,expected);setBusy(true);dl.textContent='Descargando…';
-ctrl=window.AbortController?new AbortController():null;
-fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);var total=+(r.headers.get('content-length')||0)||expected;
-if(!r.body||!r.body.getReader)return r.blob().then(function(b){paint(b.size,total||b.size);return b});
-var reader=r.body.getReader(),chunks=[],done=0;
-function step(){return reader.read().then(function(x){if(x.done)return new Blob(chunks,{type:r.headers.get('content-type')||'application/octet-stream'});chunks.push(x.value);done+=x.value.length;paint(done,total);return step()})}
-return step()}).then(function(blob){paint(blob.size,blob.size);state.textContent='¡Descarga completa! Guardando archivo…';cancel.hidden=true;
-var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(a.href)},60000);dl.textContent='Descargar otra vez · '+label.replace(/^Descargar · /,'');
-nota.textContent='Listo: '+name+' ('+fmtMB(blob.size)+'). Ábrelo con PPSSPP; en Android/PSP descomprime y copia la carpeta PSP, sin renombrar nada.';setBusy(false)})
-.catch(function(err){setBusy(false);dl.textContent=label;cancel.hidden=true;
-if(err&&err.name==='AbortError'){state.textContent='Descarga cancelada';nota.textContent='Puedes tocar Descargar otra vez cuando quieras.'}
-else{state.textContent='La conexión falló';nota.innerHTML='No se pudo completar. <a href="'+url+'">Descarga directa</a> o toca Descargar para reintentarlo.'}})};
+prog.hidden=false;cancel.hidden=false;state.textContent='Conectando…';paint(0,expected);setBusy(true);dl.textContent='Descargando…';
+nota.innerHTML='Si la barra no avanza, <a href="'+url+'" download="'+name+'">toca aquí para descarga directa</a>.';
+if(prog.scrollIntoView)try{prog.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){prog.scrollIntoView()}
+var lastDone=0,lastAt=Date.now(),stallShown=false;
+var watchdog=setInterval(function(){if(!busy){clearInterval(watchdog);return}
+if(Date.now()-lastAt>8000&&!stallShown){stallShown=true;state.textContent='Sigue descargando…';
+nota.innerHTML='La conexión va lenta. Espera o <a href="'+url+'" download="'+name+'">usa la descarga directa sin barra</a>.'}},1000);
+xhr=new XMLHttpRequest();xhr.open('GET',url,true);xhr.responseType='blob';
+xhr.onprogress=function(ev){var done=ev.loaded||0,total=expected||ev.total||0;
+if(done!==lastDone){lastDone=done;lastAt=Date.now()}
+state.textContent='Descargando…';paint(done,total)};
+xhr.onload=function(){clearInterval(watchdog);var blob=xhr.response;
+if(xhr.status<200||xhr.status>=300||!blob){fail();return}
+paint(blob.size,expected||blob.size);state.textContent='¡Descarga completa! Guardando archivo…';cancel.hidden=true;
+var obj=URL.createObjectURL(blob),a=document.createElement('a');a.href=obj;a.download=name;document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(obj)},120000);dl.textContent='Descargar otra vez · '+label.replace(/^Descargar · /,'');
+nota.innerHTML='Listo: '+name+' ('+fmtMB(blob.size)+'). Si no se guardó solo, <a href="'+obj+'" download="'+name+'">toca aquí para guardarlo</a>. Ábrelo con PPSSPP; en Android/PSP descomprime y copia la carpeta PSP, sin renombrar nada.';setBusy(false);xhr=null};
+function fail(){clearInterval(watchdog);setBusy(false);dl.textContent=label;cancel.hidden=true;state.textContent='La conexión falló';
+nota.innerHTML='No se pudo completar con la barra. <a href="'+url+'" download="'+name+'">Descarga directa</a> o toca Descargar para reintentarlo.';xhr=null}
+xhr.onerror=fail;
+xhr.onabort=function(){clearInterval(watchdog);setBusy(false);dl.textContent=label;cancel.hidden=true;
+state.textContent='Descarga cancelada';nota.textContent='Puedes tocar Descargar otra vez cuando quieras.';xhr=null};
+xhr.send()};
 var r=c.querySelector('.rate');if(r){var v=+(localStorage.getItem('rate-'+j)||0);function paint(){r.querySelectorAll('button').forEach(function(b,i){b.className=i<v?'on':''})}paint();
 r.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){v=i+1;localStorage.setItem('rate-'+j,v);paint();c.querySelector('.tu-rate').textContent='Tu valoración: '+v+' de 5'}})}});
 document.querySelectorAll('[data-juego]').forEach(function(c){var j=c.dataset.juego,box=c.querySelector('.reviews'),form=c.querySelector('.form');
@@ -140,7 +151,7 @@ window.open('https://github.com/felixvaldoria/felixvaldoria.github.io/issues/new
 form.texto.value='';alert('Reseña guardada aquí y abierta en GitHub para enviarla. Al aprobarla aparecerá para todos.')}});
 </script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
-window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=6',{updateViaCache:'none'}).then(function(reg){
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=7',{updateViaCache:'none'}).then(function(reg){
 reg.update();setInterval(function(){reg.update()},3600000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
 }).catch(function(){})})}</script></body></html>
