@@ -59,6 +59,16 @@ kbd{background:#232c52;border:1px solid #3a4780;border-bottom-width:3px;border-r
 footer{text-align:center;color:#7d89b5;font-size:13px;padding:16px 16px 34px}
 footer a{color:var(--suave)}
 </style>
+<style>
+.descarga-guiada{display:grid;gap:9px;text-align:left}
+.descarga-guiada .pregunta{font-weight:800;text-align:center}
+.dispositivos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dispositivos button{cursor:pointer;border:2px solid #3a4780;background:#141d3d;color:#eef1ff;border-radius:12px;padding:12px 4px;font:inherit;font-weight:800}
+.dispositivos button[aria-pressed="true"]{border-color:#ffc93c;background:#3a2f08;box-shadow:0 0 0 2px #ffc93c55}
+.descarga-guiada .bajar{display:block;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:13px;background:linear-gradient(180deg,#ffd95e,#ffc93c);color:#1a1400}
+.descarga-guiada .bajar[aria-disabled="true"]{background:#39415f;color:#aab4d8;pointer-events:none}
+.descarga-guiada .instrucciones{text-align:center;font-size:14px;opacity:.92}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -86,8 +96,16 @@ footer a{color:var(--suave)}
 </ul>
 <p class="datos">PSP / PPSSPP · <b>11,38 MB</b> (11.381.064 bytes)</p>
 <div class="botones">
-<a class="btn descargar" href="lucha/SteelAndShadow.PBP">⬇ iPhone: PBP directo</a>
-<a class="btn descargar" href="lucha/steel-and-shadow.zip">⬇ Android / PSP: ZIP listo (4,26 MB · 4.264.811 bytes)</a>
+<div class="descarga-guiada" data-juego="steel" data-pbp="lucha/SteelAndShadow.PBP" data-pbp-peso="11,38 MB (11.381.064 bytes)" data-zip="lucha/steel-and-shadow.zip" data-zip-peso="4,26 MB (4.264.811 bytes)">
+<p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
+<div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
+<button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
+<button type="button" data-dispositivo="android" aria-pressed="false">🤖 Android</button>
+<button type="button" data-dispositivo="psp" aria-pressed="false">🎮 PSP</button>
+</div>
+<a class="bajar" aria-disabled="true">Elige tu dispositivo para descargar</a>
+<p class="instrucciones">Así bajas el archivo correcto y no te confundes.</p>
+</div>
 <a class="btn ver" href="lucha/">Ver el juego</a>
 </div>
 </div>
@@ -106,8 +124,16 @@ footer a{color:var(--suave)}
 </ul>
 <p class="datos">PSP / PPSSPP · <b>1,54 MB</b> (1.537.998 bytes)</p>
 <div class="botones">
-<a class="btn descargar menta" href="aether-core/AetherCore.PBP">⬇ iPhone: PBP directo</a>
-<a class="btn descargar menta" href="aether-core/aether-core.zip">⬇ Android / PSP: ZIP listo (0,17 MB · 172.253 bytes)</a>
+<div class="descarga-guiada" data-juego="aether" data-pbp="aether-core/AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core/aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
+<p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
+<div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
+<button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
+<button type="button" data-dispositivo="android" aria-pressed="false">🤖 Android</button>
+<button type="button" data-dispositivo="psp" aria-pressed="false">🎮 PSP</button>
+</div>
+<a class="bajar" aria-disabled="true">Elige tu dispositivo para descargar</a>
+<p class="instrucciones">Así bajas el archivo correcto y no te confundes.</p>
+</div>
 <a class="btn ver" href="aether-core/">Ver el juego</a>
 </div>
 </div>
@@ -146,5 +172,22 @@ footer a{color:var(--suave)}
 Créditos: STEEL &amp; SHADOW — SpriteCanvas (CC0), hsdsz, elie automata, SovDigital, voz DRAGON de VoiceBosch (CC-BY-SA 4.0), fuentes Metal Mania y Rajdhani (OFL). AETHER CORE, de Arlen — Space Sara de Emcee Flesher (OGA-BY 3.0), SiriusForge, ansimuz (CC0), lukyaforge, Neon Salvage de NKKstudio. Detalle completo en la página de cada juego.<br>
 <a href="valdoria.html">VALDORIA (en pausa)</a>
 </footer>
+<script>
+document.querySelectorAll('.descarga-guiada').forEach(function(caja){
+ caja.querySelectorAll('[data-dispositivo]').forEach(function(boton){
+  boton.addEventListener('click',function(){
+   var d=boton.dataset.dispositivo;
+   document.querySelectorAll('.descarga-guiada[data-juego="'+caja.dataset.juego+'"]').forEach(function(c){
+    c.querySelectorAll('[data-dispositivo]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dispositivo===d?'true':'false')});
+    var bajar=c.querySelector('.bajar'), ins=c.querySelector('.instrucciones');
+    bajar.removeAttribute('aria-disabled');
+    if(d==='iphone'){bajar.href=c.dataset.pbp;bajar.textContent='⬇ Descargar para iPhone · '+c.dataset.pbpPeso;ins.textContent='📱 Abre el PBP directo con PPSSPP. Sin descomprimir nada.'}
+    else{bajar.href=c.dataset.zip;bajar.textContent='⬇ Descargar para '+(d==='android'?'Android':'PSP')+' · '+c.dataset.zipPeso;
+     ins.textContent=d==='android'?'🤖 Descomprime el ZIP y copia la carpeta PSP a la raíz de tu almacenamiento. Aparece en PPSSPP, sin renombrar nada.':'🎮 Descomprime el ZIP y copia la carpeta PSP a la Memory Stick. Aparece en Juegos, sin renombrar nada.'}
+   });
+  });
+ });
+});
+</script>
 </body>
 </html>

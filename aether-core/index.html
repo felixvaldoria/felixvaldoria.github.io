@@ -51,6 +51,16 @@ footer{text-align:center;color:var(--suave);font-size:.9rem;padding:26px 20px 44
 footer .orden{color:var(--oro);font-weight:800;letter-spacing:1px}
 audio{width:100%;margin-top:10px}
 </style>
+<style>
+.descarga-guiada{display:grid;gap:9px;text-align:left}
+.descarga-guiada .pregunta{font-weight:800;text-align:center}
+.dispositivos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dispositivos button{cursor:pointer;border:2px solid #3a4780;background:#141d3d;color:#eef1ff;border-radius:12px;padding:12px 4px;font:inherit;font-weight:800}
+.dispositivos button[aria-pressed="true"]{border-color:#ffc93c;background:#3a2f08;box-shadow:0 0 0 2px #ffc93c55}
+.descarga-guiada .bajar{display:block;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:13px;background:linear-gradient(180deg,#ffd95e,#ffc93c);color:#1a1400}
+.descarga-guiada .bajar[aria-disabled="true"]{background:#39415f;color:#aab4d8;pointer-events:none}
+.descarga-guiada .instrucciones{text-align:center;font-size:14px;opacity:.92}
+</style>
 </head>
 <body>
 
@@ -64,11 +74,16 @@ audio{width:100%;margin-top:10px}
     Baja solo a un planeta nuevo, explora sus ruinas, despierta a los
     guardianes antiguos y encuentra el Kriptoplas antes de que la
     humanidad se quede sin humanos.</p>
-    <a class="dl" href="AetherCore.PBP" download>⬇ iPhone: PBP directo
-      <small>AetherCore.PBP · 1,54 MB (1.537.998 bytes) · directo, listo para abrir</small></a>
-    <a class="dl" href="aether-core.zip" download>⬇ Android / PSP: ZIP listo
-      <small>aether-core.zip · 0,17 MB (172.253 bytes) · trae PSP/GAME/AetherCore/EBOOT.PBP</small></a>
-    <p class="nota">📱 iPhone: abre el PBP directo con PPSSPP. 🤖 Android / PSP: descomprime el ZIP y copia la carpeta PSP a la raíz de tu almacenamiento. Sin renombrar nada.</p>
+    <div class="descarga-guiada" data-juego="aether" data-pbp="AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
+<p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
+<div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
+<button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
+<button type="button" data-dispositivo="android" aria-pressed="false">🤖 Android</button>
+<button type="button" data-dispositivo="psp" aria-pressed="false">🎮 PSP</button>
+</div>
+<a class="bajar" aria-disabled="true">Elige tu dispositivo para descargar</a>
+<p class="instrucciones">Así bajas el archivo correcto y no te confundes.</p>
+</div>
   </div>
 </header>
 
@@ -186,11 +201,16 @@ audio{width:100%;margin-top:10px}
 
 <section>
   <h2>Descarga</h2>
-  <a class="dl" href="AetherCore.PBP" download>⬇ iPhone: AetherCore.PBP
-    <small>1,54 MB (1.537.998 bytes) · directo, listo para abrir · gratis</small></a>
-  <a class="dl" href="aether-core.zip" download>⬇ Android / PSP: aether-core.zip
-    <small>0,17 MB (172.253 bytes) · trae PSP/GAME/AetherCore/EBOOT.PBP · gratis</small></a>
-  <p class="nota">iPhone: abre el PBP directo. Android / PSP: descomprime el ZIP y copia la carpeta PSP a la raíz de tu almacenamiento. Sin renombrar nada.</p>
+  <div class="descarga-guiada" data-juego="aether" data-pbp="AetherCore.PBP" data-pbp-peso="1,54 MB (1.537.998 bytes)" data-zip="aether-core.zip" data-zip-peso="0,17 MB (172.253 bytes)">
+<p class="pregunta">¿Qué dispositivo usas? Elige uno para descargar:</p>
+<div class="dispositivos" role="group" aria-label="Elige tu dispositivo">
+<button type="button" data-dispositivo="iphone" aria-pressed="false">📱 iPhone</button>
+<button type="button" data-dispositivo="android" aria-pressed="false">🤖 Android</button>
+<button type="button" data-dispositivo="psp" aria-pressed="false">🎮 PSP</button>
+</div>
+<a class="bajar" aria-disabled="true">Elige tu dispositivo para descargar</a>
+<p class="instrucciones">Así bajas el archivo correcto y no te confundes.</p>
+</div>
 </section>
 
 <section>
@@ -210,5 +230,22 @@ audio{width:100%;margin-top:10px}
   <p class="orden">TRAE LA CURA O NO VUELVAS</p>
   <p>AETHER CORE · un juego de Arlen · año 4002</p>
 </footer>
+<script>
+document.querySelectorAll('.descarga-guiada').forEach(function(caja){
+ caja.querySelectorAll('[data-dispositivo]').forEach(function(boton){
+  boton.addEventListener('click',function(){
+   var d=boton.dataset.dispositivo;
+   document.querySelectorAll('.descarga-guiada[data-juego="'+caja.dataset.juego+'"]').forEach(function(c){
+    c.querySelectorAll('[data-dispositivo]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dispositivo===d?'true':'false')});
+    var bajar=c.querySelector('.bajar'), ins=c.querySelector('.instrucciones');
+    bajar.removeAttribute('aria-disabled');
+    if(d==='iphone'){bajar.href=c.dataset.pbp;bajar.textContent='⬇ Descargar para iPhone · '+c.dataset.pbpPeso;ins.textContent='📱 Abre el PBP directo con PPSSPP. Sin descomprimir nada.'}
+    else{bajar.href=c.dataset.zip;bajar.textContent='⬇ Descargar para '+(d==='android'?'Android':'PSP')+' · '+c.dataset.zipPeso;
+     ins.textContent=d==='android'?'🤖 Descomprime el ZIP y copia la carpeta PSP a la raíz de tu almacenamiento. Aparece en PPSSPP, sin renombrar nada.':'🎮 Descomprime el ZIP y copia la carpeta PSP a la Memory Stick. Aparece en Juegos, sin renombrar nada.'}
+   });
+  });
+ });
+});
+</script>
 </body>
 </html>
