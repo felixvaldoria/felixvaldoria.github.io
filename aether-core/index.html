@@ -13,7 +13,7 @@ h1{font-size:26px;margin:0;line-height:1.12}h2{font-size:19px;margin:0 0 10px}.a
 .dev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.dev button{background:#f1f3f4;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;padding:11px 4px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .dev button[aria-pressed=true]{background:#01875f;border-color:#01875f;color:#fff}
 .dl{display:block;text-align:center;background:#01875f;color:#fff;font-weight:800;border-radius:999px;padding:14px;margin-top:10px;white-space:nowrap}
-.dl[aria-disabled=true]{background:#e8eaed;color:#80868b;pointer-events:none}.nota{color:#5f6368;font-size:13px;line-height:1.45}
+.dl[aria-disabled=true]{background:#e8eaed;color:#80868b;pointer-events:none}.dlbar{display:block;width:100%;background:#fff;color:#01875f;border:1px solid #01875f;font:inherit;font-weight:700;border-radius:999px;padding:10px;margin-top:8px;cursor:pointer}.dlbar[hidden]{display:none}.dlbar:disabled{opacity:.55;cursor:default}.nota{color:#5f6368;font-size:13px;line-height:1.45}
 .review{border-top:1px solid #e3e3e3;padding:12px 0}.review b{font-size:14px}.review p{margin:5px 0;color:#3c4043}
 .rate button{background:none;border:0;color:#dadce0;font-size:32px;cursor:pointer;padding:2px}.rate button.on{color:#f9ab00}
 .tag{display:inline-block;background:#f1f3f4;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px;color:#3c4043}
@@ -60,7 +60,7 @@ img{max-width:100%}p,.nota,.review,.review p{overflow-wrap:break-word}.review b{
 <p class="nota">Próxima actualización en <b class="cuenta">--:--:--</b> (a las <span class="hora">--:--</span>, hora de Cuba). Si ya tienes la 1.2, no necesitas descargar otra vez. iPhone: 2,67 MB (2.671.942 bytes). Android/PSP: 0,30 MB (295.853 bytes).</p>
 <p><b>¿Qué dispositivo usas?</b> Elige uno para descargar:</p>
 <div class="dev"><button data-dev="iphone" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg>iPhone</button><button data-dev="android" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M8 5 6.5 3M16 5l1.5-2"/><circle cx="9.5" cy="12" r=".6" fill="currentColor"/><circle cx="14.5" cy="12" r=".6" fill="currentColor"/><path d="M6 13H4m16 0h-2"/></svg>Android</button><button data-dev="psp" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.7 1.6a2.4 2.4 0 0 1-3.6 1L15.5 16h-7l-1.8 1.6a2.4 2.4 0 0 1-3.6-1L2.4 15A5 5 0 0 1 7 8z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r=".7" fill="currentColor"/><circle cx="18" cy="14" r=".7" fill="currentColor"/></svg>PSP</button></div>
-<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><div class="dlprog" hidden role="status" aria-live="polite"><div class="ring"><span class="pct">0%</span></div><div class="dlmeta"><b class="dlstate">Descargando…</b><div class="bar"><i></i></div><span class="dlmb">Preparando…</span></div><button class="dlcancel" type="button">Cancelar</button></div><p class="nota nota-dl"></p>
+<a class="dl" aria-disabled="true">Elige tu dispositivo para descargar</a><button class="dlbar" type="button" hidden>Descargar con barra (opcional)</button><div class="dlprog" hidden role="status" aria-live="polite"><div class="ring"><span class="pct">0%</span></div><div class="dlmeta"><b class="dlstate">Descargando…</b><div class="bar"><i></i></div><span class="dlmb">Preparando…</span></div><button class="dlcancel" type="button">Cancelar</button></div><p class="nota nota-dl"></p>
 <section class="inst" id="como-instalar"><h2>Cómo instalar</h2><p class="nota">Necesitas el emulador <b>PPSSPP</b> (gratis) y el juego descargado de esta página. Sin renombrar nada.</p><div class="instgrid">
 <div class="instdev"><h3><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg></span>iPhone</h3><div class="camino"><figure><img loading="lazy" decoding="async" src="../tutorial/iphone-1-tienda.webp" alt="PPSSPP en la App Store"><figcaption><b>1</b><br>Instala <b>PPSSPP</b> en la App Store</figcaption></figure><figure><img loading="lazy" decoding="async" src="../tutorial/iphone-2-web.webp" alt="Descarga en esta web"><figcaption><b>2</b><br>Elige <b>iPhone</b> y toca Descargar</figcaption></figure><figure><img loading="lazy" decoding="async" src="../tutorial/iphone-3-archivo.webp" alt="Archivo .PBP descargado"><figcaption><b>3</b><br>El <b>.PBP</b> queda en Descargas</figcaption></figure><figure><img loading="lazy" decoding="async" src="../tutorial/iphone-4-abrir.webp" alt="Abrir con PPSSPP"><figcaption><b>4</b><br>Ábrelo con <b>PPSSPP</b></figcaption></figure><figure><img loading="lazy" decoding="async" src="../tutorial/iphone-5-juego.webp" alt="Juego en pantalla"><figcaption><b>5</b><br>A jugar, sin descomprimir</figcaption></figure></div><ol>
 <li><span>Instala <b>PPSSPP</b> desde la <b>App Store</b>.</span></li>
@@ -89,18 +89,24 @@ function show(v){if(cnt)cnt.textContent=v} show(local);
 fetch('https://abacus.jasoncameron.dev/info/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value)}).catch(function(){});
 c.querySelectorAll('[data-dev]').forEach(function(b){b.onclick=function(){c.querySelectorAll('[data-dev]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var d=b.dataset.dev;selDev=d;
 dl.href=d==='iphone'?c.dataset.pbp:c.dataset.zip;dl.removeAttribute('aria-disabled');
-dl.textContent='Descargar · '+(d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso);
-nota.textContent=d==='iphone'?'Ábrelo directo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}});
-var prog=c.querySelector('.dlprog'),ring=c.querySelector('.ring'),pct=c.querySelector('.pct'),bar=c.querySelector('.bar i'),mb=c.querySelector('.dlmb'),state=c.querySelector('.dlstate'),cancel=c.querySelector('.dlcancel'),busy=false,xhr=null,selDev='';
+dl.setAttribute('download',decodeURIComponent(dl.href.split('/').pop().split('?')[0]));
+dl.textContent=(d==='iphone'?'Descargar directo · ':'Descargar · ')+(d==='iphone'?c.dataset.pbpPeso:c.dataset.zipPeso);
+if(barBtn)barBtn.hidden=d!=='iphone';
+nota.textContent=d==='iphone'?'En iPhone la descarga es directa: Safari muestra su propio progreso. Ábrelo con PPSSPP, sin descomprimir.':'Descomprime y copia la carpeta PSP, sin renombrar nada.'}});
+var barBtn=c.querySelector('.dlbar'),prog=c.querySelector('.dlprog'),ring=c.querySelector('.ring'),pct=c.querySelector('.pct'),bar=c.querySelector('.bar i'),mb=c.querySelector('.dlmb'),state=c.querySelector('.dlstate'),cancel=c.querySelector('.dlcancel'),busy=false,xhr=null,selDev='';
 function fmtMB(n){return (n/1000000).toFixed(2).replace('.',',')+' MB'}
 function fmtSize(n){return n<1000000?Math.max(1,Math.round(n/1000))+' KB':fmtMB(n)}
 function paint(done,total){var p=total?Math.min(100,Math.floor(done*100/total)):0;if(done>0&&p<1)p=1;ring.style.setProperty('--p',p);pct.textContent=p+'%';bar.style.width=p+'%';mb.textContent=(done?fmtSize(done):'0 KB')+' de '+(total?fmtMB(total):'-- MB')}
-function setBusy(v){busy=v;dl.classList.toggle('busy',v);c.querySelectorAll('[data-dev]').forEach(function(x){x.disabled=v})}
+function setBusy(v){busy=v;dl.classList.toggle('busy',v);if(barBtn)barBtn.disabled=v;c.querySelectorAll('[data-dev]').forEach(function(x){x.disabled=v})}
 cancel.onclick=function(){if(xhr)xhr.abort()};
+function contarDescarga(){local++;localStorage.setItem('dl-'+j,local);show(local);
+fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value)}).catch(function(){})}
 dl.onclick=function(e){if(!dl.href||dl.getAttribute('aria-disabled')==='true'||busy)return;
-if(!window.XMLHttpRequest||!window.Blob||!window.URL||!URL.createObjectURL)return; // descarga directa antigua
-e.preventDefault();local++;localStorage.setItem('dl-'+j,local);show(local);
-fetch('https://abacus.jasoncameron.dev/hit/felixvaldoria/'+j).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')show(d.value)}).catch(function(){});
+if(selDev==='iphone'){contarDescarga();nota.textContent='Descarga directa iniciada: mira el progreso de Safari. Al terminar, ábrelo con PPSSPP, sin descomprimir.';return} // Safari muestra su progreso
+iniciarBarra(e)};
+if(barBtn)barBtn.onclick=function(e){if(!dl.href||busy)return;iniciarBarra(e)};
+function iniciarBarra(e){if(!window.XMLHttpRequest||!window.Blob||!window.URL||!URL.createObjectURL)return; // descarga directa antigua
+e.preventDefault();contarDescarga();
 var url=dl.href,name=decodeURIComponent(url.split('/').pop().split('?')[0]),label=dl.textContent,expected=+(selDev==='iphone'?c.dataset.pbpBytes:c.dataset.zipBytes)||0;
 prog.hidden=false;cancel.hidden=false;state.textContent='Conectando…';paint(0,expected);setBusy(true);dl.textContent='Descargando…';
 nota.innerHTML='Si la barra no avanza, <a href="'+url+'" download="'+name+'">toca aquí para descarga directa</a>.';
@@ -117,7 +123,7 @@ xhr.onload=function(){clearInterval(watchdog);var blob=xhr.response;
 if(xhr.status<200||xhr.status>=300||!blob){fail();return}
 paint(blob.size,expected||blob.size);state.textContent='¡Descarga completa! Guardando archivo…';cancel.hidden=true;
 var obj=URL.createObjectURL(blob),a=document.createElement('a');a.href=obj;a.download=name;document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(obj)},120000);dl.textContent='Descargar otra vez · '+label.replace(/^Descargar · /,'');
+setTimeout(function(){URL.revokeObjectURL(obj)},120000);dl.textContent='Descargar otra vez · '+label.replace(/^Descargar(?: directo)? · /,'');
 nota.innerHTML='Listo: '+name+' ('+fmtMB(blob.size)+'). Si no se guardó solo, <a href="'+obj+'" download="'+name+'">toca aquí para guardarlo</a>. Ábrelo con PPSSPP; en Android/PSP descomprime y copia la carpeta PSP, sin renombrar nada.';setBusy(false);xhr=null};
 function fail(){clearInterval(watchdog);setBusy(false);dl.textContent=label;cancel.hidden=true;state.textContent='La conexión falló';
 nota.innerHTML='No se pudo completar con la barra. <a href="'+url+'" download="'+name+'">Descarga directa</a> o toca Descargar para reintentarlo.';xhr=null}
@@ -142,7 +148,7 @@ window.open('https://github.com/felixvaldoria/felixvaldoria.github.io/issues/new
 form.texto.value='';alert('Reseña guardada aquí y abierta en GitHub para enviarla. Al aprobarla aparecerá para todos.')}});
 </script><script>if('serviceWorker' in navigator){var teniaControl=!!navigator.serviceWorker.controller,recargando=false;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(teniaControl&&!recargando){recargando=true;location.reload()}});
-window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=8',{updateViaCache:'none'}).then(function(reg){
+window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js?v=9',{updateViaCache:'none'}).then(function(reg){
 reg.update();setInterval(function(){reg.update()},3600000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update()});
 }).catch(function(){})})}</script><script>function actualizarPagina(){var b=document.getElementById('btn-actualizar');if(b){b.disabled=true;b.textContent='Actualizando…'}var hecho=false;function recargar(){if(hecho)return;hecho=true;var u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}setTimeout(recargar,4000);var tareas=[];if('caches' in window)tareas.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if('serviceWorker' in navigator)tareas.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));Promise.all(tareas).then(recargar).catch(recargar)}</script></body></html>
