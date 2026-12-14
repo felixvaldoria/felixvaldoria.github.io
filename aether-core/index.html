@@ -3,63 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AETHER CORE — prueba PSP</title>
+<title>AETHER CORE — trae la cura o no vuelvas</title>
+<meta name="description" content="AETHER CORE: metroidvania para PSP y PPSSPP. Año 4002, Nasgar Crous baja solo a un planeta nuevo a por el Kriptoplas, la cura contra los zombies espaciales. Creado por Arlen.">
 <style>
-  body{background:#0e141e;color:#c8d4de;font-family:system-ui,sans-serif;margin:0;padding:20px;line-height:1.5}
-  main{max-width:720px;margin:auto}
-  h1{color:#38d8e8;letter-spacing:2px;margin-bottom:0}
-  h2{color:#ffb84a}
-  .dl{display:block;background:#12303e;border:2px solid #38d8e8;color:#fff;text-align:center;
-      padding:16px;border-radius:10px;font-size:1.2em;text-decoration:none;margin:18px 0}
-  img{width:100%;border-radius:8px;margin:8px 0}
-  code{background:#1a2634;padding:1px 6px;border-radius:4px}
+:root{--fondo:#070b14;--panel:#0e1626;--cian:#38d8e8;--verde:#52e89a;--oro:#ffb84a;--rosa:#ff5d8f;--texto:#d7e3ee;--suave:#93a7ba}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+img{max-width:100%;display:block}
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.25),rgba(7,11,20,.15) 40%,rgba(7,11,20,.92) 82%,var(--fondo))}
+.hero .dentro{position:relative;z-index:2;padding:24px 20px 34px;max-width:860px;margin:0 auto;width:100%}
+.sello{display:inline-block;border:1px solid var(--cian);color:var(--cian);border-radius:999px;padding:3px 14px;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;background:rgba(7,11,20,.55)}
+h1{font-size:clamp(2.6rem,11vw,5.2rem);line-height:.98;margin:14px 0 6px;letter-spacing:3px;color:#fff;text-shadow:0 0 26px rgba(56,216,232,.65),0 3px 0 rgba(0,0,0,.5)}
+h1 .core{color:var(--cian)}
+.lema{font-size:clamp(1.05rem,4vw,1.4rem);color:var(--oro);font-weight:700;margin:0 0 10px;text-shadow:0 2px 8px #000}
+.hero p{max-width:620px;margin:0 0 20px;text-shadow:0 2px 8px #000}
+.dl{display:block;text-align:center;background:linear-gradient(135deg,#0e5a6e,#123f8f);border:2px solid var(--cian);color:#fff;font-size:1.25rem;font-weight:800;text-decoration:none;padding:17px 14px;border-radius:16px;box-shadow:0 0 24px rgba(56,216,232,.45)}
+.dl small{display:block;font-size:.82rem;font-weight:600;color:#bfeffb;margin-top:3px}
+.nota{font-size:.88rem;color:var(--suave);text-align:center;margin:10px 0 0}
+main{max-width:860px;margin:0 auto;padding:8px 20px 50px}
+section{margin:44px 0}
+h2{font-size:clamp(1.5rem,6vw,2.1rem);color:#fff;letter-spacing:1px;margin:0 0 12px}
+h2 .n{color:var(--cian)}
+.tarjeta{background:linear-gradient(160deg,var(--panel),#0a1120);border:1px solid #1d2c47;border-radius:18px;padding:20px}
+.cita{border-left:4px solid var(--oro);padding:4px 0 4px 16px;font-style:italic;color:#f3e2c2}
+.galeria{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.galeria{grid-template-columns:1fr 1fr}.galeria figure.ancha{grid-column:1/-1}}
+figure{margin:0}
+figure img{width:100%;border-radius:14px;border:1px solid #22365a}
+figcaption{font-size:.88rem;color:var(--suave);padding:7px 2px 0}
+.rejilla{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.rejilla{grid-template-columns:1fr 1fr}}
+.mini{background:var(--panel);border:1px solid #1d2c47;border-radius:16px;padding:17px}
+.mini h3{margin:0 0 6px;color:var(--verde);font-size:1.08rem}
+.mini p{margin:0;font-size:.95rem}
+.mini.oro h3{color:var(--oro)}.mini.rosa h3{color:var(--rosa)}.mini.cian h3{color:var(--cian)}
+code{background:#18263e;border:1px solid #2a4166;padding:1px 8px;border-radius:6px;color:#fff;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+td{padding:9px 6px;border-bottom:1px solid #1d2c47;vertical-align:top}
+td:first-child{white-space:nowrap;width:42%}
+.creador{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.avatar{width:92px;height:92px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900;color:#04121a;background:radial-gradient(circle at 32% 28%,#a8f4ff,var(--cian) 55%,#0e5a6e);box-shadow:0 0 26px rgba(56,216,232,.5)}
+.creador .txt{flex:1;min-width:240px}
+.creditos{font-size:.9rem;color:var(--suave)}
+footer{text-align:center;color:var(--suave);font-size:.9rem;padding:26px 20px 44px;border-top:1px solid #16233c}
+footer .orden{color:var(--oro);font-weight:800;letter-spacing:1px}
+audio{width:100%;margin-top:10px}
 </style>
 </head>
 <body>
+
+<header class="hero">
+  <img class="fondo" src="entrega-cine-entrada.jpg" alt="La nave entrando al planeta en la cinemática de arranque">
+  <div class="dentro">
+    <span class="sello">Metroidvania · PSP / PPSSPP</span>
+    <h1>AETHER <span class="core">CORE</span></h1>
+    <p class="lema">Trae la cura o no vuelvas.</p>
+    <p>Año 4002. La Tierra no cayó por una guerra: cayó por un accidente.
+    Baja solo a un planeta nuevo, explora sus ruinas, despierta a los
+    guardianes antiguos y encuentra el Kriptoplas antes de que la
+    humanidad se quede sin humanos.</p>
+    <a class="dl" href="AetherCore.PBP" download>⬇ Descargar el juego
+      <small>AetherCore.PBP · 865.350 bytes · directo, listo para abrir</small></a>
+    <p class="nota">Si la descarga no llega a 865.350 bytes, está incompleta: vuelve a bajarla.</p>
+  </div>
+</header>
+
 <main>
-<h1>AETHER CORE</h1>
-<p>Prueba jugable para PSP / PPSSPP. Año 4002: tras el incidente de la
-planta científica de Nuevo Gibraltar, los mutados —zombies espaciales—
-se esparcen por la Tierra. Nasgar Crous, piloto del ejército de 23 años,
-baja solo a un planeta nuevo a por el Kriptoplas, el mineral que es la
-cura. Trae la cura o no vuelvas.</p>
 
-<a class="dl" href="AetherCore.PBP" download>Descargar AetherCore.PBP (865.350 bytes)</a>
-<p>Archivo directo, listo para abrir en PPSSPP sin pasos intermedios.
-Si la descarga no llega a 865.350 bytes, está incompleta.</p>
+<section>
+  <h2>La <span class="n">historia</span></h2>
+  <div class="tarjeta">
+    <p>En la planta científica de Nuevo Gibraltar, un reactor de plasma
+    experimental se abrió como una herida. La onda no mató a los que
+    estaban dentro: los cambió. Los altos mandos los nombraron en los
+    informes con dos palabras que nadie se atrevía a decir en voz alta:
+    <b>zombies espaciales</b>.</p>
+    <p>Meses antes, una sonda había encontrado un planeta nuevo más allá
+    del cinturón de asteroides. Entre ruinas que nadie construyó brillaba
+    un mineral que no existía en ninguna tabla: el <b>Kriptoplas</b>.
+    Los análisis, guardados bajo secreto militar, dijeron lo imposible:
+    el mineral revertía la mutación. Era la cura.</p>
+    <p>Había un problema. El planeta no estaba vacío.</p>
+    <p>Por eso eligieron a <b>Nasgar Crous</b>, piloto del ejército de 23
+    años, el único que volvió vivo de la zona muerta. La expedición que
+    aterrizó antes envió tres mensajes: «Hay estructuras». «Hay
+    criaturas». El tercero fue solo ruido.</p>
+    <p class="cita">Lo que Nasgar no sabe es que la planta de Nuevo
+    Gibraltar no fue un accidente. Alguien abrió el reactor desde dentro.
+    Y ese alguien lleva meses esperando en el planeta nuevo, entre las
+    criaturas, a que el ejército mande a su mejor piloto.</p>
+    <p>La historia no te la cuentan de golpe: va entrando mientras
+    juegas, en bitácoras de la expedición perdida, cinemáticas de cada
+    sector y la presentación de cada jefe.</p>
+  </div>
+</section>
 
-<img src="entrega-intro.jpg" alt="Intro narrada: trae la cura o no vuelvas">
-<img src="entrega-estatua.jpg" alt="Guardián antiguo entregando un módulo">
-<img src="entrega-zombie.jpg" alt="Zombie espacial en las ruinas">
-<img src="entrega-graficos-aterrizaje.jpg" alt="Zona de Aterrizaje, hangar Bulkhead Walls">
-<img src="entrega-graficos-ruinas.jpg" alt="Ruinas de cristal Super Grotto Escape">
-<img src="entrega-graficos-nido.jpg" alt="Nido Biológico, Biosphere">
-<img src="entrega-graficos-veta.jpg" alt="Veta Madre de Kriptoplas">
-<img src="entrega-mapa-nuevo.jpg" alt="Mapa bonito del planeta con iconos y porcentaje">
-<img src="entrega-cartel-arriba.jpg" alt="Cartel de ítem en la parte superior">
-<img src="entrega-puertas.jpg" alt="Pasillo de puertas de colores">
-<img src="entrega-jefe.jpg" alt="Aracno-Reina, guardiana de la veta">
+<section>
+  <h2>El <span class="n">creador</span></h2>
+  <div class="tarjeta creador">
+    <div class="avatar" aria-hidden="true">A</div>
+    <div class="txt">
+      <h3 style="margin:0 0 6px;color:#fff;font-size:1.35rem">Arlen</h3>
+      <p style="margin:0">Amigo de Felix y autor original de AETHER CORE:
+      el concepto, los sectores, las mejoras del traje y el código base
+      nacieron en su documento de diseño, pensado al estilo de los
+      clásicos de SNES. Esta versión para PSP es su idea hecha jugable:
+      el planeta interconectado, los guardianes que entregan los módulos
+      y los jefes con mecánica que él imaginó, ahora en tu bolsillo.</p>
+    </div>
+  </div>
+</section>
 
-<h2>La prueba</h2>
-<p>Planeta interconectado estilo Super Metroid: <b>ocho salas</b> unidas
-por puertas y pozos — Zona de Aterrizaje, Paso de las Ruinas, Nido
-Biológico, Veta Madre, Pozo del Ascensor, Sala de Mapa, Caverna Secreta
-y Pasillo de Puertas — con atajos, vuelta atrás con mejoras nuevas,
-puertas de colores (azul a tiros, roja con Deslizamiento, verde con
-Salto Propulsado), pared rompible y mapa por cuadrícula que se revela
-sala a sala. Los <b>guardianes antiguos</b> entregan los módulos del
-traje, hay zombies espaciales, bitácoras que cuentan la historia y
-11 vetas de Kriptoplas que recoger.</p>
+<section>
+  <h2>El <span class="n">planeta</span></h2>
+  <div class="galeria">
+    <figure class="ancha"><img src="entrega-sara-terreno.jpg" alt="Explorando el terreno del planeta">
+      <figcaption>Terreno inmersivo estilo AM2R: suelos orgánicos, luz de cristales y fondo con profundidad.</figcaption></figure>
+    <figure><img src="entrega-graficos-aterrizaje.jpg" alt="Zona de Aterrizaje">
+      <figcaption>Zona de Aterrizaje, junto a los restos de la nave.</figcaption></figure>
+    <figure><img src="entrega-graficos-ruinas.jpg" alt="Ruinas de cristal">
+      <figcaption>Ruinas de cristal de la civilización que dejó el Kriptoplas.</figcaption></figure>
+    <figure><img src="entrega-graficos-nido.jpg" alt="Nido Biológico">
+      <figcaption>Nido Biológico, estación invadida por vegetación alienígena.</figcaption></figure>
+    <figure><img src="entrega-graficos-veta.jpg" alt="Veta Madre de Kriptoplas">
+      <figcaption>La Veta Madre: la cura, custodiada.</figcaption></figure>
+    <figure><img src="entrega-mapa-nuevo.jpg" alt="Mapa del planeta">
+      <figcaption>Mapa que se revela sala a sala. Los iconos salen al explorar; los ocultos, solo con el Escáner.</figcaption></figure>
+    <figure><img src="entrega-cine-jefe.jpg" alt="Cinemática de presentación del jefe">
+      <figcaption>Cada jefe se presenta con su cinemática antes de pelear.</figcaption></figure>
+  </div>
+</section>
 
-<h2>Controles</h2>
-<p>Cruceta/analógico moverse · abajo agacharse · <code>✕</code> saltar (otra vez en el aire con
-Salto Propulsado) · <code>▢</code> disparar (también agachado) · <code>○</code> deslizarse con el
-módulo · mantener <code>L</code> o <code>R</code> y disparar con <code>▢</code>, o arriba/abajo + dirección + <code>▢</code>: disparo diagonal con puntos de mira · <code>SELECT</code> mapa · arriba junto a una consola, leer bitácora · <code>START</code> pausa.</p>
+<section>
+  <h2>Cómo se <span class="n">juega</span></h2>
+  <div class="rejilla">
+    <div class="mini cian"><h3>Explora como en Super Metroid</h3>
+      <p>Salas interconectadas, puertas de colores, atajos que se abren
+      desde el otro lado y vuelta atrás con mejoras nuevas. Cada sector
+      tiene varias salas y un jefe con mecánica al final.</p></div>
+    <div class="mini"><h3>Guardianes antiguos</h3>
+      <p>Las estatuas de la civilización perdida sostienen los módulos
+      del traje: Deslizamiento, Salto Propulsado, Escáner de Kriptoplas,
+      Rayo Perforador, Rayo de Hielo…</p></div>
+    <div class="mini oro"><h3>Cada disparo, su animación</h3>
+      <p>Plasma, Cargado, Perforador, Hielo, Kriptoplas, Ondulado y
+      misiles: cada rayo se reconoce por cómo sale, vuela e impacta.
+      Y disparo diagonal animado en las 8 direcciones.</p></div>
+    <div class="mini rosa"><h3>Criaturas y jefes</h3>
+      <p>Drones y torretas de la expedición, aliens del planeta,
+      arañitas y la Aracno-Reina. ¿Y los zombies? Están en la Tierra…
+      salvo los que escaparon en una nave ya infectados.</p></div>
+  </div>
+</section>
 
-<h2>Créditos</h2>
-<p>Concepto y diseño original de un amigo de Felix (pensado para SNES).
-Nasgar (nano-traje), dron y cyber trooper: Assets by SiriusForge (Neon Sovereign). Fondos por sector: Bulkhead Walls y Super Grotto Escape de ansimuz (CC0) y Space Station Biosphere de lukyaforge. Historia de Felix.
-Código, resto del arte y música sintetizada: hechos para esta prueba.</p>
+<section>
+  <h2>En qué se <span class="n">juega</span></h2>
+  <div class="tarjeta">
+    <p><b>PPSSPP</b> en iPhone y Android, o una <b>PSP</b> de verdad.
+    Descarga el archivo <code>AetherCore.PBP</code> y ábrelo directamente:
+    sin descomprimir, sin pasos intermedios.</p>
+    <table>
+      <tr><td>Cruceta / analógico</td><td>Moverse · abajo, agacharse</td></tr>
+      <tr><td><code>✕</code></td><td>Saltar (otra vez en el aire con Salto Propulsado)</td></tr>
+      <tr><td><code>▢</code></td><td>Disparar · mantener, disparo cargado</td></tr>
+      <tr><td><code>L</code> / <code>R</code> + <code>▢</code></td><td>Disparo diagonal arriba / abajo</td></tr>
+      <tr><td><code>△</code></td><td>Cambiar de rayo</td></tr>
+      <tr><td><code>○</code></td><td>Deslizarse con el módulo</td></tr>
+      <tr><td><code>SELECT</code></td><td>Mapa del planeta</td></tr>
+      <tr><td>Arriba junto a consola</td><td>Leer bitácora de la expedición</td></tr>
+      <tr><td><code>START</code></td><td>Pausa</td></tr>
+    </table>
+    <p style="margin-bottom:0">Música envolvente por sector, sintetizada para el juego:</p>
+    <audio controls preload="none" src="muestra-musica.mp3"></audio>
+  </div>
+</section>
+
+<section>
+  <h2>Descarga</h2>
+  <a class="dl" href="AetherCore.PBP" download>⬇ AetherCore.PBP
+    <small>865.350 bytes · PSP / PPSSPP · gratis</small></a>
+  <p class="nota">Archivo directo, listo para abrir. Si no llega a 865.350 bytes, la descarga quedó incompleta.</p>
+</section>
+
+<section>
+  <h2>Créditos</h2>
+  <p class="creditos">Concepto, diseño y código base: <b>Arlen</b>.
+  Historia de Nasgar Crous: Felix. Protagonista con diagonal: Space Sara
+  de Emcee Flesher (OGA-BY 3.0). Nano-traje, dron y cyber trooper:
+  Assets by SiriusForge (Neon Sovereign). Escenarios: Super Grotto Escape
+  y Bulkhead Walls de ansimuz (CC0), Space Station Biosphere de
+  lukyaforge. Ítems: Neon Salvage de NKKstudio. Música y efectos
+  sintetizados para el juego. Super Metroid y AM2R son solo la
+  inspiración: arte, historia y música son propios o con licencia libre.</p>
+</section>
+
 </main>
-<p><a href="muestra-musica.mp3">Escuchar muestra de la música nueva</a></p></body>
+<footer>
+  <p class="orden">TRAE LA CURA O NO VUELVAS</p>
+  <p>AETHER CORE · un juego de Arlen · año 4002</p>
+</footer>
+</body>
 </html>
