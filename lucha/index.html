@@ -88,7 +88,7 @@ img{max-width:100%}p,.nota,.review,.review p{overflow-wrap:break-word}.review b{
 <li><span>Copia esa carpeta <b>PSP</b> a la raíz de la <b>Memory Stick</b>.</span></li>
 <li><span>En la PSP, abre <b>Juego → Memory Stick</b> y elige el juego.</span></li></ol></div>
 </div></section>
-<h2 style="margin-top:20px">Reseñas</h2><div class="reviews"></div><form class="form"><input name="nombre" maxlength="40" placeholder="Tu nombre (opcional)"><textarea name="texto" maxlength="600" placeholder="¿Qué te parece el juego? ¿Qué está mal?"></textarea><button class="send" type="submit">Enviar reseña</button><p class="nota">Elige tus estrellas abajo y envía. Se guarda en tu dispositivo y se abre GitHub para mandarla; al aprobarla se publica para todos.</p></form><p><b>Valora este juego</b></p><div class="rate"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div><p class="nota tu-rate"></p>
+<h2 style="margin-top:20px">Reseñas</h2><div class="reviews"></div><form class="form"><input name="nombre" maxlength="40" placeholder="Tu nombre (opcional)"><textarea name="texto" maxlength="600" placeholder="¿Qué te parece el juego? ¿Qué está mal?"></textarea><button class="send" type="submit">Enviar reseña</button><p class="nota">Elige tus estrellas abajo y envía. Tu reseña se publica al momento para todos, sin cuenta ni registro.</p></form><p><b>Valora este juego</b></p><div class="rate"><button aria-label="1 estrella">★</button><button aria-label="2 estrellas">★</button><button aria-label="3 estrellas">★</button><button aria-label="4 estrellas">★</button><button aria-label="5 estrellas">★</button></div><p class="nota tu-rate"></p>
 <p class="nota">Lo nuevo de la 1.8 (14 dic 2026) — Corrección de error: bloqueo agachado de verdad para todos los personajes (abajo+atrás, en pose baja real) y barra de vida del jefe final de historia sin duplicar, ahora con su vida real y su nombre. Pulido con dos pulgares: dash y escape de agarre con ventana más amable, el acorde agarre/INSTINCT/counter ya no deja un golpe guardado que salía solo, selector de historia de YISI con sus rivales y jefa correctos y acentos corregidos. Antes, la 1.7: pelea de verdad y KI completo.</p><p class="nota">Android flojo: PPSSPP a resolución 1x y frameskip en Auto.</p></section>
 <footer>Contador: cuenta cada toque en Descargar; si el servicio público no responde, muestra las descargas de este dispositivo. Sin cifras inventadas.<br><a href="/valdoria.html">VALDORIA (en pausa)</a></footer></main><script>function cuenta(){var n=new Date(),h=new Date(n.toLocaleString('en-US',{timeZone:'America/Havana'}));var nx=new Date(h);nx.setMinutes(0,0,0);nx.setHours(h.getHours()+(h.getHours()%2?1:2));var d=Math.max(0,nx-h);var s=Math.floor(d/1000);var t=[s/3600,s/60%60,s%60].map(function(x){return String(Math.floor(x)).padStart(2,'0')}).join(':');
 document.querySelectorAll('.cuenta').forEach(function(e){e.textContent=t});document.querySelectorAll('.hora').forEach(function(e){e.textContent=String(nx.getHours()).padStart(2,'0')+':00'})}
@@ -227,18 +227,51 @@ try{var devGuardado=localStorage.getItem('dev-'+j);if(devGuardado){var bd=c.quer
 var r=c.querySelector('.rate');if(r){var v=+(localStorage.getItem('rate-'+j)||0);function paint(){r.querySelectorAll('button').forEach(function(b,i){b.className=i<v?'on':''})}paint();
 r.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){v=i+1;localStorage.setItem('rate-'+j,v);paint();c.querySelector('.tu-rate').textContent='Tu valoración: '+v+' de 5'}})}});
 document.querySelectorAll('[data-juego]').forEach(function(c){var j=c.dataset.juego,box=c.querySelector('.reviews'),form=c.querySelector('.form');
-function esc(s){return s.replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-function item(r,pend){return '<div class="'+(pend?'pend':'review')+'"><b>'+esc(r.nombre||'Anónimo')+'</b> <span class="stars">'+'★'.repeat(r.estrellas)+'☆'.repeat(5-r.estrellas)+'</span><p>'+esc(r.texto)+'</p>'+(pend?'<p class="nota">Pendiente de aprobación · guardada en este dispositivo</p>':'')+'</div>'}
-var mine=JSON.parse(localStorage.getItem('reviews-'+j)||'[]');
-function render(approved){box.innerHTML=(approved.length?approved.map(function(r){return item(r,false)}).join(''):'<p class="nota">Todavía no hay reseñas aprobadas. Sé el primero.</p>')+mine.map(function(r){return item(r,true)}).join('')}
-render([]);
-fetch('/reviews.json').then(function(r){return r.json()}).then(function(d){render(d[j]||[])}).catch(function(){});
-form.onsubmit=function(e){e.preventDefault();var nombre=form.nombre.value.trim(),texto=form.texto.value.trim(),estrellas=+(localStorage.getItem('rate-'+j)||0);
-if(!estrellas){alert('Elige primero tus estrellas');return} if(texto.length<3){alert('Escribe qué te parece el juego o qué está mal');return}
-var r={nombre:nombre||'Anónimo',estrellas:estrellas,texto:texto};mine.unshift(r);localStorage.setItem('reviews-'+j,JSON.stringify(mine));render([]);
-var titulo='Reseña '+j+' · '+estrellas+' estrellas',cuerpo='Juego: '+j+'\nNombre: '+r.nombre+'\nEstrellas: '+estrellas+'/5\n\n'+texto;
-window.open('https://github.com/felixvaldoria/felixvaldoria.github.io/issues/new?title='+encodeURIComponent(titulo)+'&body='+encodeURIComponent(cuerpo),'_blank');
-form.texto.value='';alert('Reseña guardada aquí y abierta en GitHub para enviarla. Al aprobarla aparecerá para todos.')}});
+if(!box||!form)return;
+var API='https://resenas-juegos.felixvaldoria.workers.dev/resenas';
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function item(r,cola){return '<div class="'+(cola?'pend':'review')+'"><b>'+esc(r.nombre||'Anónimo')+'</b> <span class="stars">'+'★'.repeat(r.estrellas)+'☆'.repeat(5-r.estrellas)+'</span><p>'+esc(r.texto)+'</p>'+(cola?'<p class="nota">Guardada en este dispositivo · se enviará sola cuando haya conexión</p>':'')+'</div>'}
+var publicadas=[],cola=[];
+try{cola=JSON.parse(localStorage.getItem('reviews-'+j)||'[]')}catch(e){cola=[]}
+function guardarCola(){try{localStorage.setItem('reviews-'+j,JSON.stringify(cola))}catch(e){}}
+function render(){
+var html=publicadas.map(function(r){return item(r,false)}).join('');
+html+=cola.map(function(r){return item(r,true)}).join('');
+box.innerHTML=html||'<p class="nota">Todavía no hay reseñas. Sé el primero.</p>';
+var st=c.querySelector('.stats .stars');
+if(st&&publicadas.length){var media=publicadas.reduce(function(a,r){return a+r.estrellas},0)/publicadas.length;
+st.querySelector('span').textContent=media.toFixed(1).replace('.',',');
+var lab=st.parentElement.querySelector('span:last-child');if(lab)lab.textContent=publicadas.length+(publicadas.length===1?' reseña':' reseñas')}}
+function pedir(url,opt,intentos){return fetch(url,opt).then(function(x){return x.json().then(function(d){
+if(!x.ok)throw new Error(d.error||'error');return d})}).catch(function(e){
+if(intentos>0&&(!e.message||/fetch|network|json|error/i.test(e.message)))
+return new Promise(function(res){setTimeout(res,1500)}).then(function(){return pedir(url,opt,intentos-1)});
+throw e})}
+function enviar(r){return pedir(API,{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({juego:j,nombre:r.nombre,estrellas:r.estrellas,texto:r.texto,id:r.id||''})},2)}
+function cargar(){return pedir(API+'?juego='+encodeURIComponent(j),null,2)
+.then(function(d){publicadas=d.resenas||[];render()}).catch(function(){render()})}
+// Las reseñas que quedaron guardadas en el teléfono con el sistema viejo
+// se envían solas ahora, sin GitHub, y salen de la cola al confirmarse.
+function vaciarCola(){if(!cola.length)return cargar();
+var r=cola[cola.length-1];
+enviar(r).then(function(){cola.pop();guardarCola();vaciarCola()}).catch(function(){render()})}
+render();vaciarCola();
+window.addEventListener('online',vaciarCola);
+form.onsubmit=function(e){e.preventDefault();
+var nombre=form.nombre.value.trim(),texto=form.texto.value.trim(),estrellas=+(localStorage.getItem('rate-'+j)||0);
+if(!estrellas){alert('Elige primero tus estrellas');return}
+if(texto.length<3){alert('Escribe qué te parece el juego o qué está mal');return}
+var r={nombre:nombre||'Anónimo',estrellas:estrellas,texto:texto,
+id:Date.now().toString(36)+Math.random().toString(36).slice(2,10)};
+var btn=form.querySelector('.send');btn.disabled=true;btn.textContent='Enviando…';
+enviar(r).then(function(){form.texto.value='';return cargar()})
+.then(function(){alert('¡Gracias! Tu reseña ya está publicada para todos.')})
+.catch(function(err){
+if(err&&err.message&&err.message!=='Failed to fetch'&&!/fetch|network/i.test(err.message)){alert('No se pudo publicar: '+err.message);return}
+cola.unshift(r);guardarCola();form.texto.value='';render();
+alert('Sin conexión: tu reseña quedó guardada en este dispositivo y se enviará sola cuando vuelva la conexión.')})
+.then(function(){btn.disabled=false;btn.textContent='Enviar reseña'})}});
 </script><script>
 // Solo parche: baja solo lo que cambió entre versiones y reconstruye el
 // juego nuevo en el navegador desde el .PBP viejo del usuario. Formato
