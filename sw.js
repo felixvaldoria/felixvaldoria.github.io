@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-16-v56';
+const VERSION = 'juegos-2026-12-16-v57';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
@@ -8,22 +8,16 @@ const PRECACHE = [
   '/lucha/',
   '/aether-core/',
   '/reviews.json',
-  '/lucha/entrega-portada-web.webp','/lucha/entrega-mp-pelea-host-web.webp','/lucha/entrega-dialogo-afilado-web.webp','/lucha/entrega-destellos-kenney-web.webp','/lucha/entrega-mp-host-web.webp',
+  '/lucha/entrega-portada-web.webp',
+  '/lucha/entrega-yisi-intro-web.webp',
+  '/lucha/entrega-pelea-final-web.webp',
   '/lucha/entrega-cine-video-freya-web.webp',
-  '/lucha/entrega-escenario-fragua-web.webp',
-  '/lucha/entrega-escenario-dojo-web.webp',
-  '/lucha/entrega-escenario-bosque-web.webp',
-  '/lucha/entrega-escenario-luna-web.webp',
-  '/lucha/entrega-escenario-aldea-web.webp',
-  '/lucha/entrega-demo-atraccion-web.webp',
-  '/lucha/entrega-tipografia-selector-web.webp',
+  '/lucha/entrega-mp-host-web.webp',
   '/aether-core/entrega-cine-entrada-web.webp',
-  '/aether-core/entrega-iconos-mapa-web.webp',
-  '/aether-core/entrega-mapa-marco-web.webp',
-  '/aether-core/entrega-capsula-capas-web.webp',
-  '/aether-core/entrega-minimapa-hud-web.webp',
-  '/aether-core/entrega-hud-misiles-web.webp',
-  '/aether-core/entrega-terreno-am2r-web.webp',
+  '/aether-core/entrega-17-sala0.jpg',
+  '/aether-core/entrega-17-sala2-izq.jpg',
+  '/aether-core/entrega-17-sala2-der.jpg',
+  '/aether-core/entrega-17-sala-pequena.jpg',
   '/tutorial/iphone-1-tienda.webp','/tutorial/iphone-2-web.webp','/tutorial/iphone-3-archivo.webp','/tutorial/iphone-4-abrir.webp','/tutorial/iphone-5-juego.webp',
   '/tutorial/android-1-tienda.webp','/tutorial/android-2-web.webp','/tutorial/android-3-zip.webp','/tutorial/android-4-carpeta.webp','/tutorial/android-5-juego.webp'
 ];
