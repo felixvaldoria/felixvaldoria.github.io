@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-16-v65';
+const VERSION = 'juegos-2026-12-16-v66';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
@@ -13,7 +13,7 @@ const PRECACHE = [
   '/lucha/entrega-pelea-final-web.webp',
   '/lucha/entrega-cine-video-freya-web.webp',
   '/lucha/entrega-mp-host-web.webp',
-  '/aether-core/entrega-cine-entrada-web.webp',
+  '/aether-core/icono-nasgar-web.webp',
   '/aether-core/entrega-112-sala1-enemigos.jpg',
   '/aether-core/entrega-113-sala0-salida.jpg',
   '/aether-core/entrega-19-letras-titulo.jpg',
