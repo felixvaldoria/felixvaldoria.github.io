@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-18-v83';
+const VERSION = 'juegos-2026-12-18-v84';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
