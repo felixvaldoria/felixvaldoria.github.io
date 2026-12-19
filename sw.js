@@ -1,6 +1,6 @@
 // Caché de la página de juegos: entrada instantánea en visitas siguientes.
 // Sube VERSION cuando cambie este archivo o la lista precargada.
-const VERSION = 'juegos-2026-12-19-v88';
+const VERSION = 'juegos-2026-12-19-v89';
 const CACHE = VERSION;
 const PRECACHE = [
   '/',
@@ -14,9 +14,9 @@ const PRECACHE = [
   '/lucha/entrega-cine-video-freya-web.webp',
   '/lucha/entrega-mp-host-web.webp',
   '/aether-core/icono-nasgar-web.webp',
-  '/aether-core/entrega-129-interfaz.jpg',
-  '/aether-core/entrega-129-camara.jpg',
-  '/aether-core/entrega-129-dron.jpg',
+  '/aether-core/entrega-130-interfaz.jpg',
+  '/aether-core/entrega-130-camara.jpg',
+  '/aether-core/entrega-130-robot.jpg',
   '/tutorial/iphone-1-tienda.webp','/tutorial/iphone-2-web.webp','/tutorial/iphone-3-archivo.webp','/tutorial/iphone-4-abrir.webp','/tutorial/iphone-5-juego.webp',
   '/tutorial/android-1-tienda.webp','/tutorial/android-2-web.webp','/tutorial/android-3-zip.webp','/tutorial/android-4-carpeta.webp','/tutorial/android-5-juego.webp'
 ];
