@@ -112,13 +112,24 @@ function puntaje(h){
   if(vistas[h.id])p-=6;
   return p;
 }
+const normalizar=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const sinonimos={mendigo:['mendigo','vagabundo','limosnero'],vagabundo:['vagabundo','mendigo','limosnero'],
+  recogi:['recogi','acogi','mendigo','vagabundo'],acogi:['acogi','recogi','mendigo','vagabundo'],
+  millonario:['millonario','multimillonario','rico','dueno'],rico:['rico','millonario','dueno']};
+function coincide(h,q){
+  const texto=normalizar(h.titulo+' '+h.resumen+' '+h.tags.join(' ')+' '+(h.claves||''));
+  return q.split(/\s+/).filter(t=>t.length>1).every(t=>{
+    const opciones=sinonimos[t]||[t];
+    return opciones.some(o=>texto.includes(o));
+  });
+}
 function pintar(){
-  const q=busqueda.trim().toLowerCase();
+  const q=normalizar(busqueda.trim());
   let lista=historias.filter(h=>{
     if(filtro==='nuevas'&&!h.nueva)return false;
     if(filtro==='sinver'&&vistas[h.id])return false;
     if(filtro==='gustan'&&gustos[h.id]!==1)return false;
-    if(q&&!(h.titulo+' '+h.resumen+' '+h.tags.join(' ')).toLowerCase().includes(q))return false;
+    if(q&&!coincide(h,q))return false;
     return true;
   }).sort((a,b)=>puntaje(b)-puntaje(a));
   $('#vacio').hidden=lista.length>0;
