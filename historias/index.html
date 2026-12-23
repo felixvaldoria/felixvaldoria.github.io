@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yissy &amp; Félix — Historias completas</title>
+<meta name="description" content="Historias de drama completas, ordenadas por partes, sin publicidad ni enlaces trampa.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#1a0f16;color:#f7e8ef}
+.portada{text-align:center;padding:56px 20px 34px;background:radial-gradient(ellipse at 50% -10%,#7a2347 0%,#3d1228 55%,#1a0f16 100%)}
+.portada .corazon{font-size:34px;color:#ff7aa8}
+.portada h1{margin:8px 0 4px;font-size:clamp(38px,9vw,64px);font-weight:400;letter-spacing:1px;color:#ffd9e6}
+.portada .teamo{font-style:italic;font-size:clamp(18px,4.5vw,24px);color:#ffb3c9;margin:6px 0}
+.portada .sub{color:#d9a7ba;font-size:15px;max-width:520px;margin:14px auto 0;line-height:1.5}
+.barra{position:sticky;top:0;background:rgba(26,15,22,.96);padding:12px 16px;z-index:5;border-bottom:1px solid #4a2438}
+.barra input{width:100%;padding:13px 16px;border-radius:999px;border:1px solid #7a3a56;background:#2a1622;color:#f7e8ef;font-size:17px;outline:none}
+.filtros{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.filtros button{border:1px solid #7a3a56;background:transparent;color:#ffb3c9;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.filtros button.activo{background:#a12c58;color:#fff;border-color:#a12c58}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.actualizado{color:#c98aa3;font-size:14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:16px}
+.tarjeta{background:#2a1622;border:1px solid #4a2438;border-radius:16px;overflow:hidden}
+.tarjeta img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#3d1228}
+.tarjeta .cuerpo{padding:14px}
+.tarjeta h2{font-size:18px;margin:0 0 8px;line-height:1.35;color:#ffd9e6;font-weight:400}
+.tarjeta p{font-size:14px;color:#d9a7ba;line-height:1.5;margin:0 0 12px}
+.etiquetas{font-size:12px;color:#ff8fb3;margin-bottom:10px}
+.insignia{display:inline-block;background:#a12c58;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+.vista{opacity:.55}.vista .insignia{background:#555}
+.acciones{display:flex;gap:8px;flex-wrap:wrap}
+.acciones button{border-radius:999px;border:1px solid #7a3a56;background:transparent;color:#f7e8ef;padding:9px 14px;font-size:15px;cursor:pointer}
+.acciones .ver{background:#a12c58;border-color:#a12c58;color:#fff;font-weight:bold}
+.acciones button.marcado{background:#ffd9e6;color:#7a1235;border-color:#ffd9e6}
+.partes{margin-top:12px;display:none}
+.partes.abierta{display:block}
+.partes button{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:10px;border:1px solid #7a3a56;background:#1f1019;color:#f7e8ef;font-size:15px;cursor:pointer}
+.partes button.vista-parte{color:#9c7a89}
+.reproductor{position:fixed;inset:0;background:rgba(10,4,8,.97);z-index:20;display:none;flex-direction:column}
+.reproductor.abierto{display:flex}
+.reproductor .cabecera{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.reproductor .cabecera .titulo{flex:1;font-size:16px;color:#ffd9e6;line-height:1.3}
+.reproductor select{background:#2a1622;color:#f7e8ef;border:1px solid #7a3a56;border-radius:999px;padding:8px 10px;font-size:14px}
+.reproductor .cerrar{background:#a12c58;color:#fff;border:none;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.marco{flex:1;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.marco iframe{width:100%;max-width:960px;aspect-ratio:16/9;border:none;border-radius:12px;background:#000}
+.reproductor .pie{padding:12px 14px 20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.reproductor .pie button{border-radius:999px;border:1px solid #7a3a56;background:transparent;color:#f7e8ef;padding:11px 18px;font-size:15px;cursor:pointer}
+.reproductor .pie .siguiente{background:#a12c58;border-color:#a12c58;color:#fff}
+.aviso{color:#c98aa3;font-size:13px;text-align:center;padding:0 16px 14px}
+.vacio{text-align:center;color:#d9a7ba;padding:40px 10px}
+footer{text-align:center;color:#9c7a89;font-size:13px;padding:24px 16px 40px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="corazon">❤</div>
+  <h1>Yissy &amp; Félix</h1>
+  <p class="teamo">Te amo</p>
+  <p class="sub">Tus historias de drama, completas y ordenadas por partes. Sin publicidad, sin enlaces trampa, sin quedarte a medias. Hecha para ti.</p>
+</header>
+<div class="barra">
+  <input id="buscador" type="search" placeholder="🔎 Buscar una historia…" aria-label="Buscar una historia">
+  <div class="filtros">
+    <button data-filtro="todas" class="activo">Todas</button>
+    <button data-filtro="nuevas">Nuevas</button>
+    <button data-filtro="sinver">Sin ver</button>
+    <button data-filtro="gustan">Me gustan ❤</button>
+  </div>
+</div>
+<main>
+  <p class="actualizado" id="actualizado"></p>
+  <div class="grid" id="grid"></div>
+  <p class="vacio" id="vacio" hidden>No encontré esa historia. Prueba con otra palabra.</p>
+</main>
+<footer>Historias completas de sus creadores originales, reproducidas desde su fuente.<br>Yissy &amp; Félix ❤</footer>
+
+<div class="reproductor" id="reproductor" role="dialog" aria-label="Reproductor">
+  <div class="cabecera">
+    <div class="titulo" id="repTitulo"></div>
+    <label style="font-size:13px;color:#d9a7ba">Calidad
+      <select id="calidad" aria-label="Calidad del video">
+        <option value="tiny">Muy baja (mala conexión)</option>
+        <option value="small">Baja</option>
+        <option value="medium" selected>Media</option>
+        <option value="large">Alta</option>
+        <option value="hd720">Muy alta</option>
+      </select>
+    </label>
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="marco"><div id="yt"></div></div>
+  <p class="aviso">Si la conexión está mala, baja la calidad arriba y sigue viendo sin que se pare.</p>
+  <div class="pie">
+    <button id="anterior">← Parte anterior</button>
+    <button id="siguiente" class="siguiente">Siguiente parte →</button>
+  </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const $=s=>document.querySelector(s);
+let historias=[],filtro='todas',busqueda='';
+const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const guardar=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let vistas=leer('yf_vistas',{}),gustos=leer('yf_gustos',{}),pesos=leer('yf_pesos',{});
+
+function puntaje(h){
+  let p=h.nueva?3:0;
+  h.tags.forEach(t=>p+=pesos[t]||0);
+  if(gustos[h.id]===1)p+=8; if(gustos[h.id]===-1)p-=20;
+  if(vistas[h.id])p-=6;
+  return p;
+}
+function pintar(){
+  const q=busqueda.trim().toLowerCase();
+  let lista=historias.filter(h=>{
+    if(filtro==='nuevas'&&!h.nueva)return false;
+    if(filtro==='sinver'&&vistas[h.id])return false;
+    if(filtro==='gustan'&&gustos[h.id]!==1)return false;
+    if(q&&!(h.titulo+' '+h.resumen+' '+h.tags.join(' ')).toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>puntaje(b)-puntaje(a));
+  $('#vacio').hidden=lista.length>0;
+  $('#grid').innerHTML=lista.map((h,idx)=>{
+    const portada='portadas/'+h.id+'.jpg';
+    const partes=h.partes.map((p,i)=>'<button data-parte="'+h.id+':'+i+'" class="'+(vistas[h.id+':'+i]?'vista-parte':'')+'">'+(vistas[h.id+':'+i]?'✓ ':'▶ ')+p.n+'</button>').join('');
+    return '<article class="tarjeta'+(vistas[h.id]?' vista':'')+'">'
+      +'<img loading="lazy" src="'+portada+'" alt="Portada de '+h.titulo.replace(/"/g,'')+'">'
+      +'<div class="cuerpo">'
+      +(h.nueva?'<span class="insignia">Nueva</span>':'')
+      +(vistas[h.id]?'<span class="insignia">Ya la viste</span>':'')
+      +'<h2>'+h.titulo+'</h2><p>'+h.resumen+'</p>'
+      +'<div class="etiquetas">'+h.tags.map(t=>'#'+t).join(' ')+' · '+h.partes.length+(h.partes.length>1?' partes':' parte')+'</div>'
+      +'<div class="acciones">'
+      +'<button class="ver" data-ver="'+h.id+'">▶ Ver</button>'
+      +'<button data-gusta="'+h.id+'" class="'+(gustos[h.id]===1?'marcado':'')+'" aria-label="Me gusta">❤ Me gusta</button>'
+      +'<button data-nogusta="'+h.id+'" class="'+(gustos[h.id]===-1?'marcado':'')+'" aria-label="No me gusta">👎</button>'
+      +'</div><div class="partes" id="partes-'+h.id+'">'+partes+'</div>'
+      +'</div></article>';
+  }).join('');
+}
+document.addEventListener('click',e=>{
+  const ver=e.target.closest('[data-ver]'),parte=e.target.closest('[data-parte]'),
+        gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]');
+  if(ver){const el=$('#partes-'+ver.dataset.ver);el.classList.toggle('abierta');}
+  if(parte){const[id,i]=parte.dataset.parte.split(':');abrir(id,+i);}
+  if(gusta)votar(gusta.dataset.gusta,1);
+  if(nogusta)votar(nogusta.dataset.nogusta,-1);
+});
+function votar(id,v){
+  const h=historias.find(x=>x.id===id);
+  gustos[id]=gustos[id]===v?0:v;
+  h.tags.forEach(t=>pesos[t]=(pesos[t]||0)+v*2);
+  guardar('yf_gustos',gustos);guardar('yf_pesos',pesos);pintar();
+}
+$('#buscador').addEventListener('input',e=>{busqueda=e.target.value;pintar();});
+document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-filtro]').forEach(x=>x.classList.remove('activo'));
+  b.classList.add('activo');filtro=b.dataset.filtro;pintar();
+}));
+
+let jugador=null,actual=null,indice=0,apiLista=false;
+window.onYouTubeIframeAPIReady=()=>{apiLista=true;};
+function abrir(id,i){
+  actual=historias.find(h=>h.id===id);indice=i;
+  const p=actual.partes[i];
+  vistas[id]=true;vistas[id+':'+i]=true;guardar('yf_vistas',vistas);
+  actual.tags.forEach(t=>pesos[t]=(pesos[t]||0)+1);guardar('yf_pesos',pesos);
+  $('#repTitulo').textContent=actual.titulo+' — '+p.n;
+  $('#reproductor').classList.add('abierto');
+  $('#anterior').style.visibility=i>0?'visible':'hidden';
+  $('#siguiente').style.visibility=i<actual.partes.length-1?'visible':'hidden';
+  const calidad=$('#calidad').value;
+  const crear=()=>{
+    if(jugador&&jugador.loadVideoById){jugador.loadVideoById({videoId:p.yt,startSeconds:p.t,suggestedQuality:calidad});}
+    else{jugador=new YT.Player('yt',{videoId:p.yt,playerVars:{autoplay:1,start:p.t,rel:0,playsinline:1},
+      events:{onReady:e=>{e.target.setPlaybackQuality(calidad);e.target.playVideo();}}});}
+  };
+  if(apiLista&&window.YT&&YT.Player)crear();
+  else{const t=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(t);crear();}},200);}
+  pintar();
+}
+$('#calidad').addEventListener('change',e=>{
+  if(jugador&&jugador.setPlaybackQuality)jugador.setPlaybackQuality(e.target.value);
+});
+$('#cerrar').addEventListener('click',()=>{
+  $('#reproductor').classList.remove('abierto');
+  if(jugador&&jugador.stopVideo)jugador.stopVideo();
+});
+$('#siguiente').addEventListener('click',()=>{if(actual&&indice<actual.partes.length-1)abrir(actual.id,indice+1);});
+$('#anterior').addEventListener('click',()=>{if(actual&&indice>0)abrir(actual.id,indice-1);});
+
+fetch('historias.json?v=1').then(r=>r.json()).then(d=>{
+  historias=d.historias;
+  $('#actualizado').textContent='Actualizado el '+d.actualizado+' · '+historias.length+' historias completas';
+  pintar();
+  const v=new URLSearchParams(location.search).get('ver');
+  if(v&&historias.some(h=>h.id===v)){const el=$('#partes-'+v);if(el){el.classList.add('abierta');el.scrollIntoView();}}
+});
+</script>
+</body>
+</html>
