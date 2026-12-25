@@ -2,8 +2,193 @@
  "actualizado": "2026-12-25",
  "historias": [
   {
-   "id": "matrimonio-contrato-ceo-perfumes",
+   "id": "amor-prohibido-tierra-saldana",
    "nueva": true,
+   "titulo": "¿La tierra o él? Su abuela le prohibió querer a un Saldaña… y él llegó con otro nombre",
+   "resumen": "Jimena hereda el rancho con una condición: jamás querer a un Saldaña. El caporal que llega a salvarlo en la sequía guarda ese apellido. Novela completa.",
+   "tags": [
+    "amor",
+    "prohibido",
+    "pueblo",
+    "secreto",
+    "familia"
+   ],
+   "claves": "amor prohibido rancho tierra abuela saldano caporal apellido secreto pueblo herencia corazon",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "8m-vdBEbMrE"
+    }
+   ]
+  },
+  {
+   "id": "contrato-dos-anos-amor",
+   "nueva": true,
+   "titulo": "Se casaron el día que se conocieron por un contrato de 2 años… ¡pero nació el amor!",
+   "resumen": "Una cita a ciegas equivocada termina en boda el mismo día: Amalia y Damián firman un matrimonio por contrato y el acuerdo se vuelve amor. Historia completa.",
+   "tags": [
+    "matrimonio-contrato",
+    "amor",
+    "herencia",
+    "secreto"
+   ],
+   "claves": "matrimonio contrato convenio dos anos cita ciegas boda heredera empresario amor acuerdo suegra",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "uERe1TKB3IM"
+    }
+   ]
+  },
+  {
+   "id": "patrona-enamoro-trabajador",
+   "nueva": true,
+   "titulo": "La patrona se enamoró de su nuevo trabajador",
+   "resumen": "Regina, patrona orgullosa y autoritaria, conoce a Santiago, un trabajador humilde que cambia su vida: el amor no distingue clases. Novela completa, capítulos 1 al 12 con gran final.",
+   "tags": [
+    "jefa",
+    "empleada",
+    "amor",
+    "pueblo"
+   ],
+   "claves": "patrona jefa trabajador empleado enamoro amor clases orgullo rancho novela completa",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "j1iA-KQWQtQ"
+    }
+   ]
+  },
+  {
+   "id": "volvio-houston-vivero-madre",
+   "nueva": true,
+   "titulo": "La que volvió de Houston: vino a quitarle el vivero a su madre en secreto",
+   "resumen": "Clara regresa tras diez años convertida en gerente, con quince días para convencer a los viveros de vender: el primero es el de su propia madre. Novela completa.",
+   "tags": [
+    "madre",
+    "hija",
+    "regreso",
+    "secreto",
+    "pueblo"
+   ],
+   "claves": "madre hija regreso volvio houston vivero secreto vender tierras pueblo caja madera",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "n3TIgzCCeSU"
+    }
+   ]
+  },
+  {
+   "id": "regreso-jefa-exmarido",
+   "nueva": true,
+   "titulo": "Volvió tras 5 años como jefa del proyecto de su exmarido, sin revelar su identidad",
+   "resumen": "Traicionada y obligada a divorciarse embarazada, regresa como poderosa ejecutiva y cliente principal de la empresa de su ex, ocultando a su hijo. Historia completa.",
+   "tags": [
+    "regreso",
+    "jefa",
+    "venganza",
+    "secreto",
+    "traicion"
+   ],
+   "claves": "regreso pasado exmarido ex esposo jefa proyecto identidad hijo secreto venganza divorcio",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "E2D8HzSj-kM"
+    }
+   ]
+  },
+  {
+   "id": "herencia-hacienda-caballo",
+   "nueva": true,
+   "titulo": "El padre le dio la hacienda al hijo flojo y a su hija un caballo viejo… terminaron rogándole a ella",
+   "resumen": "A Isabel, que sacó adelante la hacienda quince años, le toca un caballo viejo y una casa sin techo; en la silla de montar encuentra el secreto de su madre. Novela completa.",
+   "tags": [
+    "herencia",
+    "familia",
+    "pueblo",
+    "secreto",
+    "justicia"
+   ],
+   "claves": "herencia padre hacienda hijo flojo hija caballo viejo testamento reparto secreto madre feria",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "ZfcZ1c0QVmE"
+    }
+   ]
+  },
+  {
+   "id": "cajetera-patron-peon",
+   "nueva": true,
+   "titulo": "La cajetera: el patrón rico se disfrazó de peón… y dos hombres se enamoraron de ella",
+   "resumen": "Mariana, cajetera de pueblo, acoge a un peón perdido sin saber que es el patrón más rico del valle, dueño de la empresa que quiere las cabras del pueblo. Novela completa.",
+   "tags": [
+    "pueblo",
+    "amor",
+    "secreto",
+    "millonario"
+   ],
+   "claves": "pueblo cajetera cabras patron rico peon disfrazado amor triangulo rancho secreto cazo cobre",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "WXNw2EZd1dM"
+    }
+   ]
+  },
+  {
+   "id": "venganza-capadocia",
+   "nueva": true,
+   "titulo": "Sangre de Capadocia: volvió con otro nombre para vengar a su padre",
+   "resumen": "Aylin regresa a Capadocia con otra identidad para vengar la muerte de su padre, pero se enamora del hijo del hombre que lo destruyó todo. Novela completa.",
+   "tags": [
+    "venganza",
+    "amor",
+    "secreto",
+    "familia"
+   ],
+   "claves": "venganza capadocia turca regreso otro nombre identidad padre amor prohibido secreto familia",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "U2Zshku4k1s"
+    }
+   ]
+  },
+  {
+   "id": "suegra-cocina-duena-empresa",
+   "nueva": true,
+   "titulo": "La mandaron a servir en la cocina de su suegra… y resultó ser la dueña de la empresa",
+   "resumen": "Su suegra la manda con delantal a servir lejos de la mesa principal, sin saber que el invitado especial viene por ella: Marisol es la dueña de la empresa. Historia completa.",
+   "tags": [
+    "suegra",
+    "humillacion",
+    "justicia",
+    "secreto",
+    "familia"
+   ],
+   "claves": "suegra nuera cocina delantal servir duena empresa presidenta secreta humillada cena justicia",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "ua7zUnj16cA"
+    }
+   ]
+  },
+  {
+   "id": "matrimonio-contrato-ceo-perfumes",
+   "nueva": false,
    "titulo": "Me casé por contrato con un CEO millonario para salvar mi taller de perfumes",
    "resumen": "Seo-ah acepta un matrimonio por contrato con un CEO para salvar su taller, y el acuerdo se vuelve amor de verdad. Historia completa.",
    "tags": [
@@ -22,7 +207,7 @@
   },
   {
    "id": "regreso-novia-jueza",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Novia regresa después de 9 años como jueza… y descubre la mentira de su hermana",
    "resumen": "Elena vuelve jueza tras 9 años y descubre que su hermana le mintió sobre el hombre que se sacrificó por ella. Historia completa.",
    "tags": [
@@ -42,7 +227,7 @@
   },
   {
    "id": "venganza-renaci-boda",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Morí por perdonarla… renací antes de mi boda para vengarme",
    "resumen": "Clara renace antes de su boda y deja de perdonar a su hermana adoptiva, exponiendo todos sus sabotajes. Historia completa.",
    "tags": [
@@ -61,7 +246,7 @@
   },
   {
    "id": "venganza-baby-shower-empresa",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La amante llegó a mi baby shower del brazo de mi esposo… no sabía que la empresa era mía",
    "resumen": "Isabel, echada de casa en su baby shower, responde con las escrituras: la empresa de su esposo era suya. Historia completa.",
    "tags": [
@@ -80,7 +265,7 @@
   },
   {
    "id": "gemelas-intercambio-esposos",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Dos hermanas gemelas intercambiaron esposos y se enamoraron de la persona equivocada",
    "resumen": "Una gemela finge ser la otra tras su huida antes de la boda y el intercambio de identidad se complica con sentimientos reales. Historia completa.",
    "tags": [
@@ -100,7 +285,7 @@
   },
   {
    "id": "jefa-humillo-peon",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La jefa humilló al peón… 8 años después él era millonario y ella le pidió trabajo",
    "resumen": "La patrona Victoria expulsa y humilla al peón Julián; 8 años después, arruinada, tiene que pedirle trabajo a él. Historia completa.",
    "tags": [
@@ -120,7 +305,7 @@
   },
   {
    "id": "empleada-habla-aleman",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Se burló de la empleada que dijo hablar alemán… hasta que entró el inversionista",
    "resumen": "Una gerente se burla de la afanadora que corrigió una palabra en alemán, sin saber que ella detectó el engaño en el contrato. Historia completa.",
    "tags": [
@@ -140,7 +325,7 @@
   },
   {
    "id": "madre-hija-era-sal",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Su hija quiso vender la era de sal… sin saber lo que su madre guardaba en la medida rota",
    "resumen": "La hija vuelve al pueblo a vender la era de sal familiar y la madre se niega ante todo el pueblo por un secreto de 60 años. Historia completa.",
    "tags": [
@@ -161,7 +346,7 @@
   },
   {
    "id": "pueblo-viejo-chivo-subasta",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Se burlaron del viejo del chivo en la subasta de toros… ¡y compró todo el ganado de la feria!",
    "resumen": "En la feria de San Isidro se burlan del viejo de la cajeta y su chivo, sin saber quién es en realidad. Historia completa.",
    "tags": [
@@ -180,7 +365,7 @@
   },
   {
    "id": "secreto-abuelo-tierras",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Echaron al abuelo el día que cumplió 80… sin saber que las tierras estaban a nombre de su hijo",
    "resumen": "Al abuelo lo echan de su rancho y firma sin reclamar, porque guarda un secreto de 19 años sobre la tierra. Historia completa.",
    "tags": [
