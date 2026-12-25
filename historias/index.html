@@ -2,89 +2,87 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yissy &amp; Félix — Historias completas</title>
-<meta name="description" content="Historias de drama completas, ordenadas por partes, sin publicidad ni enlaces trampa.">
+<meta name="description" content="Historias de drama completas, ordenadas por capítulos. Desliza, elige y mírala completa.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#2b1020 0%,#1a0f16 420px);color:#f7e8ef}
-.portada{position:relative;overflow:hidden;text-align:center;padding:64px 20px 40px;background:radial-gradient(ellipse at 50% -10%,#a12c58 0%,#5c1836 52%,#2b1020 100%)}
-.portada .corazon{font-size:36px;color:#ff8fb3;animation:latir 1.8s ease-in-out infinite;display:inline-block;text-shadow:0 0 18px rgba(255,122,168,.8)}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{font-family:Georgia,'Times New Roman',serif;background:#160a12;color:#f7e8ef}
+/* Barra superior: título, buscador y filtros, sin estorbar el feed */
+.barra{position:fixed;top:0;left:0;right:0;z-index:10;padding:10px 14px 8px;
+  background:linear-gradient(180deg,rgba(16,5,11,.92) 0%,rgba(16,5,11,.72) 70%,rgba(16,5,11,0) 100%)}
+.barra .fila1{display:flex;align-items:center;gap:10px}
+.barra h1{margin:0;font-size:22px;font-weight:400;color:#ffe3ee;text-shadow:0 2px 14px rgba(255,122,168,.5)}
+.barra h1 .corazon{color:#ff8fb3;animation:latir 1.8s ease-in-out infinite;display:inline-block}
 @keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.corazones span{position:absolute;bottom:-30px;color:rgba(255,143,179,.55);animation:subir linear infinite;pointer-events:none}
-@keyframes subir{to{transform:translateY(-340px) rotate(24deg);opacity:0}}
-.portada h1{margin:8px 0 4px;font-size:clamp(42px,10vw,70px);font-weight:400;letter-spacing:1px;color:#ffe3ee;text-shadow:0 2px 24px rgba(255,122,168,.45)}
-.portada .teamo{font-style:italic;font-size:clamp(20px,5vw,27px);color:#ffb3c9;margin:6px 0}
-.portada .sub{color:#eec3d3;font-size:15px;max-width:540px;margin:14px auto 0;line-height:1.55}
-.barra{position:sticky;top:0;background:rgba(26,15,22,.96);padding:12px 16px;z-index:5;border-bottom:1px solid #5c243f;backdrop-filter:blur(4px)}
-.barra input{width:100%;padding:13px 16px;border-radius:999px;border:1px solid #8a4162;background:#2a1622;color:#f7e8ef;font-size:17px;outline:none}
+.barra .teamo{font-style:italic;color:#ffb3c9;font-size:15px}
+.barra .actualizado{margin-left:auto;color:#e8b7ca;font-size:12px;text-align:right;line-height:1.35}
+.barra input{width:100%;margin-top:9px;padding:11px 15px;border-radius:999px;border:1px solid rgba(255,179,201,.55);
+  background:rgba(42,22,34,.88);color:#f7e8ef;font-size:16px;outline:none}
 .barra input:focus{border-color:#ff8fb3;box-shadow:0 0 0 3px rgba(255,143,179,.25)}
-.filtros{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.filtros button{border:1px solid #8a4162;background:transparent;color:#ffb3c9;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;transition:transform .15s}
-.filtros button:active{transform:scale(.94)}
+.filtros{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.filtros button{border:1px solid rgba(255,179,201,.55);background:rgba(42,22,34,.82);color:#ffb3c9;
+  border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer}
 .filtros button.activo{background:linear-gradient(135deg,#c73a6d,#8f2149);color:#fff;border-color:#c73a6d}
-main{max-width:1020px;margin:0 auto;padding:18px 14px 60px}
-.actualizado{color:#d99ab2;font-size:14px;text-align:center}
-.destacada{position:relative;border-radius:20px;overflow:hidden;margin:16px 0 8px;border:1px solid #8a4162;box-shadow:0 12px 34px rgba(0,0,0,.45);animation:aparecer .6s ease both}
-.destacada img{width:100%;height:360px;object-fit:cover;display:block}
-.destacada .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,14,.08) 0%,rgba(20,6,14,.72) 52%,rgba(20,6,14,.96) 82%)}
-.destacada .info{position:absolute;left:0;right:0;bottom:0;padding:18px}
-.destacada .sello{color:#ffd9e6;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-.destacada h2{margin:6px 0;font-size:clamp(21px,5vw,30px);font-weight:400;color:#fff;line-height:1.3}
-.destacada p{margin:0 0 12px;color:#f3cfdd;font-size:14px;line-height:1.5;max-width:640px}
-.categoria{margin-top:30px}
-.categoria h3{font-size:21px;font-weight:400;color:#ffd9e6;margin:0 0 4px}
-.categoria .pista{color:#c98aa3;font-size:13px;margin:0 0 12px}
-.fila{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.fila .tarjeta{flex:0 0 248px;scroll-snap-align:start}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:16px}
-.tarjeta{background:linear-gradient(180deg,#331a29,#27131f);border:1px solid #5c243f;border-radius:18px;overflow:hidden;animation:aparecer .5s ease both;transition:transform .18s,border-color .18s}
-.tarjeta:active{transform:scale(.985)}
-@keyframes aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.tarjeta .foto{position:relative}
-.tarjeta img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#3d1228}
-.tarjeta .insignia{position:absolute;top:10px;left:10px}
-.tarjeta .cuerpo{padding:14px}
-.tarjeta h2{font-size:17px;margin:0 0 8px;line-height:1.35;color:#ffd9e6;font-weight:400}
-.tarjeta p{font-size:14px;color:#d9a7ba;line-height:1.5;margin:0 0 12px}
-.etiquetas{font-size:12px;color:#ff8fb3;margin-bottom:10px}
-.insignia{display:inline-block;background:linear-gradient(135deg,#e04a7e,#a12c58);color:#fff;border-radius:999px;padding:3px 11px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.vista{opacity:.6}.vista .insignia{background:#555}
-.acciones{display:flex;gap:8px;flex-wrap:wrap}
-.acciones button{border-radius:999px;border:1px solid #8a4162;background:transparent;color:#f7e8ef;padding:9px 14px;font-size:15px;cursor:pointer;transition:transform .15s}
-.acciones button:active{transform:scale(.93)}
-.acciones .ver{background:linear-gradient(135deg,#c73a6d,#8f2149);border-color:#c73a6d;color:#fff;font-weight:bold}
-.acciones button.marcado{background:#ffd9e6;color:#7a1235;border-color:#ffd9e6}
-.partes{margin-top:12px;display:none}
-.partes.abierta{display:block}
-.partes button{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:10px;border:1px solid #8a4162;background:#1f1019;color:#f7e8ef;font-size:15px;cursor:pointer}
-.partes button.vista-parte{color:#9c7a89}
-.reproductor{position:fixed;inset:0;background:rgba(10,4,8,.97);z-index:20;display:none;flex-direction:column}
+/* Feed vertical tipo reel */
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#2b1020}
+.reel img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,5,11,.42) 0%,rgba(16,5,11,0) 30%,rgba(16,5,11,.18) 55%,rgba(16,5,11,.94) 88%)}
+.reel .info{position:absolute;left:0;right:74px;bottom:0;padding:20px 6px 30px 18px}
+.reel .insignia{display:inline-block;background:linear-gradient(135deg,#e04a7e,#a12c58);color:#fff;
+  border-radius:999px;padding:3px 11px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.35);margin-bottom:9px}
+.reel .insignia.vista{background:rgba(85,85,85,.9)}
+.reel h2{margin:0 0 8px;font-size:clamp(21px,5.6vw,30px);font-weight:400;color:#fff;line-height:1.28;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.reel p{margin:0 0 9px;color:#f3cfdd;font-size:14.5px;line-height:1.5;text-shadow:0 1px 10px rgba(0,0,0,.7);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reel .etiquetas{font-size:12.5px;color:#ff9ec0;margin-bottom:14px}
+.ver-completa{display:inline-block;border:none;cursor:pointer;border-radius:999px;padding:14px 26px;font-size:17px;
+  font-family:inherit;font-weight:bold;color:#fff;background:linear-gradient(135deg,#e04a7e,#a12c58);
+  box-shadow:0 8px 24px rgba(161,44,88,.55);transition:transform .15s}
+.ver-completa:active{transform:scale(.95)}
+/* Botones laterales tipo reel */
+.lateral{position:absolute;right:12px;bottom:96px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.lateral button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,179,201,.5);
+  background:rgba(26,12,20,.62);color:#fff;font-size:23px;cursor:pointer;backdrop-filter:blur(3px);transition:transform .15s}
+.lateral button:active{transform:scale(.9)}
+.lateral button.marcado{background:#ffd9e6;color:#7a1235;border-color:#ffd9e6}
+.lateral .rotulo{color:#ffe3ee;font-size:11px;text-align:center;margin-top:-11px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.pista-desliza{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:rgba(255,227,238,.85);
+  font-size:12.5px;letter-spacing:1px;animation:flotar 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes flotar{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-5px);opacity:1}}
+.vacio{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;color:#e8b7ca;padding:30px;font-size:17px;line-height:1.6}
+/* Reproductor con capítulos */
+.reproductor{position:fixed;inset:0;background:#0d0409;z-index:20;display:none;flex-direction:column}
 .reproductor.abierto{display:flex}
 .reproductor .cabecera{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.reproductor .cabecera .titulo{flex:1;font-size:16px;color:#ffd9e6;line-height:1.3}
+.reproductor .cabecera .titulo{flex:1;font-size:15.5px;color:#ffd9e6;line-height:1.3}
 .reproductor select{background:#2a1622;color:#f7e8ef;border:1px solid #8a4162;border-radius:999px;padding:8px 10px;font-size:14px}
-.reproductor .cerrar{background:#a12c58;color:#fff;border:none;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
-.marco{flex:1;display:flex;align-items:center;justify-content:center;padding:0 10px}
-.marco iframe{width:100%;max-width:960px;aspect-ratio:16/9;border:none;border-radius:12px;background:#000}
-.reproductor .pie{padding:12px 14px 20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.reproductor .cerrar{background:#a12c58;color:#fff;border:none;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer;flex:0 0 auto}
+.marco{display:flex;align-items:center;justify-content:center;padding:0 8px}
+.marco iframe,.marco>div{width:100%;max-width:960px;aspect-ratio:16/9;border:none;border-radius:12px;background:#000}
+.reproductor .pie{padding:12px 14px 6px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .reproductor .pie button{border-radius:999px;border:1px solid #8a4162;background:transparent;color:#f7e8ef;padding:11px 18px;font-size:15px;cursor:pointer}
 .reproductor .pie .siguiente{background:#a12c58;border-color:#a12c58;color:#fff}
-.aviso{color:#c98aa3;font-size:13px;text-align:center;padding:0 16px 14px}
-.vacio{text-align:center;color:#d9a7ba;padding:40px 10px}
-footer{text-align:center;color:#9c7a89;font-size:13px;padding:24px 16px 40px;line-height:1.6}
+.capitulos{flex:1;overflow-y:auto;padding:10px 14px 26px;-webkit-overflow-scrolling:touch}
+.capitulos h3{margin:6px 0 10px;font-size:16px;font-weight:400;color:#ffd9e6}
+.capitulos button{display:block;width:100%;text-align:left;margin:6px 0;padding:12px 14px;border-radius:10px;
+  border:1px solid #8a4162;background:#1f1019;color:#f7e8ef;font-size:15px;cursor:pointer;font-family:inherit}
+.capitulos button.actual{background:linear-gradient(135deg,#c73a6d,#8f2149);border-color:#c73a6d;color:#fff;font-weight:bold}
+.capitulos button.vista-parte{color:#9c7a89}
+.aviso{color:#c98aa3;font-size:12.5px;text-align:center;padding:8px 16px 0;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="portada">
-  <div class="corazones" aria-hidden="true"><span style="left:6%;font-size:14px;animation-duration:9s;animation-delay:0s">❤</span><span style="left:16%;font-size:20px;animation-duration:12s;animation-delay:2s">❤</span><span style="left:28%;font-size:12px;animation-duration:8s;animation-delay:4s">❤</span><span style="left:72%;font-size:16px;animation-duration:11s;animation-delay:1s">❤</span><span style="left:84%;font-size:22px;animation-duration:13s;animation-delay:3s">❤</span><span style="left:93%;font-size:13px;animation-duration:9s;animation-delay:5s">❤</span><span style="left:45%;font-size:11px;animation-duration:10s;animation-delay:6s">❤</span><span style="left:60%;font-size:15px;animation-duration:12s;animation-delay:7s">❤</span></div>
-  <div class="corazon">❤</div>
-  <h1>Yissy &amp; Félix</h1>
-  <p class="teamo">Te amo</p>
-  <p class="sub">Tus historias de drama, completas y ordenadas por partes. Sin publicidad, sin enlaces trampa, sin quedarte a medias. Hecha para ti.</p>
-</header>
-<div class="barra">
+<header class="barra">
+  <div class="fila1">
+    <h1><span class="corazon">❤</span> Yissy &amp; Félix</h1>
+    <span class="teamo">Te amo</span>
+    <span class="actualizado" id="actualizado"></span>
+  </div>
   <input id="buscador" type="search" placeholder="🔎 Buscar una historia…" aria-label="Buscar una historia">
   <div class="filtros">
     <button data-filtro="todas" class="activo">Todas</button>
@@ -92,15 +90,9 @@ footer{text-align:center;color:#9c7a89;font-size:13px;padding:24px 16px 40px;lin
     <button data-filtro="sinver">Sin ver</button>
     <button data-filtro="gustan">Me gustan ❤</button>
   </div>
-</div>
-<main>
-  <p class="actualizado" id="actualizado"></p>
-  <section id="destacada"></section>
-  <div id="categorias"></div>
-  <div class="grid" id="grid"></div>
-  <p class="vacio" id="vacio" hidden>No encontré esa historia. Prueba con otra palabra.</p>
-</main>
-<footer>Historias completas de sus creadores originales, reproducidas desde su fuente.<br>Yissy &amp; Félix ❤</footer>
+</header>
+
+<main id="feed" aria-label="Historias, desliza hacia abajo para ver otra"></main>
 
 <div class="reproductor" id="reproductor" role="dialog" aria-label="Reproductor">
   <div class="cabecera">
@@ -119,9 +111,10 @@ footer{text-align:center;color:#9c7a89;font-size:13px;padding:24px 16px 40px;lin
   <div class="marco"><div id="yt"></div></div>
   <p class="aviso">Si la conexión está mala, baja la calidad arriba y sigue viendo sin que se pare.</p>
   <div class="pie">
-    <button id="anterior">← Parte anterior</button>
-    <button id="siguiente" class="siguiente">Siguiente parte →</button>
+    <button id="anterior">← Capítulo anterior</button>
+    <button id="siguiente" class="siguiente">Siguiente capítulo →</button>
   </div>
+  <div class="capitulos" id="capitulos"></div>
 </div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
@@ -150,73 +143,57 @@ function coincide(h,q){
     return opciones.some(o=>texto.includes(o));
   });
 }
-let contadorTarjeta=0;
-function tarjeta(h,idx){
-  const uid=h.id+'-'+(++contadorTarjeta);
-  const partes=h.partes.map((p,i)=>'<button data-parte="'+h.id+':'+i+'" class="'+(vistas[h.id+':'+i]?'vista-parte':'')+'">'+(vistas[h.id+':'+i]?'✓ ':'▶ ')+p.n+'</button>').join('');
-  return '<article class="tarjeta'+(vistas[h.id]?' vista':'')+'" style="animation-delay:'+Math.min(idx||0,8)*60+'ms">'
-    +'<div class="foto"><img loading="lazy" src="portadas/'+h.id+'.jpg" alt="Portada de '+h.titulo.replace(/"/g,'')+'">'
-    +(h.nueva?'<span class="insignia">Nueva</span>':(vistas[h.id]?'<span class="insignia">Ya la viste</span>':''))
-    +'</div><div class="cuerpo">'
+const esc=s=>(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function reel(h,idx,total){
+  const insignia=h.nueva?'<span class="insignia">Nueva</span>'
+    :(vistas[h.id]?'<span class="insignia vista">Ya la viste</span>':'');
+  return '<article class="reel" data-reel="'+h.id+'">'
+    +'<img class="fondo" loading="'+(idx<2?'eager':'lazy')+'" src="portadas/'+h.id+'.jpg" alt="Portada de '+esc(h.titulo)+'">'
+    +'<div class="velo"></div>'
+    +'<div class="info">'+insignia
     +'<h2>'+h.titulo+'</h2><p>'+h.resumen+'</p>'
-    +'<div class="etiquetas">'+h.tags.map(t=>'#'+t).join(' ')+' · '+h.partes.length+(h.partes.length>1?' partes':' parte')+'</div>'
-    +'<div class="acciones">'
-    +'<button class="ver" data-ver="'+uid+'">▶ Ver</button>'
-    +'<button data-gusta="'+h.id+'" class="'+(gustos[h.id]===1?'marcado':'')+'" aria-label="Me gusta">❤ Me gusta</button>'
+    +'<div class="etiquetas">'+h.tags.map(t=>'#'+t).join(' ')+' · '
+    +(h.partes.length>1?h.partes.length+' capítulos':'historia completa')+'</div>'
+    +'<button class="ver-completa" data-completa="'+h.id+'">▶ Ver completa</button>'
+    +'</div>'
+    +'<div class="lateral">'
+    +'<button data-gusta="'+h.id+'" class="'+(gustos[h.id]===1?'marcado':'')+'" aria-label="Me gusta">❤</button>'
+    +'<div class="rotulo">Me gusta</div>'
     +'<button data-nogusta="'+h.id+'" class="'+(gustos[h.id]===-1?'marcado':'')+'" aria-label="No me gusta">👎</button>'
-    +'</div><div class="partes" id="partes-'+h.id+'">'+partes+'</div>'
-    +'</div></article>';
+    +'<div class="rotulo">No me gusta</div>'
+    +'</div>'
+    +(idx<total-1?'<div class="pista-desliza">desliza ↓ otra historia</div>':'')
+    +'</article>';
 }
-const categorias=[
- {titulo:'💔 Mendigo que era millonario',pista:'Lo humillaron sin saber quién era… y la justicia llegó',prueba:h=>h.tags.includes('mendigo')||/mendigo|limosnero|vagabundo/.test(h.claves||'')},
- {titulo:'🏰 Herencia y traición',pista:'Testamentos, cartas secretas y familia que se vende',prueba:h=>h.tags.includes('herencia')||h.tags.includes('traicion')},
- {titulo:'❤ Amor y secreto',pista:'Amores que esconden algo… hasta que sale la verdad',prueba:h=>h.tags.includes('amor')||h.tags.includes('secreto')},
- {titulo:'⚖ Humillación y justicia',pista:'Los despreciaron por pobres y el karma les cobró',prueba:h=>h.tags.includes('humillacion')||h.tags.includes('justicia')},
- {titulo:'👑 Época y duques',pista:'Duques, palacios y amores de otro tiempo',prueba:h=>h.tags.includes('epoca')||h.tags.includes('duque')}
-];
-function pintar(){
+function pintar(mantenerPosicion){
+  const feed=$('#feed');
+  const pos=mantenerPosicion?feed.scrollTop:0;
   const q=normalizar(busqueda.trim());
-  const ordenadas=[...historias].sort((a,b)=>puntaje(b)-puntaje(a));
-  if(!q&&filtro==='todas'&&ordenadas.length){
-    const d=ordenadas.find(h=>h.nueva&&!vistas[h.id])||ordenadas[0];
-    $('#destacada').innerHTML='<div class="destacada"><img src="portadas/'+d.id+'.jpg" alt="Portada de '+d.titulo.replace(/"/g,'')+'">'
-      +'<div class="velo"></div><div class="info"><div class="sello">✦ Para ti, mi amor ✦</div>'
-      +'<h2>'+d.titulo+'</h2><p>'+d.resumen+'</p>'
-      +'<div class="acciones"><button class="ver" data-parte="'+d.id+':0">▶ Ver ahora</button>'
-      +'<button data-gusta="'+d.id+'" class="'+(gustos[d.id]===1?'marcado':'')+'">❤ Me gusta</button></div>'
-      +'</div></div>';
-    $('#categorias').innerHTML=categorias.map(c=>{
-      const fila=ordenadas.filter(c.prueba).slice(0,12);
-      if(!fila.length)return '';
-      return '<section class="categoria"><h3>'+c.titulo+'</h3><p class="pista">'+c.pista+' · desliza →</p>'
-        +'<div class="fila">'+fila.map(tarjeta).join('')+'</div></section>';
-    }).join('');
-    $('#grid').innerHTML='';$('#vacio').hidden=true;return;
-  }
-  $('#destacada').innerHTML='';$('#categorias').innerHTML='';
-  let lista=historias.filter(h=>{
+  const lista=historias.filter(h=>{
     if(filtro==='nuevas'&&!h.nueva)return false;
     if(filtro==='sinver'&&vistas[h.id])return false;
     if(filtro==='gustan'&&gustos[h.id]!==1)return false;
     if(q&&!coincide(h,q))return false;
     return true;
   }).sort((a,b)=>puntaje(b)-puntaje(a));
-  $('#vacio').hidden=lista.length>0;
-  $('#grid').innerHTML=lista.map(tarjeta).join('');
+  feed.innerHTML=lista.length
+    ? lista.map((h,i)=>reel(h,i,lista.length)).join('')
+    : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra, mi amor.</div>';
+  feed.scrollTop=pos;
 }
 document.addEventListener('click',e=>{
-  const ver=e.target.closest('[data-ver]'),parte=e.target.closest('[data-parte]'),
+  const completa=e.target.closest('[data-completa]'),parte=e.target.closest('[data-parte]'),
         gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]');
-  if(ver){const el=$('#partes-'+ver.dataset.ver);el.classList.toggle('abierta');}
+  if(completa)abrir(completa.dataset.completa,0);
   if(parte){const[id,i]=parte.dataset.parte.split(':');abrir(id,+i);}
   if(gusta)votar(gusta.dataset.gusta,1);
   if(nogusta)votar(nogusta.dataset.nogusta,-1);
 });
 function votar(id,v){
-  const h=historias.find(x=>x.id===id);
+  const h=historias.find(x=>x.id===id);if(!h)return;
   gustos[id]=gustos[id]===v?0:v;
   h.tags.forEach(t=>pesos[t]=(pesos[t]||0)+v*2);
-  guardar('yf_gustos',gustos);guardar('yf_pesos',pesos);pintar();
+  guardar('yf_gustos',gustos);guardar('yf_pesos',pesos);pintar(true);
 }
 $('#buscador').addEventListener('input',e=>{busqueda=e.target.value;pintar();});
 document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{
@@ -226,8 +203,14 @@ document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click'
 
 let jugador=null,actual=null,indice=0,apiLista=false;
 window.onYouTubeIframeAPIReady=()=>{apiLista=true;};
+function pintarCapitulos(){
+  $('#capitulos').innerHTML='<h3>Capítulos en orden · '+actual.titulo+'</h3>'
+    +actual.partes.map((p,i)=>'<button data-parte="'+actual.id+':'+i+'" class="'
+      +(i===indice?'actual':(vistas[actual.id+':'+i]?'vista-parte':''))+'">'
+      +(i===indice?'▶ ':vistas[actual.id+':'+i]?'✓ ':'')+p.n+'</button>').join('');
+}
 function abrir(id,i){
-  actual=historias.find(h=>h.id===id);indice=i;
+  actual=historias.find(h=>h.id===id);if(!actual)return;indice=i;
   const p=actual.partes[i];
   vistas[id]=true;vistas[id+':'+i]=true;guardar('yf_vistas',vistas);
   actual.tags.forEach(t=>pesos[t]=(pesos[t]||0)+1);guardar('yf_pesos',pesos);
@@ -235,6 +218,7 @@ function abrir(id,i){
   $('#reproductor').classList.add('abierto');
   $('#anterior').style.visibility=i>0?'visible':'hidden';
   $('#siguiente').style.visibility=i<actual.partes.length-1?'visible':'hidden';
+  pintarCapitulos();
   const calidad=$('#calidad').value;
   const crear=()=>{
     if(jugador&&jugador.loadVideoById){jugador.loadVideoById({videoId:p.yt,startSeconds:p.t,suggestedQuality:calidad});}
@@ -243,7 +227,7 @@ function abrir(id,i){
   };
   if(apiLista&&window.YT&&YT.Player)crear();
   else{const t=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(t);crear();}},200);}
-  pintar();
+  pintar(true);
 }
 $('#calidad').addEventListener('change',e=>{
   if(jugador&&jugador.setPlaybackQuality)jugador.setPlaybackQuality(e.target.value);
@@ -251,16 +235,20 @@ $('#calidad').addEventListener('change',e=>{
 $('#cerrar').addEventListener('click',()=>{
   $('#reproductor').classList.remove('abierto');
   if(jugador&&jugador.stopVideo)jugador.stopVideo();
+  pintar(true);
 });
 $('#siguiente').addEventListener('click',()=>{if(actual&&indice<actual.partes.length-1)abrir(actual.id,indice+1);});
 $('#anterior').addEventListener('click',()=>{if(actual&&indice>0)abrir(actual.id,indice-1);});
 
-fetch('historias.json?v=3').then(r=>r.json()).then(d=>{
+fetch('historias.json?v=4').then(r=>r.json()).then(d=>{
   historias=d.historias;
-  $('#actualizado').textContent='Actualizado el '+d.actualizado+' · '+historias.length+' historias completas';
+  $('#actualizado').innerHTML='Actualizado el '+d.actualizado+'<br>'+historias.length+' historias completas';
   pintar();
   const v=new URLSearchParams(location.search).get('ver');
-  if(v&&historias.some(h=>h.id===v)){const b=document.querySelector('[data-parte^="'+v+':"]');const el=b&&b.closest('.partes');if(el){el.classList.add('abierta');el.scrollIntoView();}}
+  if(v&&historias.some(h=>h.id===v)){
+    const el=document.querySelector('[data-reel="'+v+'"]');
+    if(el)el.scrollIntoView();
+  }
 });
 </script>
 </body>
