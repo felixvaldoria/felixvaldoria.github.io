@@ -1,9 +1,206 @@
 {
- "actualizado": "2026-12-24",
+ "actualizado": "2026-12-25",
  "historias": [
   {
-   "id": "mendigo-hotel-dueno",
+   "id": "matrimonio-contrato-ceo-perfumes",
    "nueva": true,
+   "titulo": "Me casé por contrato con un CEO millonario para salvar mi taller de perfumes",
+   "resumen": "Seo-ah acepta un matrimonio por contrato con un CEO para salvar su taller, y el acuerdo se vuelve amor de verdad. Historia completa.",
+   "tags": [
+    "amor",
+    "matrimonio-contrato",
+    "jefa"
+   ],
+   "claves": "matrimonio contrato ceo millonario perfumes taller amor acuerdo",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "xVFpHtNNtoI"
+    }
+   ]
+  },
+  {
+   "id": "regreso-novia-jueza",
+   "nueva": true,
+   "titulo": "Novia regresa después de 9 años como jueza… y descubre la mentira de su hermana",
+   "resumen": "Elena vuelve jueza tras 9 años y descubre que su hermana le mintió sobre el hombre que se sacrificó por ella. Historia completa.",
+   "tags": [
+    "regreso",
+    "amor",
+    "traicion",
+    "familia"
+   ],
+   "claves": "regreso pasado novia jueza 9 anos hermana mentira sacrificio amor",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "i-LIAi68hC0"
+    }
+   ]
+  },
+  {
+   "id": "venganza-renaci-boda",
+   "nueva": true,
+   "titulo": "Morí por perdonarla… renací antes de mi boda para vengarme",
+   "resumen": "Clara renace antes de su boda y deja de perdonar a su hermana adoptiva, exponiendo todos sus sabotajes. Historia completa.",
+   "tags": [
+    "venganza",
+    "familia",
+    "traicion"
+   ],
+   "claves": "venganza renacer boda hermana adoptiva sabotaje perdonar karma",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "4Hs_90AEV2I"
+    }
+   ]
+  },
+  {
+   "id": "venganza-baby-shower-empresa",
+   "nueva": true,
+   "titulo": "La amante llegó a mi baby shower del brazo de mi esposo… no sabía que la empresa era mía",
+   "resumen": "Isabel, echada de casa en su baby shower, responde con las escrituras: la empresa de su esposo era suya. Historia completa.",
+   "tags": [
+    "venganza",
+    "traicion",
+    "justicia"
+   ],
+   "claves": "venganza amante baby shower esposo empresa duena escrituras justicia",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "dYUSoxkd3Rw"
+    }
+   ]
+  },
+  {
+   "id": "gemelas-intercambio-esposos",
+   "nueva": true,
+   "titulo": "Dos hermanas gemelas intercambiaron esposos y se enamoraron de la persona equivocada",
+   "resumen": "Una gemela finge ser la otra tras su huida antes de la boda y el intercambio de identidad se complica con sentimientos reales. Historia completa.",
+   "tags": [
+    "gemelas",
+    "identidad",
+    "amor",
+    "secreto"
+   ],
+   "claves": "gemelas hermanas intercambio identidad esposos suplantacion amor secreto",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "SBxxZKESRbM"
+    }
+   ]
+  },
+  {
+   "id": "jefa-humillo-peon",
+   "nueva": true,
+   "titulo": "La jefa humilló al peón… 8 años después él era millonario y ella le pidió trabajo",
+   "resumen": "La patrona Victoria expulsa y humilla al peón Julián; 8 años después, arruinada, tiene que pedirle trabajo a él. Historia completa.",
+   "tags": [
+    "jefa",
+    "empleada",
+    "justicia",
+    "regreso"
+   ],
+   "claves": "jefa patrona peon humillo millonario trabajo regreso justicia karma",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "h3-WvpxAuuQ"
+    }
+   ]
+  },
+  {
+   "id": "empleada-habla-aleman",
+   "nueva": true,
+   "titulo": "Se burló de la empleada que dijo hablar alemán… hasta que entró el inversionista",
+   "resumen": "Una gerente se burla de la afanadora que corrigió una palabra en alemán, sin saber que ella detectó el engaño en el contrato. Historia completa.",
+   "tags": [
+    "jefa",
+    "empleada",
+    "secreto",
+    "justicia"
+   ],
+   "claves": "empleada afanadora aleman gerente burla inversionista contrato secreto",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "B94wE1U_wP0"
+    }
+   ]
+  },
+  {
+   "id": "madre-hija-era-sal",
+   "nueva": true,
+   "titulo": "Su hija quiso vender la era de sal… sin saber lo que su madre guardaba en la medida rota",
+   "resumen": "La hija vuelve al pueblo a vender la era de sal familiar y la madre se niega ante todo el pueblo por un secreto de 60 años. Historia completa.",
+   "tags": [
+    "madre",
+    "hija",
+    "familia",
+    "pueblo",
+    "secreto"
+   ],
+   "claves": "madre hija era sal pueblo vender secreto familia medida rota",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "53P03k3yaQA"
+    }
+   ]
+  },
+  {
+   "id": "pueblo-viejo-chivo-subasta",
+   "nueva": true,
+   "titulo": "Se burlaron del viejo del chivo en la subasta de toros… ¡y compró todo el ganado de la feria!",
+   "resumen": "En la feria de San Isidro se burlan del viejo de la cajeta y su chivo, sin saber quién es en realidad. Historia completa.",
+   "tags": [
+    "pueblo",
+    "justicia",
+    "secreto"
+   ],
+   "claves": "pueblo feria subasta toros viejo chivo ganado burla justicia",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "Q4dzZ7980Ss"
+    }
+   ]
+  },
+  {
+   "id": "secreto-abuelo-tierras",
+   "nueva": true,
+   "titulo": "Echaron al abuelo el día que cumplió 80… sin saber que las tierras estaban a nombre de su hijo",
+   "resumen": "Al abuelo lo echan de su rancho y firma sin reclamar, porque guarda un secreto de 19 años sobre la tierra. Historia completa.",
+   "tags": [
+    "secreto",
+    "familia",
+    "herencia",
+    "pueblo"
+   ],
+   "claves": "abuelo rancho tierras secreto hijo herencia pueblo familia",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "c0FB3B4loE8"
+    }
+   ]
+  },
+  {
+   "id": "mendigo-hotel-dueno",
+   "nueva": false,
    "titulo": "Se disfrazó de mendigo y entró a su propio hotel… lo que descubrió fue increíble",
    "resumen": "Daniel, dueño de un hotel de lujo, se disfraza de mendigo para ver cómo tratan a quien parece no tener nada. Casi todos lo humillan y lo echan; solo Sofía lo ayuda con el corazón. Historia completa.",
    "tags": [
@@ -24,7 +221,7 @@
   },
   {
    "id": "suegra-golpeo-nuera-empresa",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La suegra golpeó a su nuera… sin saber que ella había comprado la empresa",
    "resumen": "Una suegra arrogante desprecia y hasta golpea a su nuera por creerla pobre y sin poder. La verdad la deja helada: la nuera había comprado en secreto la empresa de la familia y ahora es la verdadera propietaria. Historia completa.",
    "tags": [
@@ -45,7 +242,7 @@
   },
   {
    "id": "sirvienta-heredera-cafetal",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Abofeteó a la sirvienta ante todos… sin saber que era la heredera del cafetal",
    "resumen": "Lucía, sirvienta de la Hacienda Valdivia, es humillada y echada por una taza rota. Pero la llavecita de plata que lleva al cuello abre un secreto de 24 años: una carta, una foto y una pulsera de hospital. Novela completa.",
    "tags": [
@@ -66,7 +263,7 @@
   },
   {
    "id": "millonaria-sirvienta-hija",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Una millonaria humilló a su sirvienta… sin saber que era su propia hija",
    "resumen": "Gabriela, millonaria que perdió a su hija hace 25 años, humilla, acusa de robar y echa a Lucía, la joven sirvienta de su mansión… sin imaginar que está rechazando a su propia hija. Historia completa.",
    "tags": [
@@ -86,7 +283,7 @@
   },
   {
    "id": "empleada-hermana-anillo",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Millonaria echó a su empleada sin saber que era su hermana… hasta ver el anillo",
    "resumen": "Valeria echa de su casa a Rosa, su empleada, sin saber que es su hermana. Dos anillos idénticos y un secreto guardado 48 años salen a la luz. Telenovela completa.",
    "tags": [
@@ -106,7 +303,7 @@
   },
   {
    "id": "novia-limpiadora-madre",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La novia humilló a una limpiadora ante todos… sin saber que era la madre del novio millonario",
    "resumen": "Regina humilla y le tira champaña a Teresa, una humilde limpiadora, sin imaginar que es la madre de Emiliano, el millonario con quien se va a casar. Historia completa.",
    "tags": [
@@ -126,7 +323,7 @@
   },
   {
    "id": "divorcio-juez-mantenida",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Se burló de ella en pleno divorcio… hasta que el juez leyó cuánto tenía ella",
    "resumen": "Ricardo llega al divorcio con su amante y llama mantenida a Daniela tras 12 años humillándola. Cuando el juez abre la declaración patrimonial, todo el juzgado se queda callado: la empresa y hasta el edificio de la amante eran de ella. Novela completa.",
    "tags": [
@@ -147,7 +344,7 @@
   },
   {
    "id": "empleada-testamento-pagina",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Se burló de la empleada en la lectura del testamento… hasta que el abogado leyó la última página",
    "resumen": "Los hijos del patrón se ríen de la empleada que cuidó la casa 25 años, la corren y la acusan de ladrona. Pero ella guarda una carta con lacre rojo y la última página del testamento cambia todo. Película completa.",
    "tags": [
@@ -168,7 +365,7 @@
   },
   {
    "id": "abuela-patio-navidad",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La mandaron a dormir al patio frío en Navidad… sin saber que la hacienda era de la abuela",
    "resumen": "Doña Consuelo viaja cuatro horas para visitar a su hijo y su nuera la manda a dormir en un catre en el patio para no avergonzarla ante unos compradores. Hasta que el notario cruza el portón con las escrituras originales. Historia completa.",
    "tags": [
@@ -204,7 +401,8 @@
      "t": 0,
      "yt": "ZqPXSsWaY8g"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-albanil-rico",
@@ -224,7 +422,8 @@
      "t": 0,
      "yt": "YOJb_ze6LYs"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "mesera-heredo-restaurante",
@@ -244,7 +443,8 @@
      "t": 0,
      "yt": "F9TPiA-_cVI"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "arroz-frio-suelo",
@@ -264,7 +464,8 @@
      "t": 0,
      "yt": "3F1NnSCkAfg"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "nuera-humillo-suegra",
@@ -283,7 +484,8 @@
      "t": 0,
      "yt": "D2QPeYveZfk"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-pase-hospital",
@@ -303,7 +505,8 @@
      "t": 0,
      "yt": "vOakzpFEWWY"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-inversionistas-cafe",
@@ -323,7 +526,8 @@
      "t": 0,
      "yt": "VDn-Erg1uoc"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "prometida-camaras-madre",
@@ -343,7 +547,8 @@
      "t": 0,
      "yt": "k52NvrCIF2Q"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-echo-calle-casa",
@@ -362,7 +567,8 @@
      "t": 0,
      "yt": "bmVofhPku8o"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "jardinera-colegio",
@@ -382,7 +588,8 @@
      "t": 0,
      "yt": "MvR1puAbyvw"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-boda-salon",
@@ -402,7 +609,8 @@
      "t": 0,
      "yt": "Gllay77IRvw"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "esposa-300-pesos",
@@ -422,7 +630,8 @@
      "t": 0,
      "yt": "J61dEw-Flq0"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "jardinero-ingeniero",
@@ -442,7 +651,8 @@
      "t": 0,
      "yt": "I-DMDmrw8x4"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "abuelo-botas",
@@ -462,7 +672,8 @@
      "t": 0,
      "yt": "NEwNw8PHEOQ"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "elotero-dueno",
@@ -482,7 +693,8 @@
      "t": 0,
      "yt": "gkKhYh2YZog"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "mendigo-limpiadora",
@@ -502,7 +714,8 @@
      "t": 0,
      "yt": "FnlUTpAbI-I"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "mendigo-almazara",
@@ -522,7 +735,8 @@
      "t": 0,
      "yt": "MWM8x1gX3OU"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-escrituras",
@@ -542,7 +756,8 @@
      "t": 0,
      "yt": "TUaHhnloFX4"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-testamento",
@@ -562,7 +777,8 @@
      "t": 0,
      "yt": "hRXVkuS8nQw"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "hija-hacendado",
@@ -582,7 +798,8 @@
      "t": 0,
      "yt": "AhdBssYxXEQ"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "esposa-fiesta-amante",
@@ -602,7 +819,8 @@
      "t": 0,
      "yt": "56k1gNqa15E"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "jornalero-pobre",
@@ -621,7 +839,8 @@
      "t": 0,
      "yt": "ZYvcdaDHy8A"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "abandonada-altar",
@@ -640,7 +859,8 @@
      "t": 0,
      "yt": "ec0jJ8yQIdA"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "dueno-esquina",
@@ -659,7 +879,8 @@
      "t": 0,
      "yt": "Kvg3Q7Sp_tc"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "quiebra-familia",
@@ -678,7 +899,8 @@
      "t": 0,
      "yt": "4TZo81EVq9Q"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "mecanico-flota",
@@ -697,7 +919,8 @@
      "t": 0,
      "yt": "bejvaax88m0"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "dueno-invisible",
@@ -716,7 +939,8 @@
      "t": 0,
      "yt": "_lwIIC2_OHU"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "partera-rios",
@@ -735,7 +959,8 @@
      "t": 0,
      "yt": "mFprzbR_sG0"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "limosnero-rancho",
@@ -754,7 +979,8 @@
      "t": 0,
      "yt": "DSV1FI4VR34"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "pintor-dueno",
@@ -773,7 +999,8 @@
      "t": 0,
      "yt": "OY1rdwWv0cs"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "peon-rancho",
@@ -792,7 +1019,8 @@
      "t": 0,
      "yt": "WzVJ8MDhp74"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "cabana-abuelos",
@@ -811,7 +1039,8 @@
      "t": 0,
      "yt": "WT3Z8rey3N4"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "plato-perro",
@@ -830,7 +1059,8 @@
      "t": 0,
      "yt": "7nAJDQBh334"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "suegra-banco",
@@ -849,7 +1079,8 @@
      "t": 0,
      "yt": "tHQAFpTv0nQ"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "carta-hermanos",
@@ -868,7 +1099,8 @@
      "t": 0,
      "yt": "N-fM7v5P_WA"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "hermana-gemelos",
@@ -887,7 +1119,8 @@
      "t": 0,
      "yt": "tUFZobVRdaU"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "duque-arruinado",
@@ -906,7 +1139,8 @@
      "t": 0,
      "yt": "k9bNRHbHKnc"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "duque-ciego",
@@ -925,7 +1159,8 @@
      "t": 0,
      "yt": "-zNgwpCYBLo"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "duque-esposa",
@@ -944,7 +1179,8 @@
      "t": 0,
      "yt": "yk2DLOe5Nys"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "duque-mendigo",
@@ -963,7 +1199,8 @@
      "t": 0,
      "yt": "v3tO_NAGSqc"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "novia-duque",
@@ -982,7 +1219,8 @@
      "t": 0,
      "yt": "16C6xuPHwqQ"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "duque-no-fingia",
@@ -1001,7 +1239,8 @@
      "t": 0,
      "yt": "kWmQFmXW-Pc"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "amante-casa",
@@ -1020,7 +1259,8 @@
      "t": 0,
      "yt": "3wAtnOLWn60"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "siete-dias",
@@ -1038,7 +1278,8 @@
      "t": 0,
      "yt": "um4dMw4EJ3g"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "papeles-firmados",
@@ -1057,7 +1298,8 @@
      "t": 0,
      "yt": "NqBdUVT4ucM"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "culpa-deseo",
@@ -1076,7 +1318,8 @@
      "t": 0,
      "yt": "RfiyTR2CTH4"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "esposa-prision",
@@ -1095,7 +1338,8 @@
      "t": 0,
      "yt": "l__aw4_TTPY"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "mendigo-bancos",
@@ -1129,7 +1373,8 @@
      "t": 1671,
      "yt": "6RlOB2GDX6w"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "casarse-mendigo",
@@ -1148,7 +1393,8 @@
      "t": 0,
      "yt": "kdT1MbPCl54"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "mendigo-panaderia",
@@ -1202,7 +1448,8 @@
      "t": 2065,
      "yt": "OSOp-K39fUc"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "mendigo-hotel",
@@ -1241,7 +1488,8 @@
      "t": 632,
      "yt": "RDHaNaAxDzs"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "sopa-mendigo",
@@ -1260,7 +1508,8 @@
      "t": 0,
      "yt": "6B6aQUWvD14"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "vagabundo-nochebuena",
@@ -1280,7 +1529,8 @@
      "t": 0,
      "yt": "O98i8dryj2I"
     }
-   ]
+   ],
+   "nueva": false
   },
   {
    "id": "promesa",
@@ -1344,7 +1594,8 @@
     "celos",
     "secreto"
    ],
-   "titulo": "La promesa que nadie conocía"
+   "titulo": "La promesa que nadie conocía",
+   "nueva": false
   },
   {
    "id": "tia-carta",
@@ -1363,7 +1614,8 @@
     "venganza",
     "secreto"
    ],
-   "titulo": "La tía que la crió le robó todo… pero su padre dejó una carta secreta"
+   "titulo": "La tía que la crió le robó todo… pero su padre dejó una carta secreta",
+   "nueva": false
   },
   {
    "id": "memoria-esposo",
@@ -1381,7 +1633,8 @@
     "traicion",
     "suspenso"
    ],
-   "titulo": "Fingió perder la memoria y descubrió el oscuro secreto de su esposo"
+   "titulo": "Fingió perder la memoria y descubrió el oscuro secreto de su esposo",
+   "nueva": false
   },
   {
    "id": "viuda-esposo",
@@ -1399,7 +1652,8 @@
     "secreto",
     "epoca"
    ],
-   "titulo": "«Diga que es mi esposo», rogó la viuda al forastero"
+   "titulo": "«Diga que es mi esposo», rogó la viuda al forastero",
+   "nueva": false
   },
   {
    "id": "duque-dama",
@@ -1417,7 +1671,8 @@
     "duque",
     "romance"
    ],
-   "titulo": "El duque eligió a la joven olvidada"
+   "titulo": "El duque eligió a la joven olvidada",
+   "nueva": false
   },
   {
    "id": "hijos-isla",
@@ -1435,7 +1690,8 @@
     "navidad",
     "abuelo"
    ],
-   "titulo": "Sus hijos ricos le cerraron la puerta en Navidad… sin saber que tenía una isla"
+   "titulo": "Sus hijos ricos le cerraron la puerta en Navidad… sin saber que tenía una isla",
+   "nueva": false
   },
   {
    "id": "huerfana-padre",
@@ -1453,7 +1709,8 @@
     "herencia",
     "secreto"
    ],
-   "titulo": "Una huérfana llegó buscando a su padre y su madrastra la dejó afuera"
+   "titulo": "Una huérfana llegó buscando a su padre y su madrastra la dejó afuera",
+   "nueva": false
   },
   {
    "id": "millonaria-obrera",
@@ -1471,7 +1728,8 @@
     "millonaria",
     "venganza"
    ],
-   "titulo": "La millonaria humilló a la obrera por un diamante… sin saber que era la verdadera heredera"
+   "titulo": "La millonaria humilló a la obrera por un diamante… sin saber que era la verdadera heredera",
+   "nueva": false
   },
   {
    "id": "hermanastra-mansion",
@@ -1489,7 +1747,8 @@
     "familia",
     "superacion"
    ],
-   "titulo": "Mi hermanastra se quedó con la mansión de papá. Yo, con su vieja caravana oxidada"
+   "titulo": "Mi hermanastra se quedó con la mansión de papá. Yo, con su vieja caravana oxidada",
+   "nueva": false
   },
   {
    "id": "conserje-dueno",
@@ -1518,7 +1777,8 @@
     "amor",
     "navidad"
    ],
-   "titulo": "Le tiraron vino al conserje en la fiesta… era el dueño de la empresa"
+   "titulo": "Le tiraron vino al conserje en la fiesta… era el dueño de la empresa",
+   "nueva": false
   },
   {
    "id": "copa-millonario",
@@ -1536,7 +1796,8 @@
     "heredera",
     "amor"
    ],
-   "titulo": "Rompió la copa del millonario y la despidieron… pero le salvó la vida"
+   "titulo": "Rompió la copa del millonario y la despidieron… pero le salvó la vida",
+   "nueva": false
   },
   {
    "id": "duque-moribundo",
@@ -1554,7 +1815,8 @@
     "romance",
     "herencia"
    ],
-   "titulo": "Obligada a casarse con un duque moribundo en Navidad"
+   "titulo": "Obligada a casarse con un duque moribundo en Navidad",
+   "nueva": false
   },
   {
    "id": "cinco-hijas",
@@ -1572,7 +1834,8 @@
     "secreto",
     "epoca"
    ],
-   "titulo": "Encerró a sus 5 hijas 8 años de luto… hasta que hallaron la carta de su padre"
+   "titulo": "Encerró a sus 5 hijas 8 años de luto… hasta que hallaron la carta de su padre",
+   "nueva": false
   },
   {
    "id": "hijo-primera",
@@ -1591,7 +1854,8 @@
     "venganza",
     "secreto"
    ],
-   "titulo": "Mi hijo voló en primera clase con su suegra. A mí me dejó en un hostal"
+   "titulo": "Mi hijo voló en primera clase con su suegra. A mí me dejó en un hostal",
+   "nueva": false
   },
   {
    "id": "esposo-garaje",
@@ -1609,7 +1873,8 @@
     "venganza",
     "casa"
    ],
-   "titulo": "Mi esposo quiso mandar a mi padre al garaje. Mi respuesta fue vender la casa"
+   "titulo": "Mi esposo quiso mandar a mi padre al garaje. Mi respuesta fue vender la casa",
+   "nueva": false
   },
   {
    "id": "cumpleanos-ex",
@@ -1627,7 +1892,8 @@
     "divorcio",
     "ex"
    ],
-   "titulo": "En mi cumpleaños, mi esposo me dejó plantada por su ex. Le pedí el divorcio"
+   "titulo": "En mi cumpleaños, mi esposo me dejó plantada por su ex. Le pedí el divorcio",
+   "nueva": false
   },
   {
    "id": "sirvienta-empresa",
@@ -1645,7 +1911,8 @@
     "humillacion",
     "venganza"
    ],
-   "titulo": "Mi esposo me trató como sirvienta. ¿Quién financiaba su empresa en secreto?"
+   "titulo": "Mi esposo me trató como sirvienta. ¿Quién financiaba su empresa en secreto?",
+   "nueva": false
   },
   {
    "id": "divorcio-herencia",
@@ -1663,7 +1930,8 @@
     "esposo",
     "secreto"
    ],
-   "titulo": "Pedí el divorcio antes de recibir mi herencia millonaria"
+   "titulo": "Pedí el divorcio antes de recibir mi herencia millonaria",
+   "nueva": false
   }
  ]
 }

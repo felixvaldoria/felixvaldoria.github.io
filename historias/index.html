@@ -90,6 +90,16 @@ body{font-family:Georgia,'Times New Roman',serif;background:#160a12;color:#f7e8e
     <button data-filtro="sinver">Sin ver</button>
     <button data-filtro="gustan">Me gustan ❤</button>
   </div>
+  <div class="filtros" aria-label="Elegir por tema">
+    <button data-tema="">🎲 De todo</button>
+    <button data-tema="amor">💘 Amor</button>
+    <button data-tema="venganza">🔥 Venganza</button>
+    <button data-tema="secreto">🤫 Secreto</button>
+    <button data-tema="familia">👨‍👩‍👧 Familia</button>
+    <button data-tema="herencia">🏠 Herencia</button>
+    <button data-tema="suegra">😤 Suegra</button>
+    <button data-tema="mendigo">💰 Mendigo</button>
+  </div>
 </header>
 
 <main id="feed" aria-label="Historias, desliza hacia abajo para ver otra"></main>
@@ -120,7 +130,7 @@ body{font-family:Georgia,'Times New Roman',serif;background:#160a12;color:#f7e8e
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const $=s=>document.querySelector(s);
-let historias=[],filtro='todas',busqueda='';
+let historias=[],filtro='todas',busqueda='',tema='';
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const guardar=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let vistas=leer('yf_vistas',{}),gustos=leer('yf_gustos',{}),pesos=leer('yf_pesos',{});
@@ -170,12 +180,20 @@ function pintar(mantenerPosicion){
   const pos=mantenerPosicion?feed.scrollTop:0;
   const q=normalizar(busqueda.trim());
   const lista=historias.filter(h=>{
+    if(tema&&!h.tags.includes(tema))return false;
     if(filtro==='nuevas'&&!h.nueva)return false;
     if(filtro==='sinver'&&vistas[h.id])return false;
     if(filtro==='gustan'&&gustos[h.id]!==1)return false;
     if(q&&!coincide(h,q))return false;
     return true;
   }).sort((a,b)=>puntaje(b)-puntaje(a));
+  const mezclada=[];const resto=[...lista];
+  while(resto.length){
+    let i=resto.findIndex(h=>!mezclada.length||h.tags[0]!==mezclada[mezclada.length-1].tags[0]);
+    if(i<0)i=0;
+    mezclada.push(resto.splice(i,1)[0]);
+  }
+  lista.length=0;lista.push(...mezclada);
   feed.innerHTML=lista.length
     ? lista.map((h,i)=>reel(h,i,lista.length)).join('')
     : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra, mi amor.</div>';
@@ -196,6 +214,10 @@ function votar(id,v){
   guardar('yf_gustos',gustos);guardar('yf_pesos',pesos);pintar(true);
 }
 $('#buscador').addEventListener('input',e=>{busqueda=e.target.value;pintar();});
+document.querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tema]').forEach(x=>x.classList.remove('activo'));
+  b.classList.add('activo');tema=b.dataset.tema;pintar();
+}));
 document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-filtro]').forEach(x=>x.classList.remove('activo'));
   b.classList.add('activo');filtro=b.dataset.filtro;pintar();
@@ -240,7 +262,7 @@ $('#cerrar').addEventListener('click',()=>{
 $('#siguiente').addEventListener('click',()=>{if(actual&&indice<actual.partes.length-1)abrir(actual.id,indice+1);});
 $('#anterior').addEventListener('click',()=>{if(actual&&indice>0)abrir(actual.id,indice-1);});
 
-fetch('historias.json?v=4').then(r=>r.json()).then(d=>{
+fetch('historias.json?v=5').then(r=>r.json()).then(d=>{
   historias=d.historias;
   $('#actualizado').innerHTML='Actualizado el '+d.actualizado+'<br>'+historias.length+' historias completas';
   pintar();
