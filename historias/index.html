@@ -65,14 +65,30 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .ver-completa{display:inline-block;border:none;cursor:pointer;border-radius:999px;padding:11px 22px;
   font-size:15.5px;font-weight:700;color:#000;background:#fff}
 .ver-completa:active{transform:scale(.96)}
-/* Columna lateral tipo reel de Facebook */
-.lateral{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;gap:16px;align-items:center}
-.lateral button{width:48px;height:48px;border-radius:50%;border:none;
-  background:rgba(0,0,0,.32);color:#fff;font-size:21px;cursor:pointer}
+/* Columna lateral tipo reel de Facebook: iconos SVG propios, grandes,
+   blancos con sombra y etiqueta corta debajo, sin círculos */
+.lateral{position:absolute;right:6px;bottom:88px;display:flex;flex-direction:column;gap:15px;align-items:center}
+.lateral button{width:60px;padding:0;border:none;background:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.75))}
 .lateral button:active{transform:scale(.9)}
-.lateral button.marcado{background:#fff;color:#e0245e}
-.lateral button[data-compartir]{width:56px;height:56px;background:#ff4d6d;font-size:25px;
-  box-shadow:0 6px 20px rgba(255,77,109,.55)}
+.lateral .ic{display:block;line-height:0}
+.lateral svg{width:35px;height:35px;fill:#fff;stroke:#fff}
+.lateral .etiqueta{font-size:11px;font-weight:600;line-height:1.15;
+  text-shadow:0 1px 5px rgba(0,0,0,.85)}
+.lateral button.marcado{color:#ff4d6d}
+.lateral button.marcado svg{fill:#ff4d6d;stroke:#ff4d6d}
+.lateral button[data-compartir] svg{width:40px;height:40px}
+.lateral button[data-compartir] .etiqueta{font-size:11.5px}
+/* Vida al tocar: salto corto del icono y corazón que sube al dar me gusta */
+@keyframes saltoIcono{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-6deg)}
+  65%{transform:scale(.92)}100%{transform:scale(1)}}
+.lateral button.salta .ic{animation:saltoIcono .45s ease}
+@keyframes corazonSube{0%{opacity:0;transform:translate(-50%,0) scale(.5)}
+  25%{opacity:1}100%{opacity:0;transform:translate(-50%,-130px) scale(1.25) rotate(8deg)}}
+.corazon-flota{position:absolute;right:38px;bottom:300px;z-index:6;pointer-events:none;
+  animation:corazonSube .9s ease-out forwards;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.corazon-flota svg{width:44px;height:44px;fill:#ff4d6d}
 .vacio{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;color:#ccc;padding:30px;font-size:16px;line-height:1.6}
 /* Reproductor mínimo */
 .reproductor{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
@@ -190,6 +206,8 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
       <input type="checkbox" id="ajAutoplay" aria-label="Reproducir al pasar"></div>
     <div class="filaAjuste"><span>Sonido al pasar</span>
       <input type="checkbox" id="ajSonido" aria-label="Sonido al pasar"></div>
+    <div class="filaAjuste"><span>Sonidos al tocar iconos</span>
+      <input type="checkbox" id="ajSonidosUI" aria-label="Sonidos al tocar iconos"></div>
     <div class="filaAjuste"><span>Tema</span>
       <select id="ajTema" aria-label="Tema"><option value="oscuro">Oscuro</option>
       <option value="claro">Claro</option></select></div>
@@ -253,7 +271,7 @@ const guardar=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let vistas=leer('yf_vistas',{}),gustos=leer('yf_gustos',{}),pesos=leer('yf_pesos',{});
 /* Cuenta y ajustes locales: viven en este teléfono, sin servidor */
 let perfil=leer('ny_perfil',null);
-let ajustes=Object.assign({calidad:'small',autoplay:true,sonido:false,tema:'oscuro',idioma:'es'},leer('ny_ajustes',{}));
+let ajustes=Object.assign({calidad:'small',autoplay:true,sonido:false,sonidosUI:true,tema:'oscuro',idioma:'es'},leer('ny_ajustes',{}));
 let miLista=leer('ny_lista',[]),progreso=leer('ny_progreso',{});
 
 function puntaje(h){
@@ -275,6 +293,61 @@ function coincide(h,q){
   });
 }
 const esc=s=>(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+/* Iconos propios dibujados en SVG, reconocibles como los de reels:
+   pulgar, burbuja, flecha curva de compartir, marcador y altavoz */
+const svgI=(cuerpo,relleno)=>'<svg viewBox="0 0 24 24" aria-hidden="true" '
+  +(relleno?'':'fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"')+'>'+cuerpo+'</svg>';
+const ICONOS={
+  gusta:svgI('<path d="M6.5 21.5v-10M6.5 11.5 10.6 4c1.7-.2 3 1.1 2.8 2.8l-.5 2.7h5.4c1.2 0 2.1 1 1.9 2.2l-.9 6.2c-.2 1.4-1.4 2.4-2.8 2.4H6.5" fill="rgba(255,255,255,.22)"/><path d="M3 11.5h3.5v10H3z" fill="rgba(255,255,255,.22)"/>'),
+  nogusta:svgI('<path d="M6.5 2.5v10M6.5 12.5 10.6 20c1.7.2 3-1.1 2.8-2.8l-.5-2.7h5.4c1.2 0 2.1-1 1.9-2.2l-.9-6.2c-.2-1.4-1.4-2.4-2.8-2.4H6.5" fill="rgba(255,255,255,.22)"/><path d="M3 2.5h3.5v10H3z" fill="rgba(255,255,255,.22)"/>'),
+  comentar:svgI('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z" fill="rgba(255,255,255,.22)"/>'),
+  compartir:svgI('<path d="M13.5 4.5V2l8 7-8 7v-2.8c-4.9.1-8.3 1.8-10.8 5.3.9-6.2 4-10.4 10.8-11z" stroke="none"/>',true),
+  guardar:svgI('<path d="M6.5 3h11v18l-5.5-4.2L6.5 21z" fill="rgba(255,255,255,.22)"/>'),
+  sonidoSi:svgI('<path d="M3.5 9.5v5h3.7L12.5 19V5L7.2 9.5z" stroke="none"/><path d="M15.5 9a4.4 4.4 0 0 1 0 6M18.2 6.6a8 8 0 0 1 0 10.8" fill="none"/>'),
+  sonidoNo:svgI('<path d="M3.5 9.5v5h3.7L12.5 19V5L7.2 9.5z" stroke="none"/><path d="m16 9.5 5 5m0-5-5 5" fill="none"/>'),
+  corazon:svgI('<path d="M12 20.7S3.8 15.6 2.6 10.9C1.7 7.4 4 4.5 7.2 4.5c1.9 0 3.7 1 4.8 2.7 1.1-1.7 2.9-2.7 4.8-2.7 3.2 0 5.5 2.9 4.6 6.4C20.2 15.6 12 20.7 12 20.7z" stroke="none"/>',true)
+};
+const botonLateral=(attr,id,icono,etiqueta,marcado)=>
+  '<button '+attr+'="'+id+'" class="'+(marcado?'marcado':'')+'" aria-label="'+etiqueta+'">'
+  +'<span class="ic">'+icono+'</span><span class="etiqueta">'+etiqueta+'</span></button>';
+/* Sonidos cortos tradicionales de interfaz, generados en la página con
+   WebAudio: discretos, solo tras un toque del usuario y apagables en Ajustes */
+let ctxAudio=null,usuarioToco=false;
+document.addEventListener('pointerdown',()=>{usuarioToco=true;},{once:true});
+function tono(freq,dur,tipo,vol,cuando,deslizaA){
+  const t=ctxAudio.currentTime+(cuando||0);
+  const o=ctxAudio.createOscillator(),g=ctxAudio.createGain();
+  o.type=tipo||'sine';o.frequency.setValueAtTime(freq,t);
+  if(deslizaA)o.frequency.exponentialRampToValueAtTime(deslizaA,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.05,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(ctxAudio.destination);o.start(t);o.stop(t+dur+0.03);
+}
+function sonidoUI(nombre){
+  if(!usuarioToco||ajustes.sonidosUI===false)return;
+  try{
+    ctxAudio=ctxAudio||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctxAudio.state==='suspended')ctxAudio.resume();
+    if(nombre==='gusta'){tono(620,.12,'sine',.055,0,940);tono(1240,.09,'sine',.03,.05);}
+    else if(nombre==='nogusta')tono(420,.13,'sine',.04,0,300);
+    else if(nombre==='compartir'){tono(520,.16,'triangle',.05,0,1040);}
+    else if(nombre==='guardar'){tono(880,.07,'triangle',.045);tono(1320,.09,'triangle',.035,.06);}
+    else if(nombre==='comentar')tono(740,.09,'sine',.04,0,880);
+    else if(nombre==='deslizar')tono(340,.07,'sine',.022,0,430);
+    else if(nombre==='toque')tono(700,.06,'triangle',.035);
+  }catch(e){}
+}
+function animarIcono(boton){
+  if(!boton)return;
+  boton.classList.remove('salta');void boton.offsetWidth;boton.classList.add('salta');
+  setTimeout(()=>boton.classList.remove('salta'),480);
+}
+function corazonFlota(reelEl){
+  if(!reelEl)return;
+  const c=document.createElement('div');c.className='corazon-flota';c.innerHTML=ICONOS.corazon;
+  reelEl.appendChild(c);setTimeout(()=>c.remove(),950);
+}
 function reel(h,idx,total){
   const insignia='<span class="insignia'+(vistas[h.id]&&!h.nueva?' vista':'')+'">'
     +(h.nueva?'Nueva · ':'')+(vistas[h.id]?'Ya la viste · ':'')+'✓ Completa'
@@ -295,11 +368,12 @@ function reel(h,idx,total){
     +'<button class="ver-completa" data-completa="'+h.id+'">▶ Ver completa</button>'
     +'</div>'
     +'<div class="lateral">'
-    +'<button data-gusta="'+h.id+'" class="'+(gustos[h.id]===1?'marcado':'')+'" aria-label="Me gusta">❤</button>'
-    +'<button data-nogusta="'+h.id+'" class="'+(gustos[h.id]===-1?'marcado':'')+'" aria-label="No me gusta">👎</button>'
-    +'<button data-sonido="'+h.id+'" aria-label="Activar o quitar el sonido">🔇</button>'
-    +'<button data-guardar="'+h.id+'" class="'+(miLista.includes(h.id)?'marcado':'')+'" aria-label="Guardar en mi lista">🔖</button>'
-    +'<button data-compartir="'+h.id+'" aria-label="Compartir esta historia">↗</button>'
+    +botonLateral('data-gusta',h.id,ICONOS.gusta,'Me gusta',gustos[h.id]===1)
+    +botonLateral('data-nogusta',h.id,ICONOS.nogusta,'No',gustos[h.id]===-1)
+    +botonLateral('data-comentar',h.id,ICONOS.comentar,'Pedir',false)
+    +botonLateral('data-guardar',h.id,ICONOS.guardar,'Guardar',miLista.includes(h.id))
+    +botonLateral('data-sonido',h.id,sonido?ICONOS.sonidoSi:ICONOS.sonidoNo,'Sonido',false)
+    +botonLateral('data-compartir',h.id,ICONOS.compartir,'Compartir',false)
     +'</div>'
     +'</article>';
 }
@@ -334,8 +408,8 @@ function pintar(mantenerPosicion){
 let sonido=!!ajustes.sonido,reproductorAbierto=false,reelActivo=null,observador=null,temporizador=null;
 const feedPlayers=new Map();
 function actualizarSonido(){
-  document.querySelectorAll('[data-sonido]').forEach(b=>
-    b.textContent=sonido?'🔊':'🔇');
+  document.querySelectorAll('[data-sonido] .ic').forEach(ic=>
+    ic.innerHTML=sonido?ICONOS.sonidoSi:ICONOS.sonidoNo);
 }
 function alternarSonido(){
   sonido=!sonido;actualizarSonido();
@@ -387,6 +461,7 @@ function destruirFeed(el){
   el.dataset.estado='portada';feedPlayers.delete(el.dataset.reel);
 }
 function activarReel(el){
+  if(reelActivo&&reelActivo!==el)sonidoUI('deslizar');
   reelActivo=el;
   if(!ajustes.autoplay){[...feedPlayers.values()].forEach(e=>destruirFeed(e.el));return;}
   const reels=[...document.querySelectorAll('.reel')];
@@ -446,21 +521,31 @@ document.addEventListener('click',e=>{
   const completa=e.target.closest('[data-completa]'),parte=e.target.closest('[data-parte]'),
         gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]'),
         btnSonido=e.target.closest('[data-sonido]'),btnCompartir=e.target.closest('[data-compartir]'),
-        btnGuardar=e.target.closest('[data-guardar]');
-  if(completa){abrir(completa.dataset.completa,0);return;}
+        btnGuardar=e.target.closest('[data-guardar]'),btnComentar=e.target.closest('[data-comentar]');
+  if(completa){sonidoUI('toque');abrir(completa.dataset.completa,0);return;}
   if(parte){const[id,i]=parte.dataset.parte.split(':');abrir(id,+i);return;}
-  if(gusta){votar(gusta.dataset.gusta,1);return;}
-  if(nogusta){votar(nogusta.dataset.nogusta,-1);return;}
+  if(gusta){
+    animarIcono(gusta);votar(gusta.dataset.gusta,1);
+    if(gustos[gusta.dataset.gusta]===1){sonidoUI('gusta');corazonFlota(gusta.closest('.reel'));}
+    else sonidoUI('toque');
+    return;
+  }
+  if(nogusta){animarIcono(nogusta);sonidoUI('nogusta');votar(nogusta.dataset.nogusta,-1);return;}
+  if(btnComentar){
+    animarIcono(btnComentar);sonidoUI('comentar');
+    pintarPedidos();$('#panelPide').classList.add('abierto');return;
+  }
   if(btnGuardar){
+    animarIcono(btnGuardar);sonidoUI('guardar');
     const id=btnGuardar.dataset.guardar;
     miLista=miLista.includes(id)?miLista.filter(x=>x!==id):[...miLista,id];
     guardar('ny_lista',miLista);
     document.querySelectorAll('[data-guardar="'+id+'"]').forEach(b=>b.classList.toggle('marcado',miLista.includes(id)));
-    toast(miLista.includes(id)?'Guardada en tu lista 🔖':'Quitada de tu lista');
+    toast(miLista.includes(id)?'Guardada en tu lista':'Quitada de tu lista');
     return;
   }
-  if(btnCompartir){compartir(btnCompartir.dataset.compartir);return;}
-  if(btnSonido){alternarSonido();return;}
+  if(btnCompartir){animarIcono(btnCompartir);sonidoUI('compartir');compartir(btnCompartir.dataset.compartir);return;}
+  if(btnSonido){animarIcono(btnSonido);sonidoUI('toque');alternarSonido();return;}
   if(e.target.closest('.reel'))alternarSonido();
 });
 function votar(id,v){
@@ -532,6 +617,7 @@ function aplicarAjustes(){
   $('#ajCalidad').value=ajustes.calidad;$('#calidad').value=ajustes.calidad;
   $('#ajAutoplay').checked=!!ajustes.autoplay;
   $('#ajSonido').checked=!!ajustes.sonido;
+  $('#ajSonidosUI').checked=ajustes.sonidosUI!==false;
   $('#ajTema').value=ajustes.tema;$('#ajIdioma').value=ajustes.idioma;
   $('#btnCuenta').textContent=perfil?perfil.avatar:'👤';
   const en=ajustes.idioma==='en';
@@ -601,6 +687,10 @@ $('#ajAutoplay').addEventListener('change',e=>{
 $('#ajSonido').addEventListener('change',e=>{
   ajustes.sonido=e.target.checked;guardarAjustes();
   if(sonido!==ajustes.sonido)alternarSonido();
+});
+$('#ajSonidosUI').addEventListener('change',e=>{
+  ajustes.sonidosUI=e.target.checked;guardarAjustes();
+  if(ajustes.sonidosUI){usuarioToco=true;sonidoUI('guardar');}
 });
 $('#ajTema').addEventListener('change',e=>{ajustes.tema=e.target.value;guardarAjustes();});
 $('#ajIdioma').addEventListener('change',e=>{ajustes.idioma=e.target.value;guardarAjustes();});
