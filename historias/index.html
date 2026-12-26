@@ -245,7 +245,8 @@ function coincide(h,q){
 const esc=s=>(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function reel(h,idx,total){
   const insignia='<span class="insignia'+(vistas[h.id]&&!h.nueva?' vista':'')+'">'
-    +(h.nueva?'Nueva · ':'')+(vistas[h.id]?'Ya la viste · ':'')+'✓ Completa</span>';
+    +(h.nueva?'Nueva · ':'')+(vistas[h.id]?'Ya la viste · ':'')+'✓ Completa'
+    +(h.partes.length>1?' · ▶ Parte 1 de '+h.partes.length:'')+'</span>';
   /* Portada nítida en alta resolución servida desde la propia página para que
      no se difumine a pantalla completa; respaldo: YouTube y luego la local */
   const yt=h.partes.length?h.partes[0].yt:'';
