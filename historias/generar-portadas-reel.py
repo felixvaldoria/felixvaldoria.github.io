@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Genera portadas-reel/<id>.jpg: recorte cuadrado de la portada
-horizontal, centrado en las caras (campo foco) y cortando por arriba del
-texto gigante de abajo. Ejecutar tras añadir historias nuevas."""
+"""Genera portadas-reel/<id>.jpg: recorte VERTICAL a pantalla completa
+(9:19.5, como un reel de Facebook) de la portada horizontal, centrado en
+las caras (campo foco). Se corta por el 86% de la altura para dejar fuera
+la franja inferior donde suele ir el texto gigante, y el velo inferior de
+la página termina de taparlo. Sin bandas ni fondo difuminado: la imagen
+llena la pantalla. Ejecutar tras añadir historias nuevas."""
 import json, os
-from PIL import Image
+from PIL import Image, ImageFilter
 base = os.path.dirname(os.path.abspath(__file__))
 data = json.load(open(os.path.join(base, 'historias.json')))
 os.makedirs(os.path.join(base, 'portadas-reel'), exist_ok=True)
@@ -16,12 +19,13 @@ for h in data['historias']:
         print('sin portada', h['id']); continue
     im = Image.open(src).convert('RGB')
     w, hh = im.size
-    ch = int(hh * 0.63)          # por encima del texto gigante inferior
-    cw = ch
+    ch = int(hh * 0.86)               # fuera la franja del texto gigante
+    cw = int(ch * 9 / 19.5)           # vertical de pantalla de teléfono
     foco = h.get('foco', 50)
-    cx = foco / 100 * (w - 340) + 170   # centro estimado de las caras
+    cx = foco / 100 * (w - 340) + 170  # centro estimado de las caras
     x = max(0, min(w - cw, int(cx - cw / 2)))
-    crop = im.crop((x, 0, x + cw, ch)).resize((520, 520), Image.LANCZOS)
-    crop.save(os.path.join(base, 'portadas-reel', h['id'] + '.jpg'), quality=78)
+    crop = im.crop((x, 0, x + cw, ch)).resize((480, 1040), Image.LANCZOS)
+    crop = crop.filter(ImageFilter.UnsharpMask(radius=2, percent=65, threshold=2))
+    crop.save(os.path.join(base, 'portadas-reel', h['id'] + '.jpg'), quality=72)
     hechas += 1
-print('portadas-reel generadas:', hechas)
+print('portadas-reel verticales generadas:', hechas)
