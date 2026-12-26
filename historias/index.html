@@ -195,6 +195,7 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
       <span class="sep"></span>
       <button data-tema="">🎲 De todo</button>
       <button data-tema="fantasia">✨ Fantasía</button>
+      <button data-tema="ficcion">🚀 Ficción</button>
       <button data-tema="millonario">💰 Millonario</button>
       <button data-tema="venganza">🔥 Venganza</button>
       <button data-tema="amor">💘 Amor</button>
@@ -302,17 +303,33 @@ let perfil=leer('ny_perfil',null);
 let ajustes=Object.assign({calidad:'small',autoplay:true,sonido:false,sonidosUI:true,tema:'oscuro',idioma:'es'},leer('ny_ajustes',{}));
 let miLista=leer('ny_lista',[]),progreso=leer('ny_progreso',{});
 
+/* Feed fresco en cada visita: semilla nueva al entrar, mezcla distinta,
+   prioridad a nuevas y no vistas, y castigo a las primeras de la visita
+   anterior para no ver siempre las mismas. Gustos siguen pesando y el
+   enlace directo ?ver= manda: esa historia sale primera. */
+const verDirecto=new URLSearchParams(location.search).get('ver');
+const semillaVisita=Math.random()*1e9;
+const primerasAnterior=leer('ny_primeras_anterior',[]);
+function azarVisita(id){
+  let x=semillaVisita;
+  for(let i=0;i<id.length;i++)x=(x*31+id.charCodeAt(i))%2147483647;
+  return (x%10000)/10000;
+}
 function puntaje(h){
-  let p=h.nueva?3:0;
-  h.tags.forEach(t=>p+=pesos[t]||0);
-  if(gustos[h.id]===1)p+=8; if(gustos[h.id]===-1)p-=20;
-  if(vistas[h.id])p-=6;
+  if(verDirecto&&h.id===verDirecto)return 1e9;
+  let p=azarVisita(h.id)*18;
+  if(h.nueva)p+=14;
+  if(!vistas[h.id])p+=10; else p-=12;
+  if(primerasAnterior.includes(h.id))p-=30;
+  h.tags.forEach(t=>p+=Math.max(-6,Math.min(6,pesos[t]||0)));
+  if(gustos[h.id]===1)p+=8; if(gustos[h.id]===-1)p-=25;
   return p;
 }
 const normalizar=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const sinonimos={mendigo:['mendigo','vagabundo','limosnero'],vagabundo:['vagabundo','mendigo','limosnero'],
   recogi:['recogi','acogi','mendigo','vagabundo'],acogi:['acogi','recogi','mendigo','vagabundo'],
-  fantasia:['fantasia','magia','dragon','princesa','bruja','hechizo'],magia:['magia','fantasia','hechizo','bruja'],dragon:['dragon','fantasia','princesa'],princesa:['princesa','fantasia','corona','reina'],bruja:['bruja','hechicera','magia','fantasia'],millonario:['millonario','multimillonario','rico','dueno'],rico:['rico','millonario','dueno']};
+  fantasia:['fantasia','magia','dragon','princesa','bruja','hechizo'],magia:['magia','fantasia','hechizo','bruja'],dragon:['dragon','fantasia','princesa'],princesa:['princesa','fantasia','corona','reina'],bruja:['bruja','hechicera','magia','fantasia'],millonario:['millonario','multimillonario','rico','dueno'],rico:['rico','millonario','dueno'],
+  ficcion:['ficcion','futurista','futuro','robot','ia','apocalipsis','espacio'],futurista:['ficcion','futurista','futuro','robot','ia','apocalipsis','espacio'],futuro:['futuro','ficcion','futurista'],robot:['robot','androide','ia','ficcion'],ia:['ia','inteligencia','robot','ficcion'],apocalipsis:['apocalipsis','zombis','supervivencia','ficcion'],espacio:['espacio','astronautas','nave','galaxia','ficcion']};
 function coincide(h,q){
   const texto=normalizar(h.titulo+' '+h.resumen+' '+h.tags.join(' ')+' '+(h.claves||''));
   return q.split(/\s+/).filter(t=>t.length>1).every(t=>{
@@ -803,12 +820,15 @@ function revisarPedidos(){
   }
 }
 
-fetch('historias.json?v=11').then(r=>r.json()).then(d=>{
+fetch('historias.json?v=12',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   historias=d.historias;
   /* Una historia de un solo video puede venir sin «partes»: se normaliza
      para que nunca rompa el feed entero */
   historias.forEach(h=>{if(!h.partes||!h.partes.length)h.partes=[{n:'Historia completa',t:0,yt:h.yt}];});
   pintar();
+  /* Guardar las primeras de esta visita para no repetirlas al volver */
+  guardar('ny_primeras_anterior',
+    [...document.querySelectorAll('[data-reel]')].slice(0,12).map(el=>el.dataset.reel));
   revisarPedidos();
   const v=new URLSearchParams(location.search).get('ver');
   /* Un enlace compartido cae directo en la historia, nunca en el buscador */
