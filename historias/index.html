@@ -79,6 +79,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
   padding:4px 0;font-size:15px;font-weight:700;color:#fff;font-family:inherit;
   text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .ver-completa:active{transform:scale(.96)}
+/* Enlace compartido: salida clara al catálogo completo, que nadie crea
+   que NovelaYa es solo esa historia */
+.ver-mas{display:inline-block;margin-left:10px;border:none;cursor:pointer;
+  background:#ff4d6d;color:#fff;border-radius:999px;padding:8px 15px;
+  font-size:14.5px;font-weight:700;font-family:inherit;
+  box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.ver-mas:active{transform:scale(.96)}
+.desliza-mas{display:block;margin-top:7px;font-size:12.5px;color:#ffd7df;
+  text-shadow:0 1px 6px rgba(0,0,0,.8);animation:deslizaHint 1.6s ease-in-out infinite}
+@keyframes deslizaHint{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(4px);opacity:1}}
+.barra h1{cursor:pointer}
 /* Columna lateral como la de la captura: solo iconos blancos con sombra,
    sin etiquetas ni círculos. Compartir, un poco más grande. */
 .lateral{position:absolute;right:10px;bottom:92px;display:flex;flex-direction:column;
@@ -170,7 +181,7 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
 <body>
 <header class="barra">
   <div class="fila1">
-    <h1>Novela<span class="ya">Ya</span></h1>
+    <h1 id="btnInicio" role="button" tabindex="0" aria-label="NovelaYa, ver todas las historias" title="Ver todas las historias">Novela<span class="ya">Ya</span></h1>
     <div class="iconosCabecera">
       <button id="btnBuscar" aria-label="Buscar y filtrar historias"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg></button>
       <button id="btnCuenta" aria-label="Mi cuenta y ajustes">👤</button>
@@ -287,6 +298,7 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
   <div class="pie">
     <button id="anterior">← Capítulo anterior</button>
     <button id="siguiente" class="siguiente">Siguiente capítulo →</button>
+    <button id="verMasRep" style="background:#ff4d6d;font-weight:700">Ver más historias ↓</button>
   </div>
   <div class="capitulos" id="capitulos"></div>
 </div>
@@ -307,7 +319,7 @@ let miLista=leer('ny_lista',[]),progreso=leer('ny_progreso',{});
    prioridad a nuevas y no vistas, y castigo a las primeras de la visita
    anterior para no ver siempre las mismas. Gustos siguen pesando y el
    enlace directo ?ver= manda: esa historia sale primera. */
-const verDirecto=new URLSearchParams(location.search).get('ver');
+let verDirecto=new URLSearchParams(location.search).get('ver');
 const semillaVisita=Math.random()*1e9;
 const primerasAnterior=leer('ny_primeras_anterior',[]);
 function azarVisita(id){
@@ -412,6 +424,10 @@ function reel(h,idx,total){
     +'<div class="info">'+insignia
     +'<h2>'+h.titulo+'</h2>'
     +'<button class="ver-completa" data-completa="'+h.id+'">▶ Ver completa</button>'
+    +(verDirecto&&h.id===verDirecto
+      ? '<button class="ver-mas" data-ver-mas="1">Ver más historias ↓</button>'
+        +'<span class="desliza-mas">Desliza hacia abajo: hay muchas más historias completas</span>'
+      : '')
     +'</div>'
     +'<div class="lateral">'
     +botonLateral('data-gusta',h.id,ICONOS.gusta,'Me gusta',gustos[h.id]===1)
@@ -442,6 +458,12 @@ function pintar(mantenerPosicion){
     mezclada.push(resto.splice(i,1)[0]);
   }
   lista.length=0;lista.push(...mezclada);
+  /* Enlace compartido ?ver=: esa historia SIEMPRE primera y detrás,
+     deslizando, todo el catálogo (nunca una sola historia) */
+  if(verDirecto&&filtro==='todas'&&!tema&&!q){
+    const i=lista.findIndex(h=>h.id===verDirecto);
+    if(i>0)lista.unshift(lista.splice(i,1)[0]);
+  }
   feed.innerHTML=lista.length
     ? lista.map((h,i)=>reel(h,i,lista.length)).join('')
     : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra: mendigo, dragón, venganza…</div>';
@@ -566,7 +588,25 @@ async function compartir(id){
   try{await navigator.clipboard.writeText(texto+' '+url);toast('Enlace copiado, pégalo en WhatsApp o Facebook');}
   catch(e){window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+url),'_blank');}
 }
+/* Salida al catálogo completo desde un enlace compartido o el reproductor:
+   cierra lo que haya abierto, limpia el ?ver= y baja a la siguiente historia
+   para que se vea que deslizando sigue todo NovelaYa */
+function irAlCatalogo(){
+  document.querySelectorAll('.panel.abierto').forEach(p=>p.classList.remove('abierto'));
+  if(reproductorAbierto){
+    $('#reproductor').classList.remove('abierto');
+    if(jugador&&jugador.stopVideo)jugador.stopVideo();
+    reproductorAbierto=false;
+  }
+  if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+  const reels=[...document.querySelectorAll('.reel')];
+  const destino=reels[1]||reels[0];
+  if(destino)$('#feed').scrollTo({top:destino.offsetTop,behavior:'smooth'});
+  toast('Desliza para seguir viendo historias completas');
+  setTimeout(()=>{if(reelActivo)activarReel(reelActivo);},450);
+}
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-ver-mas]')){sonidoUI('toque');irAlCatalogo();return;}
   const completa=e.target.closest('[data-completa]'),parte=e.target.closest('[data-parte]'),
         gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]'),
         btnSonido=e.target.closest('[data-sonido]'),btnCompartir=e.target.closest('[data-compartir]'),
@@ -662,6 +702,19 @@ $('#cerrar').addEventListener('click',()=>{
   if(jugador&&jugador.stopVideo)jugador.stopVideo();
   reproductorAbierto=false;
   if(reelActivo)activarReel(reelActivo);
+});
+$('#verMasRep').addEventListener('click',()=>{sonidoUI('toque');irAlCatalogo();});
+/* Tocar el nombre NovelaYa vuelve al catálogo completo desde el principio */
+$('#btnInicio').addEventListener('click',()=>{
+  sonidoUI('toque');
+  verDirecto=null;
+  filtro='todas';tema='';busqueda='';$('#buscador').value='';
+  document.querySelectorAll('[data-filtro]').forEach(x=>x.classList.toggle('activo',x.dataset.filtro==='todas'));
+  document.querySelectorAll('[data-tema]').forEach(x=>x.classList.toggle('activo',x.dataset.tema===''));
+  if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+  pintar();
+  $('#feed').scrollTo({top:0,behavior:'smooth'});
+  toast('Todas las historias completas, desliza');
 });
 $('#siguiente').addEventListener('click',()=>{if(actual&&indice<actual.partes.length-1)abrir(actual.id,indice+1);});
 $('#anterior').addEventListener('click',()=>{if(actual&&indice>0)abrir(actual.id,indice-1);});
@@ -834,10 +887,9 @@ fetch('historias.json?v=12',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   /* Un enlace compartido cae directo en la historia, nunca en el buscador */
   if(location.hash==='#buscar'&&!v)$('#panelBuscar').classList.add('abierto');
   if(v&&location.hash)history.replaceState(null,'',location.pathname+location.search);
-  if(v&&historias.some(h=>h.id===v)){
-    const el=document.querySelector('[data-reel="'+v+'"]');
-    if(el)el.scrollIntoView();
-  }
+  /* La historia compartida ya quedó primera con todo el catálogo detrás:
+     el feed arranca arriba, sin scrollIntoView que descuadre la página */
+  $('#feed').scrollTop=0;
 });
 </script>
 <!-- Contador de visitas LibreCounter: gratis, sin cuenta, sin cookies y
