@@ -2,8 +2,197 @@
  "actualizado": "2026-12-25",
  "historias": [
   {
-   "id": "amor-prohibido-tierra-saldana",
+   "id": "amor-veinte-anos-mentiras",
+   "titulo": "Veinte años de mentiras: su padre la obligó a casarse con otro… y él regresó",
+   "resumen": "Nadia y Darío se juraron amor, pero una firma falsa los separó veinte años. Cuando él regresa, la verdad por fin sale a la luz. Novela completa.",
+   "tags": [
+    "amor",
+    "prohibido",
+    "regreso",
+    "secreto",
+    "familia"
+   ],
+   "claves": "amor prohibido veinte anos mentiras padre obligo casarse regreso pasado cheque firma falsa malecon pelotero",
    "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "5PACrmKUUUU"
+    }
+   ]
+  },
+  {
+   "id": "matrimonio-contrato-dinero-madre",
+   "titulo": "Se casó por dinero para salvar a su madre… ¡y descubrió una gran mentira!",
+   "resumen": "Valeria acepta un matrimonio por contrato para ayudar a su madre enferma, sin saber que tras el acuerdo se esconde una herencia y una traición de años. Historia completa.",
+   "tags": [
+    "matrimonio-contrato",
+    "amor",
+    "herencia",
+    "secreto",
+    "madre"
+   ],
+   "claves": "matrimonio contrato casada dinero salvar madre herencia traicion mentira acuerdo esposo",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "NsjsozHyv3w"
+    }
+   ]
+  },
+  {
+   "id": "regreso-declarada-muerta",
+   "titulo": "La declararon muerta para repartirse su herencia… y regresó viva con su hijo",
+   "resumen": "Diez años desaparecida: su familia brindaba por repartirse su herencia cuando ella entró por la puerta, viva y de la mano de su hijo. Historia completa.",
+   "tags": [
+    "regreso",
+    "herencia",
+    "secreto",
+    "familia",
+    "justicia"
+   ],
+   "claves": "regreso desaparecida declarada muerta viva herencia hijo familia juez reparto",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "MjgMOo-uABY"
+    }
+   ]
+  },
+  {
+   "id": "venganza-vendida-feria-hacienda",
+   "titulo": "Su tío la vendió en una feria… años después regresó para salvar la hacienda",
+   "resumen": "Rosario fue entregada para pagar una deuda que su padre nunca firmó. Entre agaves, envidias e incendio, lucha por su honor, su tierra y un amor inesperado. Novela completa.",
+   "tags": [
+    "venganza",
+    "regreso",
+    "hacienda",
+    "amor",
+    "traicion"
+   ],
+   "claves": "venganza vendida feria tio hacienda jimadora agave deuda regreso honor tierra patron",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "8IXxPY29SQ0"
+    }
+   ]
+  },
+  {
+   "id": "secreto-adoptada-sangre-hija",
+   "titulo": "Me adoptaron solo para sacarme sangre para su hija; al echarme descubrí que la verdadera hija era yo",
+   "resumen": "Clara creció como reserva de sangre para la heredera mimada, hasta que un análisis de ADN reveló que la intercambiada al nacer no era ella. Historia completa.",
+   "tags": [
+    "secreto",
+    "familia",
+    "madre",
+    "heredera",
+    "justicia"
+   ],
+   "claves": "secreto familia adoptada sangre hija verdadera adn intercambiada nacer heredera gala identidad",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "G_-fLZAA2CU"
+    }
+   ]
+  },
+  {
+   "id": "jefa-ceo-exnovia-15-anos",
+   "titulo": "La dejó para criar a una bebé… 15 años después ella es la CEO y su jefa",
+   "resumen": "James dejó el hockey y a la mujer que amaba para criar a su sobrina. Quince años después, Laura es la CEO de la pista donde él trabaja. Historia completa.",
+   "tags": [
+    "jefa",
+    "regreso",
+    "amor",
+    "empleada",
+    "segunda-oportunidad"
+   ],
+   "claves": "jefa ceo exnovia quince anos bebe sobrina hockey jefe empleada regreso amor",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "aWq4ysMC7ws"
+    }
+   ]
+  },
+  {
+   "id": "madre-hija-enferma-triunfar",
+   "titulo": "La echó con su hija enferma y solo 4.500 pesos… sin saber que un día la vería triunfar",
+   "resumen": "Ana Karen se fue con su hija, una maleta y 4.500 pesos, y desde el patio de sus padres levantó su propio negocio. Historia completa.",
+   "tags": [
+    "madre",
+    "hija",
+    "superacion",
+    "esposo",
+    "justicia"
+   ],
+   "claves": "madre hija enferma echo pesos triunfar superacion esposo maleta negocio ventas",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "vERNDfpth6I"
+    }
+   ]
+  },
+  {
+   "id": "pueblo-pistolero-cabana-novia",
+   "titulo": "El pistolero compró una cabaña por 7 pesos, sin saber que una novia abandonada se escondía adentro",
+   "resumen": "En Zacatlán nadie quiso rentarle ni un catre a Raúl. Compró una cabaña barata y dentro vivía Marcela, abandonada en el altar. Historia completa.",
+   "tags": [
+    "pueblo",
+    "amor",
+    "novia",
+    "secreto",
+    "segunda-oportunidad"
+   ],
+   "claves": "pueblo chico pistolero cabana novia abandonada altar zacatlan costurera amor despacito",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "OQxtJDFf2jc"
+    }
+   ]
+  },
+  {
+   "id": "herencia-maquina-coser-escritura",
+   "titulo": "Sus 3 hermanos le dejaron solo la máquina de coser vieja… al abrir el cajón halló la escritura",
+   "resumen": "Verónica cuidó a su madre enferma y sus hermanos se repartieron todo, dejándole una máquina oxidada. En el cajón oculto estaba la escritura. Historia completa.",
+   "tags": [
+    "herencia",
+    "familia",
+    "madre",
+    "justicia",
+    "pueblo"
+   ],
+   "claves": "herencia hermanos maquina coser cajon escritura madre notario hacienda tierras hermana menor",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "rBvvs1kU2vU"
+    }
+   ]
+  },
+  {
+   "id": "amor-prohibido-tierra-saldana",
+   "nueva": false,
    "titulo": "¿La tierra o él? Su abuela le prohibió querer a un Saldaña… y él llegó con otro nombre",
    "resumen": "Jimena hereda el rancho con una condición: jamás querer a un Saldaña. El caporal que llega a salvarlo en la sequía guarda ese apellido. Novela completa.",
    "tags": [
@@ -24,7 +213,7 @@
   },
   {
    "id": "contrato-dos-anos-amor",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Se casaron el día que se conocieron por un contrato de 2 años… ¡pero nació el amor!",
    "resumen": "Una cita a ciegas equivocada termina en boda el mismo día: Amalia y Damián firman un matrimonio por contrato y el acuerdo se vuelve amor. Historia completa.",
    "tags": [
@@ -44,7 +233,7 @@
   },
   {
    "id": "patrona-enamoro-trabajador",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La patrona se enamoró de su nuevo trabajador",
    "resumen": "Regina, patrona orgullosa y autoritaria, conoce a Santiago, un trabajador humilde que cambia su vida: el amor no distingue clases. Novela completa, capítulos 1 al 12 con gran final.",
    "tags": [
@@ -64,7 +253,7 @@
   },
   {
    "id": "volvio-houston-vivero-madre",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La que volvió de Houston: vino a quitarle el vivero a su madre en secreto",
    "resumen": "Clara regresa tras diez años convertida en gerente, con quince días para convencer a los viveros de vender: el primero es el de su propia madre. Novela completa.",
    "tags": [
@@ -85,7 +274,7 @@
   },
   {
    "id": "regreso-jefa-exmarido",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Volvió tras 5 años como jefa del proyecto de su exmarido, sin revelar su identidad",
    "resumen": "Traicionada y obligada a divorciarse embarazada, regresa como poderosa ejecutiva y cliente principal de la empresa de su ex, ocultando a su hijo. Historia completa.",
    "tags": [
@@ -106,7 +295,7 @@
   },
   {
    "id": "herencia-hacienda-caballo",
-   "nueva": true,
+   "nueva": false,
    "titulo": "El padre le dio la hacienda al hijo flojo y a su hija un caballo viejo… terminaron rogándole a ella",
    "resumen": "A Isabel, que sacó adelante la hacienda quince años, le toca un caballo viejo y una casa sin techo; en la silla de montar encuentra el secreto de su madre. Novela completa.",
    "tags": [
@@ -127,7 +316,7 @@
   },
   {
    "id": "cajetera-patron-peon",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La cajetera: el patrón rico se disfrazó de peón… y dos hombres se enamoraron de ella",
    "resumen": "Mariana, cajetera de pueblo, acoge a un peón perdido sin saber que es el patrón más rico del valle, dueño de la empresa que quiere las cabras del pueblo. Novela completa.",
    "tags": [
@@ -147,7 +336,7 @@
   },
   {
    "id": "venganza-capadocia",
-   "nueva": true,
+   "nueva": false,
    "titulo": "Sangre de Capadocia: volvió con otro nombre para vengar a su padre",
    "resumen": "Aylin regresa a Capadocia con otra identidad para vengar la muerte de su padre, pero se enamora del hijo del hombre que lo destruyó todo. Novela completa.",
    "tags": [
@@ -167,7 +356,7 @@
   },
   {
    "id": "suegra-cocina-duena-empresa",
-   "nueva": true,
+   "nueva": false,
    "titulo": "La mandaron a servir en la cocina de su suegra… y resultó ser la dueña de la empresa",
    "resumen": "Su suegra la manda con delantal a servir lejos de la mesa principal, sin saber que el invitado especial viene por ella: Marisol es la dueña de la empresa. Historia completa.",
    "tags": [

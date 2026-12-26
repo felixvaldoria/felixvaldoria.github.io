@@ -262,7 +262,7 @@ $('#cerrar').addEventListener('click',()=>{
 $('#siguiente').addEventListener('click',()=>{if(actual&&indice<actual.partes.length-1)abrir(actual.id,indice+1);});
 $('#anterior').addEventListener('click',()=>{if(actual&&indice>0)abrir(actual.id,indice-1);});
 
-fetch('historias.json?v=6').then(r=>r.json()).then(d=>{
+fetch('historias.json?v=7').then(r=>r.json()).then(d=>{
   historias=d.historias;
   $('#actualizado').innerHTML='Actualizado el '+d.actualizado+'<br>'+historias.length+' historias completas';
   pintar();
