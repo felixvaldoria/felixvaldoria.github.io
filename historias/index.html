@@ -139,6 +139,7 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
   </div>
   <input id="buscador" type="search" placeholder="🔎 Busca tu historia… ej. mendigo millonario" aria-label="Buscar una historia">
   <div class="filtros" aria-label="Filtrar historias">
+    <button id="btnPide" style="background:#ff4d6d;font-weight:700">✉️ Pide tu historia</button>
     <button data-filtro="todas" class="activo">Para ti</button>
     <button data-filtro="nuevas">Nuevas</button>
     <button data-filtro="lista">🔖 Mi lista</button>
@@ -186,6 +187,24 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
     <div class="filaAjuste"><span>Idioma</span>
       <select id="ajIdioma" aria-label="Idioma"><option value="es">Español</option>
       <option value="en">English</option></select></div>
+  </div>
+</div>
+
+<div class="panel" id="panelPide" role="dialog" aria-label="Pide tu historia">
+  <div class="hoja">
+    <button class="cerrarP" id="cerrarPide" aria-label="Cerrar">✕</button>
+    <h2>✉️ Pide tu historia</h2>
+    <p class="sub">¿Buscas una historia y no está? Déjanos el título. Solo subimos historias
+      <b>completas</b>: la buscamos, verificamos que esté entera y la añadimos al catálogo.</p>
+    <input type="text" id="pideTitulo" maxlength="120" placeholder="Título de la historia que buscas" aria-label="Título de la historia que buscas">
+    <div style="height:10px"></div>
+    <input type="text" id="pideDetalle" maxlength="160" placeholder="¿De qué trata? (opcional)" aria-label="De qué trata, opcional">
+    <div style="height:14px"></div>
+    <button class="btnPrincipal" id="enviarPedido">Enviar mi pedido</button>
+    <p class="sub" style="margin-top:12px">Al enviar se abre WhatsApp o compartir para que nos llegue.
+      Tu pedido también queda guardado en este teléfono.</p>
+    <h3>Mis pedidos</h3>
+    <div class="listaPanel" id="misPedidos"></div>
   </div>
 </div>
 
@@ -574,7 +593,40 @@ $('#ajTema').addEventListener('change',e=>{ajustes.tema=e.target.value;guardarAj
 $('#ajIdioma').addEventListener('change',e=>{ajustes.idioma=e.target.value;guardarAjustes();});
 aplicarAjustes();
 
-fetch('historias.json?v=9').then(r=>r.json()).then(d=>{
+/* Pide tu historia: sin servidor, el pedido se guarda en el teléfono y se
+   envía por WhatsApp/compartir cuando el usuario toca enviar */
+let pedidos=leer('ny_pedidos',[]);
+function pintarPedidos(){
+  $('#misPedidos').innerHTML=pedidos.length
+    ? pedidos.map(p=>'<button data-reenviar="'+esc(p.titulo)+'"><span>✉️ '+esc(p.titulo)
+      +'<br><small style="color:#999">'+new Date(p.fecha).toLocaleDateString()+' · toca para reenviar</small></span></button>').join('')
+    : '<span class="vacia">Todavía no has pedido ninguna.</span>';
+  document.querySelectorAll('[data-reenviar]').forEach(b=>b.addEventListener('click',()=>{
+    const p=pedidos.find(x=>x.titulo===b.dataset.reenviar);if(p)enviarPedido(p);
+  }));
+}
+async function enviarPedido(p){
+  const texto='Hola, busco esta historia completa en NovelaYa: «'+p.titulo+'»'
+    +(p.detalle?' — '+p.detalle:'')+' ¿La pueden añadir? '+location.origin+location.pathname;
+  if(navigator.share){
+    try{await navigator.share({title:'Pide tu historia',text:texto});return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
+}
+$('#btnPide').addEventListener('click',()=>{pintarPedidos();$('#panelPide').classList.add('abierto');});
+$('#cerrarPide').addEventListener('click',()=>$('#panelPide').classList.remove('abierto'));
+$('#panelPide').addEventListener('click',e=>{if(e.target.id==='panelPide')e.target.classList.remove('abierto');});
+$('#enviarPedido').addEventListener('click',()=>{
+  const titulo=$('#pideTitulo').value.trim();
+  if(!titulo){toast('Escribe el título que buscas');$('#pideTitulo').focus();return;}
+  const p={titulo,detalle:$('#pideDetalle').value.trim(),fecha:Date.now()};
+  pedidos=[p,...pedidos].slice(0,20);guardar('ny_pedidos',pedidos);
+  $('#pideTitulo').value='';$('#pideDetalle').value='';pintarPedidos();
+  toast('Pedido guardado ✉️ Ahora envíalo');
+  enviarPedido(p);
+});
+
+fetch('historias.json?v=10').then(r=>r.json()).then(d=>{
   historias=d.historias;
   pintar();
   const v=new URLSearchParams(location.search).get('ver');
