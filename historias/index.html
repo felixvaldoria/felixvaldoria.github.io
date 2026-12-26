@@ -87,6 +87,46 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .capitulos button.actual{background:#fff;color:#000;font-weight:700}
 .capitulos button.vista-parte{color:#888}
 .aviso{color:#999;font-size:12px;text-align:center;padding:8px 16px 0;margin:0}
+/* Cuenta local y ajustes */
+#btnCuenta{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.7);
+  background:rgba(0,0,0,.35);color:#fff;font-size:17px;cursor:pointer;padding:0}
+.panel{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.55);display:none}
+.panel.abierto{display:block}
+.panel .hoja{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow-y:auto;
+  background:#141416;color:#fff;border-radius:22px 22px 0 0;padding:20px 18px 34px;
+  -webkit-overflow-scrolling:touch}
+.panel .cerrarP{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.14);color:#fff;
+  border:none;border-radius:50%;width:36px;height:36px;font-size:15px;cursor:pointer}
+.panel h2{margin:0 0 4px;font-size:21px}
+.panel .sub{color:#aaa;font-size:13px;margin:0 0 16px;line-height:1.45}
+.panel h3{margin:22px 0 10px;font-size:15px}
+.panel input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:none;
+  background:#232326;color:#fff;font-size:16px;outline:none}
+.avatares{display:flex;gap:9px;margin:14px 0;flex-wrap:wrap}
+.avatares button{width:50px;height:50px;border-radius:50%;border:2px solid transparent;
+  background:#232326;font-size:24px;cursor:pointer}
+.avatares button.elegido{border-color:#ff4d6d;background:#3a1f28}
+.btnPrincipal{width:100%;border:none;cursor:pointer;border-radius:999px;padding:14px;
+  background:#ff4d6d;color:#fff;font-size:16px;font-weight:700}
+.panel .filaAjuste{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 0;border-bottom:1px solid #26262a;font-size:15px}
+.panel select{background:#232326;color:#fff;border:none;border-radius:999px;padding:8px 10px;font-size:14px}
+.panel input[type=checkbox]{width:24px;height:24px;accent-color:#ff4d6d}
+.listaPanel{display:flex;flex-direction:column;gap:8px}
+.listaPanel button{display:flex;align-items:center;gap:11px;text-align:left;border:none;cursor:pointer;
+  background:#1e1e21;color:#fff;border-radius:13px;padding:9px 12px 9px 9px;font-size:14px;font-family:inherit}
+.listaPanel img{width:64px;height:40px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.listaPanel .vacia{color:#999;font-size:13.5px}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stats div{flex:1;background:#1e1e21;border-radius:13px;padding:12px;text-align:center}
+.stats b{display:block;font-size:19px}
+.stats span{color:#aaa;font-size:11.5px}
+.btnBorrar{background:none;border:none;color:#ff7a93;font-size:14px;cursor:pointer;padding:16px 0 0}
+body.claro .panel .hoja{background:#fff;color:#111}
+body.claro .panel .sub{color:#666}
+body.claro .panel input[type=text],body.claro .avatares button,body.claro .panel select{background:#eee;color:#111}
+body.claro .listaPanel button,body.claro .stats div{background:#f0f0f2;color:#111}
+body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -95,12 +135,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
   <div class="fila1">
     <h1><span class="logo">▶</span><span>Novela<span class="ya">Ya</span></span></h1>
     <span class="promesa">✓ 100% completas · gratis</span>
+    <button id="btnCuenta" aria-label="Mi cuenta y ajustes">👤</button>
   </div>
   <input id="buscador" type="search" placeholder="🔎 Busca tu historia… ej. mendigo millonario" aria-label="Buscar una historia">
   <div class="filtros" aria-label="Filtrar historias">
-    <button data-filtro="todas" class="activo">Todas</button>
+    <button data-filtro="todas" class="activo">Para ti</button>
     <button data-filtro="nuevas">Nuevas</button>
-    <button data-filtro="sinver">Sin ver</button>
+    <button data-filtro="lista">🔖 Mi lista</button>
+    <button data-filtro="seguir">▶ Seguir viendo</button>
     <button data-filtro="gustan">Me gustan ❤</button>
     <span class="sep"></span>
     <button data-tema="">🎲 De todo</button>
@@ -118,6 +160,34 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 
 <main id="feed" aria-label="Historias, desliza hacia abajo para ver otra"></main>
 <div id="toast" role="status"></div>
+
+<div class="panel" id="panelCuenta" role="dialog" aria-label="Mi cuenta y ajustes">
+  <div class="hoja">
+    <button class="cerrarP" id="cerrarPanel" aria-label="Cerrar">✕</button>
+    <div id="cuentaContenido"></div>
+    <h3>▶ Seguir viendo</h3>
+    <div class="listaPanel" id="seguirLista"></div>
+    <h3>🔖 Mi lista</h3>
+    <div class="listaPanel" id="miLista"></div>
+    <h3>⚙️ Ajustes</h3>
+    <div class="filaAjuste"><span>Calidad de video</span>
+      <select id="ajCalidad" aria-label="Calidad de video">
+        <option value="tiny">Muy baja</option><option value="small">Baja</option>
+        <option value="medium">Media</option><option value="large">Alta</option>
+        <option value="hd720">Muy alta</option>
+      </select></div>
+    <div class="filaAjuste"><span>Reproducir al pasar</span>
+      <input type="checkbox" id="ajAutoplay" aria-label="Reproducir al pasar"></div>
+    <div class="filaAjuste"><span>Sonido al pasar</span>
+      <input type="checkbox" id="ajSonido" aria-label="Sonido al pasar"></div>
+    <div class="filaAjuste"><span>Tema</span>
+      <select id="ajTema" aria-label="Tema"><option value="oscuro">Oscuro</option>
+      <option value="claro">Claro</option></select></div>
+    <div class="filaAjuste"><span>Idioma</span>
+      <select id="ajIdioma" aria-label="Idioma"><option value="es">Español</option>
+      <option value="en">English</option></select></div>
+  </div>
+</div>
 
 <div class="reproductor" id="reproductor" role="dialog" aria-label="Reproductor">
   <div class="cabecera">
@@ -149,6 +219,10 @@ let historias=[],filtro='todas',busqueda='',tema='';
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const guardar=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let vistas=leer('yf_vistas',{}),gustos=leer('yf_gustos',{}),pesos=leer('yf_pesos',{});
+/* Cuenta y ajustes locales: viven en este teléfono, sin servidor */
+let perfil=leer('ny_perfil',null);
+let ajustes=Object.assign({calidad:'small',autoplay:true,sonido:false,tema:'oscuro',idioma:'es'},leer('ny_ajustes',{}));
+let miLista=leer('ny_lista',[]),progreso=leer('ny_progreso',{});
 
 function puntaje(h){
   let p=h.nueva?3:0;
@@ -191,6 +265,7 @@ function reel(h,idx,total){
     +'<button data-gusta="'+h.id+'" class="'+(gustos[h.id]===1?'marcado':'')+'" aria-label="Me gusta">❤</button>'
     +'<button data-nogusta="'+h.id+'" class="'+(gustos[h.id]===-1?'marcado':'')+'" aria-label="No me gusta">👎</button>'
     +'<button data-sonido="'+h.id+'" aria-label="Activar o quitar el sonido">🔇</button>'
+    +'<button data-guardar="'+h.id+'" class="'+(miLista.includes(h.id)?'marcado':'')+'" aria-label="Guardar en mi lista">🔖</button>'
     +'<button data-compartir="'+h.id+'" aria-label="Compartir esta historia">↗</button>'
     +'</div>'
     +'</article>';
@@ -202,7 +277,8 @@ function pintar(mantenerPosicion){
   const lista=historias.filter(h=>{
     if(tema&&!h.tags.includes(tema))return false;
     if(filtro==='nuevas'&&!h.nueva)return false;
-    if(filtro==='sinver'&&vistas[h.id])return false;
+    if(filtro==='lista'&&!miLista.includes(h.id))return false;
+    if(filtro==='seguir'&&!progreso[h.id])return false;
     if(filtro==='gustan'&&gustos[h.id]!==1)return false;
     if(q&&!coincide(h,q))return false;
     return true;
@@ -222,7 +298,7 @@ function pintar(mantenerPosicion){
 }
 /* ---- Autoplay tipo Facebook: visible reproduce en silencio, al salir pausa.
    Ligero: solo el reel visible y como máximo el siguiente precargado. ---- */
-let sonido=false,reproductorAbierto=false,reelActivo=null,observador=null,temporizador=null;
+let sonido=!!ajustes.sonido,reproductorAbierto=false,reelActivo=null,observador=null,temporizador=null;
 const feedPlayers=new Map();
 function actualizarSonido(){
   document.querySelectorAll('[data-sonido]').forEach(b=>
@@ -251,7 +327,7 @@ function crearPlayerFeed(el,reproducir){
         modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:p.t||0},
       events:{
         onReady:e=>{entrada.listo=true;try{
-          e.target.setPlaybackQuality('small');
+          e.target.setPlaybackQuality(ajustes.calidad||'small');
           if(sonido&&el===reelActivo){e.target.unMute();e.target.setVolume(100);}
           else e.target.mute();
           if(entrada.quierePlay&&el===reelActivo&&!reproductorAbierto)e.target.playVideo();
@@ -279,6 +355,7 @@ function destruirFeed(el){
 }
 function activarReel(el){
   reelActivo=el;
+  if(!ajustes.autoplay){[...feedPlayers.values()].forEach(e=>destruirFeed(e.el));return;}
   const reels=[...document.querySelectorAll('.reel')];
   const siguiente=reels[reels.indexOf(el)+1]||null;
   [...feedPlayers.values()].forEach(e=>{
@@ -335,11 +412,20 @@ async function compartir(id){
 document.addEventListener('click',e=>{
   const completa=e.target.closest('[data-completa]'),parte=e.target.closest('[data-parte]'),
         gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]'),
-        btnSonido=e.target.closest('[data-sonido]'),btnCompartir=e.target.closest('[data-compartir]');
+        btnSonido=e.target.closest('[data-sonido]'),btnCompartir=e.target.closest('[data-compartir]'),
+        btnGuardar=e.target.closest('[data-guardar]');
   if(completa){abrir(completa.dataset.completa,0);return;}
   if(parte){const[id,i]=parte.dataset.parte.split(':');abrir(id,+i);return;}
   if(gusta){votar(gusta.dataset.gusta,1);return;}
   if(nogusta){votar(nogusta.dataset.nogusta,-1);return;}
+  if(btnGuardar){
+    const id=btnGuardar.dataset.guardar;
+    miLista=miLista.includes(id)?miLista.filter(x=>x!==id):[...miLista,id];
+    guardar('ny_lista',miLista);
+    document.querySelectorAll('[data-guardar="'+id+'"]').forEach(b=>b.classList.toggle('marcado',miLista.includes(id)));
+    toast(miLista.includes(id)?'Guardada en tu lista 🔖':'Quitada de tu lista');
+    return;
+  }
   if(btnCompartir){compartir(btnCompartir.dataset.compartir);return;}
   if(btnSonido){alternarSonido();return;}
   if(e.target.closest('.reel'))alternarSonido();
@@ -375,6 +461,7 @@ function abrir(id,i){
   actual=historias.find(h=>h.id===id);if(!actual)return;indice=i;
   const p=actual.partes[i];
   vistas[id]=true;vistas[id+':'+i]=true;guardar('yf_vistas',vistas);
+  progreso[id]={parte:i,fecha:Date.now()};guardar('ny_progreso',progreso);
   actual.tags.forEach(t=>pesos[t]=(pesos[t]||0)+1);guardar('yf_pesos',pesos);
   $('#repTitulo').textContent=actual.titulo+' — '+p.n;
   reproductorAbierto=true;
@@ -403,6 +490,88 @@ $('#cerrar').addEventListener('click',()=>{
 });
 $('#siguiente').addEventListener('click',()=>{if(actual&&indice<actual.partes.length-1)abrir(actual.id,indice+1);});
 $('#anterior').addEventListener('click',()=>{if(actual&&indice>0)abrir(actual.id,indice-1);});
+
+/* ---- Cuenta local, lista, seguir viendo y ajustes ---- */
+const AVATARES=['🦋','🌸','⭐','👑','🦁','🐲','🎭','💎'];
+let avatarElegido=perfil?perfil.avatar:AVATARES[0];
+function aplicarAjustes(){
+  document.body.classList.toggle('claro',ajustes.tema==='claro');
+  $('#ajCalidad').value=ajustes.calidad;$('#calidad').value=ajustes.calidad;
+  $('#ajAutoplay').checked=!!ajustes.autoplay;
+  $('#ajSonido').checked=!!ajustes.sonido;
+  $('#ajTema').value=ajustes.tema;$('#ajIdioma').value=ajustes.idioma;
+  $('#btnCuenta').textContent=perfil?perfil.avatar:'👤';
+  const en=ajustes.idioma==='en';
+  document.documentElement.lang=en?'en':'es';
+  $('.promesa').textContent=en?'✓ 100% complete · free':'✓ 100% completas · gratis';
+  $('#buscador').placeholder=en?'🔎 Search your story… e.g. millionaire beggar':'🔎 Busca tu historia… ej. mendigo millonario';
+  const textos={todas:en?'For you':'Para ti',nuevas:en?'New':'Nuevas',
+    lista:'🔖 '+(en?'My list':'Mi lista'),seguir:'▶ '+(en?'Continue':'Seguir viendo'),
+    gustan:(en?'Liked':'Me gustan')+' ❤'};
+  document.querySelectorAll('[data-filtro]').forEach(b=>{if(textos[b.dataset.filtro])b.textContent=textos[b.dataset.filtro];});
+  document.querySelectorAll('.ver-completa').forEach(b=>b.textContent=en?'▶ Watch complete':'▶ Ver completa');
+}
+function guardarAjustes(){guardar('ny_ajustes',ajustes);aplicarAjustes();}
+function pintarPanel(){
+  const vistasN=Object.keys(vistas).filter(k=>!k.includes(':')).length;
+  const gustanN=Object.values(gustos).filter(v=>v===1).length;
+  $('#cuentaContenido').innerHTML=perfil
+    ? '<h2>'+perfil.avatar+' Hola, '+esc(perfil.nombre)+'</h2>'
+      +'<p class="sub">Tu cuenta vive en este teléfono: tu lista, tu progreso y tus gustos se quedan aquí.</p>'
+      +'<div class="stats"><div><b>'+vistasN+'</b><span>vistas</span></div>'
+      +'<div><b>'+miLista.length+'</b><span>en tu lista</span></div>'
+      +'<div><b>'+gustanN+'</b><span>me gustan</span></div></div>'
+      +'<button class="btnBorrar" id="borrarPerfil">Borrar mi perfil de este teléfono</button>'
+    : '<h2>Crea tu cuenta gratis</h2>'
+      +'<p class="sub">Sin correo ni contraseña: tu perfil, tu lista y donde ibas se guardan en este teléfono.</p>'
+      +'<input type="text" id="nombrePerfil" maxlength="24" placeholder="Tu nombre" aria-label="Tu nombre">'
+      +'<div class="avatares">'+AVATARES.map(a=>'<button data-avatar="'+a+'" class="'
+        +(a===avatarElegido?'elegido':'')+'" aria-label="Avatar '+a+'">'+a+'</button>').join('')+'</div>'
+      +'<button class="btnPrincipal" id="crearPerfil">Crear mi cuenta</button>';
+  const item=(h,parte)=>'<button data-abrir-panel="'+h.id+':'+parte+'">'
+    +'<img loading="lazy" src="portadas-hd/'+h.id+'.jpg" onerror="this.src=\'portadas/'+h.id+'.jpg\'" alt="">'
+    +'<span>'+h.titulo+(h.partes.length>1?'<br><small style="color:#999">Capítulo '+(parte+1)+' de '+h.partes.length+'</small>':'')+'</span></button>';
+  const seguir=Object.entries(progreso).sort((a,b)=>b[1].fecha-a[1].fecha)
+    .map(([id,p])=>{const h=historias.find(x=>x.id===id);return h?item(h,Math.min(p.parte,h.partes.length-1)):'';}).join('');
+  $('#seguirLista').innerHTML=seguir||'<span class="vacia">Cuando veas una historia, aquí sigues donde ibas.</span>';
+  const lista=miLista.map(id=>historias.find(x=>x.id===id)).filter(Boolean).map(h=>item(h,0)).join('');
+  $('#miLista').innerHTML=lista||'<span class="vacia">Toca 🔖 en una historia para guardarla aquí.</span>';
+  document.querySelectorAll('[data-avatar]').forEach(b=>b.addEventListener('click',()=>{
+    avatarElegido=b.dataset.avatar;
+    document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('elegido',x===b));
+  }));
+  const crear=$('#crearPerfil');
+  if(crear)crear.addEventListener('click',()=>{
+    const nombre=($('#nombrePerfil').value||'').trim()||'Invitada';
+    perfil={nombre,avatar:avatarElegido};guardar('ny_perfil',perfil);
+    aplicarAjustes();pintarPanel();toast('Cuenta creada 🎉 Bienvenida, '+nombre);
+  });
+  const borrar=$('#borrarPerfil');
+  if(borrar)borrar.addEventListener('click',()=>{
+    perfil=null;localStorage.removeItem('ny_perfil');aplicarAjustes();pintarPanel();
+    toast('Perfil borrado. Tus gustos y tu lista siguen aquí');
+  });
+  document.querySelectorAll('[data-abrir-panel]').forEach(b=>b.addEventListener('click',()=>{
+    const[id,i]=b.dataset.abrirPanel.split(':');
+    $('#panelCuenta').classList.remove('abierto');abrir(id,+i);
+  }));
+}
+$('#btnCuenta').addEventListener('click',()=>{pintarPanel();$('#panelCuenta').classList.add('abierto');});
+$('#cerrarPanel').addEventListener('click',()=>$('#panelCuenta').classList.remove('abierto'));
+$('#panelCuenta').addEventListener('click',e=>{if(e.target.id==='panelCuenta')e.target.classList.remove('abierto');});
+$('#ajCalidad').addEventListener('change',e=>{ajustes.calidad=e.target.value;guardarAjustes();});
+$('#ajAutoplay').addEventListener('change',e=>{
+  ajustes.autoplay=e.target.checked;guardarAjustes();
+  if(!ajustes.autoplay)[...feedPlayers.values()].forEach(x=>destruirFeed(x.el));
+  else if(reelActivo)activarReel(reelActivo);
+});
+$('#ajSonido').addEventListener('change',e=>{
+  ajustes.sonido=e.target.checked;guardarAjustes();
+  if(sonido!==ajustes.sonido)alternarSonido();
+});
+$('#ajTema').addEventListener('change',e=>{ajustes.tema=e.target.value;guardarAjustes();});
+$('#ajIdioma').addEventListener('change',e=>{ajustes.idioma=e.target.value;guardarAjustes();});
+aplicarAjustes();
 
 fetch('historias.json?v=9').then(r=>r.json()).then(d=>{
   historias=d.historias;
