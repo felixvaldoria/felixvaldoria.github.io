@@ -11,6 +11,9 @@
 <meta property="og:url" content="https://felixvaldoria.github.io/historias/">
 <meta property="og:image" content="https://felixvaldoria.github.io/historias/portadas-hd/fantasia-estrella-navidad.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="dns-prefetch" href="https://librecounter.org">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -353,7 +356,7 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
   <div class="capitulos" id="capitulos"></div>
 </div>
 
-<script src="https://www.youtube.com/iframe_api"></script>
+<script async src="https://www.youtube.com/iframe_api"></script>
 <script>
 const $=s=>document.querySelector(s);
 let historias=[],filtro='todas',busqueda='',tema='';
@@ -469,7 +472,7 @@ function reel(h,idx,total){
     +'else{this.onerror=null;this.src=\'portadas/'+h.id+'.jpg\'}';
   return '<article class="reel" data-reel="'+h.id+'" data-estado="portada">'
     +'<div class="escena">'
-    +'<img class="portada" loading="'+(idx<2?'eager':'lazy')+'" decoding="async" src="'+portadaReel+'" onerror="'+respaldoReel+'" alt="Portada de '+esc(h.titulo)+'">'
+    +'<img class="portada" decoding="async" '+(idx===0?'fetchpriority="high" src="':'data-src="')+portadaReel+'" onerror="'+respaldoReel+'" alt="Portada de '+esc(h.titulo)+'">'
     +'<div class="video-fondo" data-video="'+h.id+'"></div>'
     +'</div>'
     +'<div class="velo"></div>'
@@ -523,14 +526,33 @@ function listaActual(){
   }
   return lista;
 }
-function pintar(mantenerPosicion){
+/* Rendimiento tipo Facebook: no se pintan las 194 historias ni se piden
+   sus fotos de golpe. Solo 10 reels en pantalla, se añaden al deslizar y
+   cada foto se carga cuando su reel está a 2 pantallas de distancia. */
+let listaRender=[],renderizados=0,observadorPortadas=null;
+const LOTE=10;
+function cargarPortada(img){
+  if(img&&img.dataset.src){img.src=img.dataset.src;delete img.dataset.src;}
+}
+function observarPortadas(raiz){
+  if(!observadorPortadas){
+    observadorPortadas=new IntersectionObserver(es=>{
+      es.forEach(en=>{if(en.isIntersecting){cargarPortada(en.target);observadorPortadas.unobserve(en.target);}});
+    },{root:$('#feed'),rootMargin:'200% 0px'});
+  }
+  raiz.querySelectorAll('img.portada[data-src]').forEach(img=>observadorPortadas.observe(img));
+}
+function anadirLote(){
   const feed=$('#feed');
-  const pos=mantenerPosicion?feed.scrollTop:0;
-  const lista=listaActual();
-  feed.innerHTML=lista.length
-    ? lista.map((h,i)=>reel(h,i,lista.length)).join('')
-      /* Al llegar al final: comunicado de historias nuevas todos los días */
-      +'<article class="reel fin-feed"><div class="fin-tarjeta">'
+  if(renderizados>=listaRender.length)return;
+  const desde=renderizados,hasta=Math.min(desde+LOTE,listaRender.length);
+  const html=listaRender.slice(desde,hasta).map((h,i)=>reel(h,desde+i,listaRender.length)).join('');
+  const fin=feed.querySelector('.fin-feed');
+  if(fin)fin.insertAdjacentHTML('beforebegin',html);else feed.insertAdjacentHTML('beforeend',html);
+  renderizados=hasta;
+  if(renderizados>=listaRender.length&&!feed.querySelector('.fin-feed')){
+    feed.insertAdjacentHTML('beforeend',
+      '<article class="reel fin-feed"><div class="fin-tarjeta">'
       +'<div class="fin-icono">🎬</div>'
       +'<h2>¡Ya viste todo por ahora!</h2>'
       +'<p>Estamos subiendo <b>historias nuevas todos los días</b>, '
@@ -540,34 +562,60 @@ function pintar(mantenerPosicion){
       +'<button class="fin-pedir" data-fin-pedir="1">✉️ Pide tu historia</button>'
       +'<button class="fin-compartir" data-fin-compartir="1">Compartir NovelaYa</button>'
       +'<button class="fin-cuadricula" data-fin-cuadricula="1">🧩 Ver todas en cuadritos</button>'
-      +'</div></article>'
-    : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra: mendigo, dragón, venganza…</div>';
-  feed.scrollTop=pos;
-  observarReels();
+      +'</div></article>');
+  }
+  observarPortadas(feed);observarReels(true);
 }
+function pintar(mantenerPosicion){
+  const feed=$('#feed');
+  const pos=mantenerPosicion?feed.scrollTop:0;
+  listaRender=listaActual();renderizados=0;
+  if(observadorPortadas)observadorPortadas.disconnect();
+  feed.innerHTML=listaRender.length?''
+    : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra: mendigo, dragón, venganza…</div>';
+  observarReels(false);
+  if(listaRender.length)anadirLote();
+  feed.scrollTop=pos;
+}
+$('#feed').addEventListener('scroll',()=>{
+  const feed=$('#feed');
+  if(feed.scrollTop>(renderizados-4)*feed.clientHeight)anadirLote();
+},{passive:true});
 /* Cuadritos chiquitos en buscar/categorías: muchas historias de un vistazo,
    como iconos del teléfono. Tocar una la abre en grande y deslizando
    sigue todo el catálogo, no una sola historia encerrada */
-function pintarCuadricula(){
-  const caja=$('#cuadricula');if(!caja)return;
-  const lista=listaActual();
-  $('#conteoCuadricula').textContent=lista.length
-    ? lista.length+(lista.length===1?' historia completa · toca para verla'
-      :' historias completas · toca una para verla')
-    : '';
-  caja.innerHTML=lista.length?lista.map(h=>
-    '<button class="cuadrito" data-cuadrito="'+h.id+'" aria-label="Ver '+esc(h.titulo)+'">'
-    +'<img loading="lazy" decoding="async" src="portadas-reel/'+h.id+'.jpg"'
-    +' onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\'portadas-hd/'+h.id+'.jpg\'}'
+let listaCuadricula=[],cuadritosMostrados=0;
+function cuadritoHTML(h){
+  return '<button class="cuadrito" data-cuadrito="'+h.id+'" aria-label="Ver '+esc(h.titulo)+'">'
+    +'<img loading="lazy" decoding="async" src="portadas-mini/'+h.id+'.jpg"'
+    +' onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\'portadas-reel/'+h.id+'.jpg\'}'
     +'else{this.onerror=null;this.src=\'portadas/'+h.id+'.jpg\'}" alt="">'
     +(h.nueva?'<span class="nuevaC">Nueva</span>':'')
     +(vistas[h.id]?'<span class="vistaC">✓ Vista</span>':'')
-    +'<span class="tituloC">'+esc(h.titulo)+'</span></button>').join('')
+    +'<span class="tituloC">'+esc(h.titulo)+'</span></button>';
+}
+function anadirCuadritos(){
+  const caja=$('#cuadricula');if(!caja||cuadritosMostrados>=listaCuadricula.length)return;
+  const hasta=Math.min(cuadritosMostrados+48,listaCuadricula.length);
+  caja.insertAdjacentHTML('beforeend',listaCuadricula.slice(cuadritosMostrados,hasta).map(cuadritoHTML).join(''));
+  cuadritosMostrados=hasta;
+}
+function pintarCuadricula(){
+  const caja=$('#cuadricula');if(!caja)return;
+  listaCuadricula=listaActual();cuadritosMostrados=0;
+  $('#conteoCuadricula').textContent=listaCuadricula.length
+    ? listaCuadricula.length+(listaCuadricula.length===1?' historia completa · toca para verla'
+      :' historias completas · toca una para verla'):'';
+  caja.innerHTML=listaCuadricula.length?''
     : '<div class="sinResultados">No encontré esa historia.<br>'
       +'Prueba con otra palabra: mendigo, dragón, venganza…<br>'
       +'o pídela con «Pide tu historia».</div>';
-  caja.scrollTop=0;
+  caja.scrollTop=0;anadirCuadritos();
 }
+$('#cuadricula').addEventListener('scroll',e=>{
+  const c=e.target;
+  if(c.scrollTop+c.clientHeight>c.scrollHeight-600)anadirCuadritos();
+},{passive:true});
 function abrirDesdeCuadricula(id){
   sonidoUI('toque');
   /* Esa historia primera y detrás, deslizando, todo el catálogo;
@@ -661,13 +709,15 @@ function activarReel(el){
       entrada.player.playVideo();
     }catch(_){}
   }
-  if(siguiente)setTimeout(()=>{if(reelActivo===el)crearPlayerFeed(siguiente,false);},700);
+  const conn=navigator.connection;if(siguiente&&!(conn&&(conn.saveData||/2g/.test(conn.effectiveType||''))))setTimeout(()=>{if(reelActivo===el)crearPlayerFeed(siguiente,false);},1200);
 }
-function observarReels(){
-  if(observador)observador.disconnect();
-  [...feedPlayers.values()].forEach(e=>destruirFeed(e.el));
-  reelActivo=null;
-  observador=new IntersectionObserver(entradas=>{
+function observarReels(soloNuevos){
+  if(!soloNuevos){
+    if(observador)observador.disconnect();
+    [...feedPlayers.values()].forEach(e=>destruirFeed(e.el));
+    reelActivo=null;observador=null;
+  }
+  if(!observador)observador=new IntersectionObserver(entradas=>{
     entradas.forEach(en=>{
       if(en.isIntersecting&&en.intersectionRatio>=0.6){
         clearTimeout(temporizador);
@@ -677,7 +727,7 @@ function observarReels(){
       }
     });
   },{root:$('#feed'),threshold:[0,0.6]});
-  document.querySelectorAll('.reel').forEach(r=>observador.observe(r));
+  document.querySelectorAll('.reel:not([data-observado])').forEach(r=>{r.dataset.observado=1;observador.observe(r);});
   actualizarSonido();
 }
 document.addEventListener('visibilitychange',()=>{
@@ -897,7 +947,7 @@ function pintarPanel(){
         +(a===avatarElegido?'elegido':'')+'" aria-label="Avatar '+a+'">'+a+'</button>').join('')+'</div>'
       +'<button class="btnPrincipal" id="crearPerfil">Crear mi cuenta</button>';
   const item=(h,parte)=>'<button data-abrir-panel="'+h.id+':'+parte+'">'
-    +'<img loading="lazy" style="object-position:'+(h.foco!=null?h.foco:50)+'% 50%" src="portadas-hd/'+h.id+'.jpg" onerror="this.src=\'portadas/'+h.id+'.jpg\'" alt="">'
+    +'<img loading="lazy" style="object-position:'+(h.foco!=null?h.foco:50)+'% 50%" src="portadas-mini/'+h.id+'.jpg" onerror="this.src=\'portadas-reel/'+h.id+'.jpg\'" alt="">'
     +'<span>'+h.titulo+(h.partes.length>1?'<br><small style="color:#999">Capítulo '+(parte+1)+' de '+h.partes.length+'</small>':'')+'</span></button>';
   const seguir=Object.entries(progreso).sort((a,b)=>b[1].fecha-a[1].fecha)
     .map(([id,p])=>{const h=historias.find(x=>x.id===id);return h?item(h,Math.min(p.parte,h.partes.length-1)):'';}).join('');
@@ -1012,7 +1062,7 @@ function revisarPedidos(){
   }
 }
 
-fetch('historias.json?v=12',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+fetch('historias.json?v=13',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   historias=d.historias;
   /* Una historia de un solo video puede venir sin «partes»: se normaliza
      para que nunca rompa el feed entero */
@@ -1044,9 +1094,9 @@ fetch('historias.json?v=12',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 <script>
 /* Marca de tiempo: sin esto el teléfono guarda hidden.svg en caché
    y las visitas repetidas no cuentan. */
-(function(){var i=new Image();i.referrerPolicy='unsafe-url';i.alt='';
+(function(){var cargar=function(){var i=new Image();i.referrerPolicy='unsafe-url';i.alt='';
 i.width=1;i.height=1;i.style.cssText='position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';
-i.src='https://librecounter.org/hidden.svg?t='+Date.now();document.body.appendChild(i);})();
+i.src='https://librecounter.org/hidden.svg?t='+Date.now();document.body.appendChild(i);};if('requestIdleCallback' in window)requestIdleCallback(cargar,{timeout:4000});else setTimeout(cargar,1500);})();
 </script>
 <noscript><img src="https://librecounter.org/hidden.svg" referrerpolicy="unsafe-url" alt="" width="1" height="1"></noscript>
 </body>
