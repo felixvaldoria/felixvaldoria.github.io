@@ -2,6 +2,195 @@
  "actualizado": "2026-12-25",
  "historias": [
   {
+   "id": "fantasia-estrella-navidad",
+   "titulo": "La estrella de Navidad cayó del cielo y debe regresar antes de apagarse",
+   "resumen": "Una estrella cae a la Tierra y tiene pocos días para volver al cielo. En un pueblo conoce a un maestro enamorado de una princesa. Película completa de fantasía y romance.",
+   "tags": [
+    "fantasia",
+    "magia",
+    "amor",
+    "princesa",
+    "navidad"
+   ],
+   "claves": "fantasia estrella navidad cielo magia princesa amor cuento",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "T5htPb_W9ao"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-gemelas-brujita",
+   "titulo": "Cambió de lugar con una brujita y descubrió que eran gemelas",
+   "resumen": "La princesa Aurora conoce en el bosque a Mara, una pequeña brujita con su mismo rostro. Intercambian lugares y descubren que son gemelas separadas al nacer. Episodio completo doblado.",
+   "tags": [
+    "fantasia",
+    "bruja",
+    "gemelas",
+    "princesa",
+    "magia"
+   ],
+   "claves": "fantasia brujita gemelas princesa bosque magia intercambio hermanas",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "Ti7EQkWN2m4"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-esclava-haren-princesa",
+   "titulo": "La obligaron a comer del suelo en el harén… sin saber que era una princesa",
+   "resumen": "Leyla es una esclava humillada en el palacio, pero guarda un secreto y una daga en el cabello. Un enviado llega buscando a la princesa perdida. Novela completa creada con IA.",
+   "tags": [
+    "fantasia",
+    "princesa",
+    "palacio",
+    "secreto",
+    "humillacion"
+   ],
+   "claves": "fantasia princesa haren palacio sultan esclava secreto corona",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "N357IMl-Hic"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-tres-princesas-lenador",
+   "titulo": "Condenaron a 3 princesas por perder la guerra… un leñador dio todo lo que tenía por ellas",
+   "resumen": "Las tres hijas del rey serán vendidas como siervas al amanecer, salvo que un hombre libre pague el precio de guerra. Un leñador lo da todo por ellas. Película medieval completa.",
+   "tags": [
+    "fantasia",
+    "princesa",
+    "medieval",
+    "amor",
+    "reino"
+   ],
+   "claves": "fantasia princesas lenador medieval castillo reino guerra amor cuento",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "mdYnA2kNXf0"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-corona-dragon-arrodillo",
+   "titulo": "La despojaron de su corona… pero el dragón eligió arrodillarse ante ella",
+   "resumen": "La heredera legítima es acusada de bruja y condenada a muerte. Huye, despierta su sangre de dragón, aprende magia y regresa a recuperar su trono. Drama completo doblado.",
+   "tags": [
+    "fantasia",
+    "dragon",
+    "princesa",
+    "corona",
+    "venganza"
+   ],
+   "claves": "fantasia dragon princesa corona trono magia reina bruja venganza",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "RniQgtoPl4E"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-rey-demonio-maestra-bruja",
+   "titulo": "El rey demonio fingió ser un alumno débil… hasta que culparon a su maestra bruja",
+   "resumen": "La bruja Seraphina, de dos mil años, es humillada en la academia de magia. Su alumno más débil es en realidad el Rey Demonio, y juntos desenmascaran la conspiración. Historia completa.",
+   "tags": [
+    "fantasia",
+    "bruja",
+    "magia",
+    "demonio",
+    "venganza"
+   ],
+   "claves": "fantasia bruja rey demonio academia magia hechizo maestra alumno",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "EVd0KRoVoC4"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-bruja-300-anos",
+   "titulo": "La bruja vivió 300 años entre tumbas… hasta que unos niños cambiaron su destino",
+   "resumen": "Mara, una bruja atrapada 300 años en un cementerio, sale al mundo para criar a los hijos de su única amiga y se convierte en protectora de las mujeres y los niños del pueblo. Historia completa.",
+   "tags": [
+    "fantasia",
+    "bruja",
+    "magia",
+    "madre",
+    "familia"
+   ],
+   "claves": "fantasia bruja hechicera magia cementerio 300 anos ninos madre inmortal",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "W4Z-0ZFIDXQ"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-renaci-rey-dragon",
+   "titulo": "Renací y me casé con el rey dragón en lugar de mi hermana",
+   "resumen": "Seraphina murió en la guerra entre humanos y dragones y despertó el día de su boda. Esta vez se casa con Vhaeros, el rey dragón, para evitar la guerra. Drama completo doblado al español.",
+   "tags": [
+    "fantasia",
+    "dragon",
+    "renacer",
+    "princesa",
+    "amor"
+   ],
+   "claves": "fantasia dragon rey renaci reencarnacion princesa hermana boda guerra magia",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "2M02DGVAF1U"
+    }
+   ]
+  },
+  {
+   "id": "fantasia-novia-dragon",
+   "titulo": "La novia del dragón: la princesa Lira y el ermitaño que escondía un secreto",
+   "resumen": "En un reino de elfos, la Fuente mágica elige al marido de la princesa Lira: un ermitaño misterioso. Amor, magia, traición y un secreto que puede cambiar el reino. Serie completa, 8 episodios en un solo video.",
+   "tags": [
+    "fantasia",
+    "dragon",
+    "princesa",
+    "magia",
+    "amor"
+   ],
+   "claves": "fantasia dragon princesa elfos magia hechizo reino ermitano novia romance cuento",
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "pxmofvS4NIU"
+    }
+   ]
+  },
+  {
    "id": "amor-veinte-anos-mentiras",
    "titulo": "Veinte años de mentiras: su padre la obligó a casarse con otro… y él regresó",
    "resumen": "Nadia y Darío se juraron amor, pero una firma falsa los separó veinte años. Cuando él regresa, la verdad por fin sale a la luz. Novela completa.",
