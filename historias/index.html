@@ -15,78 +15,94 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overscroll-behavior:none}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#000;color:#fff}
-/* Barra mínima tipo Facebook: título corto, buscador y una sola fila de filtros */
-.barra{position:fixed;top:0;left:0;right:0;z-index:10;padding:10px 14px 6px;
-  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
+/* Cabecera mínima como en la captura de Felix: solo nombre pequeño a la
+   izquierda y dos iconos a la derecha. Nada más encima de la imagen:
+   buscador, filtros y «Pide tu historia» viven en un panel aparte. */
+.barra{position:fixed;top:0;left:0;right:0;z-index:10;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 6px;
+  background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0))}
 .barra .fila1{display:flex;align-items:center;gap:8px}
-.barra h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:7px}
-.barra h1 .logo{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
-  border-radius:8px;background:#ff4d6d;color:#fff;font-size:13px}
+.barra h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.4px;
+  text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .barra h1 .ya{color:#ff4d6d}
-.barra .promesa{margin-left:auto;background:rgba(255,255,255,.92);color:#000;font-size:11px;
-  font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(16px);z-index:30;
+.barra .iconosCabecera{margin-left:auto;display:flex;align-items:center;gap:6px}
+#btnBuscar{width:38px;height:38px;border:none;background:none;color:#fff;cursor:pointer;
+  padding:6px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.8))}
+#btnBuscar svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:30;
   background:rgba(20,20,20,.92);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;
   opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
 #toast.visible{opacity:1;transform:translateX(-50%)}
-.barra input{width:100%;margin-top:8px;padding:9px 14px;border-radius:999px;border:none;
-  background:rgba(255,255,255,.18);color:#fff;font-size:15px;outline:none}
-.barra input::placeholder{color:rgba(255,255,255,.8)}
-.filtros{display:flex;gap:7px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.filtros::-webkit-scrollbar{display:none}
-.filtros button{flex:0 0 auto;border:none;background:rgba(255,255,255,.18);color:#fff;
-  border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
-.filtros button.activo{background:#fff;color:#000;font-weight:600}
-.filtros .sep{flex:0 0 auto;width:1px;background:rgba(255,255,255,.35);margin:3px 2px}
+#panelBuscar input[type=search]{width:100%;padding:13px 16px;border-radius:999px;border:none;
+  background:#232326;color:#fff;font-size:16px;outline:none}
+#panelBuscar input[type=search]::placeholder{color:#999}
+.promesa{color:#bbb;font-size:13px;margin:10px 2px 0}
+.filtros{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.filtros button{flex:0 0 auto;border:none;background:#232326;color:#fff;
+  border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.filtros button.activo{background:#fff;color:#000;font-weight:700}
+.filtros .sep{flex:1 0 100%;height:1px;background:#26262a;margin:4px 0}
 /* Reel a pantalla completa */
 #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
 .reel{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#111}
-/* Encuadre tipo reel de Facebook: la portada llena la pantalla centrada en
-   las personas. Cada historia trae su «foco» (object-position calculado
-   por detección de rostros); sin foco, centro. */
-.reel img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:50% 50%;display:block}
-/* Video autoplay tipo Facebook: cubre la pantalla, sin controles, toque = sonido */
+/* Encuadre limpio como el reel de la captura de Felix: la historia es
+   horizontal y NO se estira a vertical con zoom brutal (eso agrandaba las
+   letras de la portada hasta tapar la escena). Detrás, la misma imagen
+   desenfocada y oscura rellena la pantalla; delante, la escena nítida
+   vertical 4:5 centrada en las caras, con la portada recortada por
+   encima del texto gigante (portadas-reel/, ver generar-portadas-reel.py). */
+.reel img.ambiente{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  display:block;filter:blur(24px) brightness(.68) saturate(1.2);transform:scale(1.3)}
+.reel .escena{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);
+  width:min(100vw,calc(64dvh*4/5));aspect-ratio:4/5;overflow:hidden;background:#000;
+  box-shadow:0 18px 60px rgba(0,0,0,.65)}
+.reel .escena img.portada{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block}
+/* Video autoplay dentro de la escena, sin controles, toque = sonido.
+   El video llena la escena centrado: muchos ya traen la imagen vertical
+   en el centro del marco y así se ve como un reel, sin zoom a pantalla
+   completa ni letras gigantes. */
 .reel .video-fondo{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .45s;background:#000}
 .reel .video-fondo.activo{opacity:1}
-.reel .video-fondo iframe{position:absolute;top:50%;left:50%;border:none;pointer-events:none;
-  width:max(100vw,177.78dvh);height:max(56.25vw,100dvh);transform:translate(-50%,-50%)}
-/* Velo solo abajo para leer el título: la foto queda nítida, sin difuminar */
-.reel .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 68%,rgba(0,0,0,.72) 96%)}
-.reel .info{position:absolute;left:0;right:70px;bottom:0;padding:12px 4px 30px 14px}
-.reel .insignia{display:inline-block;background:#ff4d6d;color:#fff;border-radius:6px;
-  padding:2px 8px;font-size:11px;font-weight:700;margin-bottom:7px}
-.reel .insignia.vista{background:rgba(255,255,255,.3)}
-/* Muy poca letra, como en reels de Facebook: solo título corto */
-.reel h2{margin:0 0 11px;font-size:16.5px;font-weight:600;line-height:1.32;
-  text-shadow:0 1px 8px rgba(0,0,0,.65);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ver-completa{display:inline-block;border:none;cursor:pointer;border-radius:999px;padding:11px 22px;
-  font-size:15.5px;font-weight:700;color:#000;background:#fff}
+.reel .video-fondo iframe{position:absolute;top:0;left:50%;border:none;pointer-events:none;
+  width:222.22%;height:100%;transform:translateX(-50%)}
+/* Velo solo muy abajo para leer el título sobre el fondo suave */
+.reel .velo{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 100%)}
+.reel .info{position:absolute;left:0;right:74px;bottom:0;
+  padding:12px 4px calc(24px + env(safe-area-inset-bottom)) 14px}
+.reel .insignia{display:block;font-size:12px;font-weight:700;color:#ffd7df;
+  margin-bottom:3px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* Título corto, una sola línea, como el pie del reel de Facebook */
+.reel h2{margin:0 0 5px;font-size:15.5px;font-weight:600;line-height:1.3;
+  text-shadow:0 1px 8px rgba(0,0,0,.75);
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+/* Ver completa discreto: texto, sin pastilla gigante encima de la imagen */
+.ver-completa{display:inline-block;border:none;background:none;cursor:pointer;
+  padding:4px 0;font-size:15px;font-weight:700;color:#fff;font-family:inherit;
+  text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .ver-completa:active{transform:scale(.96)}
-/* Columna lateral tipo reel de Facebook: iconos SVG propios, grandes,
-   blancos con sombra y etiqueta corta debajo, sin círculos */
-.lateral{position:absolute;right:6px;bottom:88px;display:flex;flex-direction:column;gap:15px;align-items:center}
-.lateral button{width:60px;padding:0;border:none;background:none;color:#fff;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:1px;
-  filter:drop-shadow(0 2px 6px rgba(0,0,0,.75))}
+/* Columna lateral como la de la captura: solo iconos blancos con sombra,
+   sin etiquetas ni círculos. Compartir, un poco más grande. */
+.lateral{position:absolute;right:10px;bottom:92px;display:flex;flex-direction:column;
+  gap:21px;align-items:center;z-index:5}
+.lateral button{width:44px;height:44px;padding:5px;border:none;background:none;color:#fff;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
 .lateral button:active{transform:scale(.9)}
 .lateral .ic{display:block;line-height:0}
-.lateral svg{width:35px;height:35px;fill:#fff;stroke:#fff}
-.lateral .etiqueta{font-size:11px;font-weight:600;line-height:1.15;
-  text-shadow:0 1px 5px rgba(0,0,0,.85)}
+.lateral svg{width:32px;height:32px;fill:#fff;stroke:#fff}
 .lateral button.marcado{color:#ff4d6d}
 .lateral button.marcado svg{fill:#ff4d6d;stroke:#ff4d6d}
-.lateral button[data-compartir] svg{width:40px;height:40px}
-.lateral button[data-compartir] .etiqueta{font-size:11.5px}
+.lateral button[data-compartir] svg{width:37px;height:37px}
 /* Vida al tocar: salto corto del icono y corazón que sube al dar me gusta */
 @keyframes saltoIcono{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-6deg)}
   65%{transform:scale(.92)}100%{transform:scale(1)}}
 .lateral button.salta .ic{animation:saltoIcono .45s ease}
 @keyframes corazonSube{0%{opacity:0;transform:translate(-50%,0) scale(.5)}
   25%{opacity:1}100%{opacity:0;transform:translate(-50%,-130px) scale(1.25) rotate(8deg)}}
-.corazon-flota{position:absolute;right:38px;bottom:300px;z-index:6;pointer-events:none;
+.corazon-flota{position:absolute;right:26px;bottom:340px;z-index:6;pointer-events:none;
   animation:corazonSube .9s ease-out forwards;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .corazon-flota svg{width:44px;height:44px;fill:#ff4d6d}
 .vacio{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;color:#ccc;padding:30px;font-size:16px;line-height:1.6}
@@ -110,8 +126,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .capitulos button.vista-parte{color:#888}
 .aviso{color:#999;font-size:12px;text-align:center;padding:8px 16px 0;margin:0}
 /* Cuenta local y ajustes */
-#btnCuenta{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.7);
-  background:rgba(0,0,0,.35);color:#fff;font-size:17px;cursor:pointer;padding:0}
+#btnCuenta{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:none;
+  background:none;color:#fff;font-size:19px;cursor:pointer;padding:0;
+  filter:drop-shadow(0 1px 5px rgba(0,0,0,.8))}
 .panel{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.55);display:none}
 .panel.abierto{display:block}
 .panel .hoja{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow-y:auto;
@@ -146,7 +163,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .btnBorrar{background:none;border:none;color:#ff7a93;font-size:14px;cursor:pointer;padding:16px 0 0}
 body.claro .panel .hoja{background:#fff;color:#111}
 body.claro .panel .sub{color:#666}
-body.claro .panel input[type=text],body.claro .avatares button,body.claro .panel select{background:#eee;color:#111}
+body.claro .panel input[type=text],body.claro .avatares button,body.claro .panel select,body.claro #panelBuscar input[type=search],body.claro .filtros button{background:#eee;color:#111}
+body.claro .filtros button.activo{background:#111;color:#fff}
+body.claro .promesa{color:#666}
 body.claro .listaPanel button,body.claro .stats div{background:#f0f0f2;color:#111}
 body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -155,34 +174,47 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
 <body>
 <header class="barra">
   <div class="fila1">
-    <h1><span class="logo">▶</span><span>Novela<span class="ya">Ya</span></span></h1>
-    <span class="promesa">✓ 100% completas · gratis</span>
-    <button id="btnCuenta" aria-label="Mi cuenta y ajustes">👤</button>
-  </div>
-  <input id="buscador" type="search" placeholder="🔎 Busca tu historia… ej. mendigo millonario" aria-label="Buscar una historia">
-  <div class="filtros" aria-label="Filtrar historias">
-    <button id="btnPide" style="background:#ff4d6d;font-weight:700">✉️ Pide tu historia</button>
-    <button data-filtro="todas" class="activo">Para ti</button>
-    <button data-filtro="nuevas">Nuevas</button>
-    <button data-filtro="lista">🔖 Mi lista</button>
-    <button data-filtro="seguir">▶ Seguir viendo</button>
-    <button data-filtro="gustan">Me gustan ❤</button>
-    <span class="sep"></span>
-    <button data-tema="">🎲 De todo</button>
-    <button data-tema="fantasia">✨ Fantasía</button>
-    <button data-tema="millonario">💰 Millonario</button>
-    <button data-tema="venganza">🔥 Venganza</button>
-    <button data-tema="amor">💘 Amor</button>
-    <button data-tema="secreto">🤫 Secreto</button>
-    <button data-tema="epoca">👑 Época</button>
-    <button data-tema="herencia">🏠 Herencia</button>
-    <button data-tema="familia">👨‍👩‍👧 Familia</button>
-    <button data-tema="mendigo">🥺 Mendigo</button>
+    <h1>Novela<span class="ya">Ya</span></h1>
+    <div class="iconosCabecera">
+      <button id="btnBuscar" aria-label="Buscar y filtrar historias"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg></button>
+      <button id="btnCuenta" aria-label="Mi cuenta y ajustes">👤</button>
+    </div>
   </div>
 </header>
 
+<div class="panel" id="panelBuscar" role="dialog" aria-label="Buscar y filtrar historias">
+  <div class="hoja">
+    <button class="cerrarP" id="cerrarBuscar" aria-label="Cerrar">✕</button>
+    <h2>Buscar tu historia</h2>
+    <p class="promesa">✓ 100% completas · gratis · sin monedas</p>
+    <div style="height:12px"></div>
+    <input id="buscador" type="search" placeholder="🔎 Busca tu historia… ej. mendigo millonario" aria-label="Buscar una historia">
+    <div class="filtros" aria-label="Filtrar historias">
+      <button id="btnPide" style="background:#ff4d6d;font-weight:700">✉️ Pide tu historia</button>
+      <button data-filtro="todas" class="activo">Para ti</button>
+      <button data-filtro="nuevas">Nuevas</button>
+      <button data-filtro="lista">🔖 Mi lista</button>
+      <button data-filtro="seguir">▶ Seguir viendo</button>
+      <button data-filtro="gustan">Me gustan ❤</button>
+      <span class="sep"></span>
+      <button data-tema="">🎲 De todo</button>
+      <button data-tema="fantasia">✨ Fantasía</button>
+      <button data-tema="millonario">💰 Millonario</button>
+      <button data-tema="venganza">🔥 Venganza</button>
+      <button data-tema="amor">💘 Amor</button>
+      <button data-tema="secreto">🤫 Secreto</button>
+      <button data-tema="epoca">👑 Época</button>
+      <button data-tema="herencia">🏠 Herencia</button>
+      <button data-tema="familia">👨‍👩‍👧 Familia</button>
+      <button data-tema="mendigo">🥺 Mendigo</button>
+    </div>
+    <div style="height:16px"></div>
+    <button class="btnPrincipal" id="verResultados">Ver historias</button>
+  </div>
+</div>
+
 <main id="feed" aria-label="Historias, desliza hacia abajo para ver otra"></main>
-<div id="avisoPedido" style="display:none;position:fixed;top:132px;left:12px;right:12px;z-index:15;
+<div id="avisoPedido" style="display:none;position:fixed;top:64px;left:12px;right:12px;z-index:15;
   background:#ff4d6d;color:#fff;border-radius:16px;padding:13px 15px;font-size:14.5px;
   box-shadow:0 8px 28px rgba(0,0,0,.45)"></div>
 <div id="toast" role="status"></div>
@@ -308,8 +340,8 @@ const ICONOS={
   corazon:svgI('<path d="M12 20.7S3.8 15.6 2.6 10.9C1.7 7.4 4 4.5 7.2 4.5c1.9 0 3.7 1 4.8 2.7 1.1-1.7 2.9-2.7 4.8-2.7 3.2 0 5.5 2.9 4.6 6.4C20.2 15.6 12 20.7 12 20.7z" stroke="none"/>',true)
 };
 const botonLateral=(attr,id,icono,etiqueta,marcado)=>
-  '<button '+attr+'="'+id+'" class="'+(marcado?'marcado':'')+'" aria-label="'+etiqueta+'">'
-  +'<span class="ic">'+icono+'</span><span class="etiqueta">'+etiqueta+'</span></button>';
+  '<button '+attr+'="'+id+'" class="'+(marcado?'marcado':'')+'" aria-label="'+etiqueta+'" title="'+etiqueta+'">'
+  +'<span class="ic">'+icono+'</span></button>';
 /* Sonidos cortos tradicionales de interfaz, generados en la página con
    WebAudio: discretos, solo tras un toque del usuario y apagables en Ajustes */
 let ctxAudio=null,usuarioToco=false;
@@ -356,12 +388,18 @@ function reel(h,idx,total){
      no se difumine a pantalla completa; respaldo: YouTube y luego la local */
   const yt=h.partes.length?h.partes[0].yt:'';
   const portada='portadas-hd/'+h.id+'.jpg';
+  const portadaReel='portadas-reel/'+h.id+'.jpg';
+  const respaldoReel='if(!this.dataset.r){this.dataset.r=1;this.src=\''+portada+'\'}'
+    +'else{this.onerror=null;this.src=\'portadas/'+h.id+'.jpg\'}';
   const respaldo='if(!this.dataset.r){this.dataset.r=1;this.src=\'https://i.ytimg.com/vi/'+yt+'/maxresdefault.jpg\'}'
     +'else{this.onerror=null;this.src=\'portadas/'+h.id+'.jpg\'}';
   const chica='if(this.naturalWidth<=120&&!this.src.includes(\'portadas/\'))this.src=\'portadas/'+h.id+'.jpg\'';
   return '<article class="reel" data-reel="'+h.id+'" data-estado="portada">'
-    +'<img class="fondo" style="object-position:'+(h.foco!=null?h.foco:50)+'% 50%" loading="'+(idx<2?'eager':'lazy')+'" decoding="async" src="'+portada+'" onerror="'+respaldo+'" onload="'+chica+'" alt="Portada de '+esc(h.titulo)+'">'
+    +'<img class="ambiente" aria-hidden="true" loading="'+(idx<2?'eager':'lazy')+'" decoding="async" src="'+portada+'" onerror="'+respaldo+'" onload="'+chica+'" alt="">'
+    +'<div class="escena">'
+    +'<img class="portada" loading="'+(idx<2?'eager':'lazy')+'" decoding="async" src="'+portadaReel+'" onerror="'+respaldoReel+'" alt="Portada de '+esc(h.titulo)+'">'
     +'<div class="video-fondo" data-video="'+h.id+'"></div>'
+    +'</div>'
     +'<div class="velo"></div>'
     +'<div class="info">'+insignia
     +'<h2>'+h.titulo+'</h2>'
@@ -558,13 +596,25 @@ function votar(id,v){
   document.querySelectorAll('[data-nogusta="'+id+'"]').forEach(b=>b.classList.toggle('marcado',gustos[id]===-1));
 }
 $('#buscador').addEventListener('input',e=>{busqueda=e.target.value;pintar();});
+$('#buscador').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){$('#panelBuscar').classList.remove('abierto');e.target.blur();}
+});
+$('#btnBuscar').addEventListener('click',()=>{
+  sonidoUI('toque');$('#panelBuscar').classList.add('abierto');
+  setTimeout(()=>$('#buscador').focus(),60);
+});
+$('#cerrarBuscar').addEventListener('click',()=>$('#panelBuscar').classList.remove('abierto'));
+$('#verResultados').addEventListener('click',()=>$('#panelBuscar').classList.remove('abierto'));
+$('#panelBuscar').addEventListener('click',e=>{if(e.target.id==='panelBuscar')e.target.classList.remove('abierto');});
 document.querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-tema]').forEach(x=>x.classList.remove('activo'));
   b.classList.add('activo');tema=b.dataset.tema;pintar();
+  $('#panelBuscar').classList.remove('abierto');
 }));
 document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-filtro]').forEach(x=>x.classList.remove('activo'));
   b.classList.add('activo');filtro=b.dataset.filtro;pintar();
+  $('#panelBuscar').classList.remove('abierto');
 }));
 
 let jugador=null,actual=null,indice=0,apiLista=false;
@@ -716,7 +766,10 @@ async function enviarPedido(p){
   }
   window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
 }
-$('#btnPide').addEventListener('click',()=>{pintarPedidos();$('#panelPide').classList.add('abierto');});
+$('#btnPide').addEventListener('click',()=>{
+  $('#panelBuscar').classList.remove('abierto');
+  pintarPedidos();$('#panelPide').classList.add('abierto');
+});
 $('#cerrarPide').addEventListener('click',()=>$('#panelPide').classList.remove('abierto'));
 $('#panelPide').addEventListener('click',e=>{if(e.target.id==='panelPide')e.target.classList.remove('abierto');});
 $('#enviarPedido').addEventListener('click',()=>{
@@ -767,6 +820,7 @@ fetch('historias.json?v=11').then(r=>r.json()).then(d=>{
   historias.forEach(h=>{if(!h.partes||!h.partes.length)h.partes=[{n:'Historia completa',t:0,yt:h.yt}];});
   pintar();
   revisarPedidos();
+  if(location.hash==='#buscar')$('#panelBuscar').classList.add('abierto');
   const v=new URLSearchParams(location.search).get('ver');
   if(v&&historias.some(h=>h.id===v)){
     const el=document.querySelector('[data-reel="'+v+'"]');
