@@ -4133,8 +4133,7 @@
      "yt": "MRL1mq1odzY"
     }
    ],
-   "foco": 25,
-   "nueva": true
+   "foco": 25
   },
   {
    "claves": "ficcion futurista ciencia ficcion apocalipsis renacio renacimiento espacio dimensional suministros plaga base supervivencia futuro",
@@ -4156,8 +4155,7 @@
      "yt": "maBKF2B960I"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "claves": "ficcion futurista ciencia ficcion apocalipsis universo espacio galaxia superviviente futuro pistas ocultas",
@@ -4179,8 +4177,7 @@
      "yt": "6Ag4tIeIKZs"
     }
    ],
-   "foco": 65,
-   "nueva": true
+   "foco": 65
   },
   {
    "claves": "ficcion futurista ciencia ficcion apocalipsis camion fortaleza movil ciudad flotante sistema evolucion supervivencia futuro",
@@ -4202,8 +4199,7 @@
      "yt": "E3skpSheuws"
     }
    ],
-   "foco": 25,
-   "nueva": true
+   "foco": 25
   },
   {
    "claves": "ficcion futurista ciencia ficcion robot novia ia inteligencia artificial androide amor waifu futuro tecnologia",
@@ -4225,8 +4221,7 @@
      "yt": "QHjzK0XVGso"
     }
    ],
-   "foco": 65,
-   "nueva": true
+   "foco": 65
   },
   {
    "claves": "ficcion futurista ciencia ficcion espacio astronautas nave planeta futuro 2187 galaxia humanidad nebula",
@@ -4248,8 +4243,7 @@
      "yt": "LIkcBXpDZyo"
     }
    ],
-   "foco": 55,
-   "nueva": true
+   "foco": 55
   },
   {
    "claves": "ficcion futurista ciencia ficcion ia inteligencia artificial superinteligencia apocalipsis robots futuro distopia deepfake",
@@ -4271,8 +4265,7 @@
      "yt": "BY5MrqE3_Is"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "claves": "ficcion futurista ciencia ficcion espacio base espacial ia inteligencia artificial robot astronautas futuro nantianmen",
@@ -4294,8 +4287,7 @@
      "yt": "Q2XPH-deVEY"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "claves": "ficcion futurista ciencia ficcion apocalipsis guerrera reencarnacion arsenal dimension espacial armas futuro campesina",
@@ -4317,7 +4309,336 @@
      "yt": "zHSTBlGfNjs"
     }
    ],
-   "foco": 40,
+   "foco": 40
+  },
+  {
+   "id": "munequitos-catrin-mariachi",
+   "titulo": "El catrín mariachi y su canción",
+   "resumen": "Un catrín de cartonería cobra vida la noche antes de la fiesta del pueblo, pero perdió la voz: con su amiga Lupita recorre el pueblo buscando su canción hasta el final.",
+   "tags": [
+    "munequitos",
+    "animacion",
+    "cuento",
+    "familia"
+   ],
+   "claves": "munequitos animacion dibujos animados cuento mariachi catrin cancion pelicula animada completa",
+   "yt": "eAvcCeryKnY",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "eAvcCeryKnY"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "munequitos-llorona",
+   "titulo": "¿Y si tú fueras La Llorona? Su historia completa",
+   "resumen": "La leyenda de La Llorona contada entera: su juventud, el caballero, la traición, la noche del río y siglos buscado a sus hijos.",
+   "tags": [
+    "munequitos",
+    "animacion",
+    "leyenda",
+    "terror"
+   ],
+   "claves": "munequitos animacion dibujos animados llorona leyenda historia completa terror",
+   "yt": "JFjv_yf1sE4",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "JFjv_yf1sE4"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "munequitos-cuna-abedul",
+   "titulo": "Cuna de Abedul: historia animada completa",
+   "resumen": "Una joven descubre que su pasado esconde un misterio: un objeto antiguo y un secreto guardado por años cambian su vida hasta revelar la verdad.",
+   "tags": [
+    "munequitos",
+    "animacion",
+    "secreto",
+    "misterio"
+   ],
+   "claves": "munequitos animacion dibujos animados cuna abedul secreto misterio historia completa",
+   "yt": "cGj1U9-eA2M",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "cGj1U9-eA2M"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "munequitos-moises",
+   "titulo": "La historia de Moisés completa, película animada",
+   "resumen": "La vida entera de Moisés en una película animada: el bebé en el río, la zarza ardiente, las diez plagas, el Mar Rojo y los Diez Mandamientos.",
+   "tags": [
+    "munequitos",
+    "animacion",
+    "biblia",
+    "epoca"
+   ],
+   "claves": "munequitos animacion dibujos animados moises biblia mar rojo pelicula completa",
+   "yt": "xVxI8_pOOq0",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "xVxI8_pOOq0"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "munequitos-turno-noche",
+   "titulo": "Turno de noche: terror animado, las 7 partes seguidas",
+   "resumen": "Turno de noche en el puerto: un mecánico recibe por radio una orden que nadie daba desde hace cinco años, no entrar al Patio 4. Película completa sin cortes.",
+   "tags": [
+    "munequitos",
+    "animacion",
+    "terror",
+    "secreto"
+   ],
+   "claves": "munequitos animacion dibujos animados terror turno noche puerto pelicula completa",
+   "yt": "qmrQGTBeMDo",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "qmrQGTBeMDo"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "munequitos-bruno-andrea",
+   "titulo": "La extrañas cuando la dejas… y cuando vuelve ya no",
+   "resumen": "Bruno dejó a Andrea y se sintió libre; cuando la vio feliz con otro empezó a extrañarla, pero al volver algo ya no se sentía igual. Historia animada completa.",
+   "tags": [
+    "munequitos",
+    "animacion",
+    "amor",
+    "ruptura"
+   ],
+   "claves": "munequitos animacion dibujos animados amor ruptura ex novia historia completa",
+   "yt": "5sMZWX-gETo",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "5sMZWX-gETo"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "munequitos-tu-decides",
+   "titulo": "Robaste 10 millones y un millón de personas deciden tu destino",
+   "resumen": "Serie animada completa: robas 10 millones y cada paso lo deciden los comentarios, hasta un final que nadie esperaba.",
+   "tags": [
+    "munequitos",
+    "animacion",
+    "secreto",
+    "justicia"
+   ],
+   "claves": "munequitos animacion dibujos animados robo millones tu decides temporada completa",
+   "yt": "VdIfyMYucJM",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "VdIfyMYucJM"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-maquia",
+   "titulo": "Maquia: una historia de amor eterno",
+   "resumen": "Maquia deja de envejecer en la adolescencia y puede vivir siglos; separada de su clan, cría a un bebé huérfano y aprende el dolor de ver envejecer a quien ama. Película completa en español latino.",
+   "tags": [
+    "anime",
+    "amor",
+    "fantasia",
+    "familia"
+   ],
+   "claves": "anime maquia amor eterno pelicula completa espanol latino japones",
+   "yt": "xwKe7eI646Q",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "xwKe7eI646Q"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-hokkaido-gals",
+   "titulo": "Hokkaido Gals: temporada 1 completa en español latino",
+   "resumen": "Tsubasa se muda de Tokio a la fría Hokkaido y conoce a Minami, una chica alegre y cariñosa que le cambia la vida. Temporada completa.",
+   "tags": [
+    "anime",
+    "amor",
+    "escuela",
+    "comedia"
+   ],
+   "claves": "anime hokkaido gals temporada completa espanol latino romance escuela",
+   "yt": "s91-QFKFgyk",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "s91-QFKFgyk"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-domador-mantis",
+   "titulo": "Domador renacido: mantis rango F, evolución infinita",
+   "resumen": "Renace en el ritual de despertar, rechaza el huevo de dragón y elige una mantis despreciada que evoluciona sin parar hasta hacerlo famoso.",
+   "tags": [
+    "anime",
+    "donghua",
+    "renacimiento",
+    "fantasia"
+   ],
+   "claves": "anime donghua domador mantis evolucion infinita renacido completo subtitulado",
+   "yt": "cu95zZVqRto",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "cu95zZVqRto"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-tinta-viva",
+   "titulo": "Tinta Viva: las dos temporadas completas",
+   "resumen": "El búho tatuado en el pecho de Juan despierta una noche y con él una red de portadores, una promesa del abuelo y un cazador que no se detiene.",
+   "tags": [
+    "anime",
+    "fantasia",
+    "secreto",
+    "familia"
+   ],
+   "claves": "anime tinta viva temporadas completas tatuaje buho fantasia",
+   "yt": "r-Qfh0BEX9U",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "r-Qfh0BEX9U"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-shinka-no-mi",
+   "titulo": "Shinka no Mi: temporada 1 completa en español latino",
+   "resumen": "Seiichi, el más bajo de su escuela, es transportado a otro mundo y marginado; el Fruto de la Evolución le cambia la vida por completo.",
+   "tags": [
+    "anime",
+    "isekai",
+    "comedia",
+    "fantasia"
+   ],
+   "claves": "anime shinka no mi temporada completa espanol latino isekai otro mundo",
+   "yt": "E9jHigpLaeY",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "E9jHigpLaeY"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-death-march",
+   "titulo": "Death March: temporada 1 completa en español latino",
+   "resumen": "Ichiro, programador agotado, despierta en otro mundo como Satou, nivel 1, con el poder de ver todo el mapa y tres usos de Lluvia de Meteoritos.",
+   "tags": [
+    "anime",
+    "isekai",
+    "fantasia",
+    "aventura"
+   ],
+   "claves": "anime death march temporada completa espanol latino isekai otro mundo",
+   "yt": "LVCewKsxQmM",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "LVCewKsxQmM"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-tigre-sagrada",
+   "titulo": "De tigre inferior a bestia sagrada: evolución sin límites",
+   "resumen": "Kane renace como cachorro de tigre despreciado y despierta un sistema de devoración que rompe los límites de su sangre hasta ser Tigre Sagrado.",
+   "tags": [
+    "anime",
+    "donghua",
+    "renacimiento",
+    "fantasia"
+   ],
+   "claves": "anime donghua tigre bestia sagrada evolucion completa subtitulado",
+   "yt": "cUezuLj_HUU",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "cUezuLj_HUU"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "anime-cocinero-marcial",
+   "titulo": "Reencarné en un simple cocinero y desperté una leyenda marcial",
+   "resumen": "Un soldado despierta en el cuerpo de Chen Xuan, el sirviente más humilde de la mansión, y emprende su camino hasta convertirse en leyenda marcial.",
+   "tags": [
+    "anime",
+    "donghua",
+    "renacimiento",
+    "artes-marciales"
+   ],
+   "claves": "anime donghua cocinero leyenda marcial reencarnacion completa",
+   "yt": "WkVkNwurj3E",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "WkVkNwurj3E"
+    }
+   ],
+   "foco": 50,
    "nueva": true
   }
  ]

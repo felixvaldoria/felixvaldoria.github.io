@@ -62,6 +62,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .cuadrito img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   object-position:center 32%;display:block}
 .cuadrito .tituloC{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;
+  box-sizing:border-box;max-height:calc(2.5em + 24px);
   background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.88) 55%);
   color:#fff;font-size:10.5px;font-weight:600;line-height:1.25;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -142,6 +143,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
   animation:corazonSube .9s ease-out forwards;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .corazon-flota svg{width:44px;height:44px;fill:#ff4d6d}
 .vacio{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;color:#ccc;padding:30px;font-size:16px;line-height:1.6}
+/* Tarjeta final del feed: comunicado de historias nuevas todos los días */
+.fin-feed{display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%,#3a1f28 0%,#141416 55%,#000 100%)}
+.fin-tarjeta{max-width:340px;margin:0 22px;text-align:center;padding:34px 26px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.fin-tarjeta .fin-icono{font-size:46px;line-height:1}
+.fin-tarjeta h2{margin:14px 0 8px;font-size:23px;line-height:1.25;white-space:normal}
+.fin-tarjeta p{margin:0 0 10px;color:#ddd;font-size:15px;line-height:1.55}
+.fin-tarjeta .fin-horario{color:#ffd7df;font-weight:700}
+.fin-tarjeta button{display:block;width:100%;border:none;cursor:pointer;border-radius:999px;
+  padding:14px;margin-top:10px;font-size:15.5px;font-weight:700;font-family:inherit}
+.fin-tarjeta button:active{transform:scale(.97)}
+.fin-tarjeta .fin-pedir{background:#ff4d6d;color:#fff}
+.fin-tarjeta .fin-compartir{background:#fff;color:#000}
+.fin-tarjeta .fin-cuadricula{background:rgba(255,255,255,.16);color:#fff}
 /* Reproductor mínimo */
 .reproductor{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
 .reproductor.abierto{display:flex}
@@ -236,6 +253,8 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
       <button data-tema="">🎲 De todo</button>
       <button data-tema="fantasia">✨ Fantasía</button>
       <button data-tema="ficcion">🚀 Ficción</button>
+      <button data-tema="munequitos">🧸 Muñequitos</button>
+      <button data-tema="anime">🌸 Anime</button>
       <button data-tema="millonario">💰 Millonario</button>
       <button data-tema="venganza">🔥 Venganza</button>
       <button data-tema="amor">💘 Amor</button>
@@ -371,7 +390,9 @@ const normalizar=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const sinonimos={mendigo:['mendigo','vagabundo','limosnero'],vagabundo:['vagabundo','mendigo','limosnero'],
   recogi:['recogi','acogi','mendigo','vagabundo'],acogi:['acogi','recogi','mendigo','vagabundo'],
   fantasia:['fantasia','magia','dragon','princesa','bruja','hechizo'],magia:['magia','fantasia','hechizo','bruja'],dragon:['dragon','fantasia','princesa'],princesa:['princesa','fantasia','corona','reina'],bruja:['bruja','hechicera','magia','fantasia'],millonario:['millonario','multimillonario','rico','dueno'],rico:['rico','millonario','dueno'],
-  ficcion:['ficcion','futurista','futuro','robot','ia','apocalipsis','espacio'],futurista:['ficcion','futurista','futuro','robot','ia','apocalipsis','espacio'],futuro:['futuro','ficcion','futurista'],robot:['robot','androide','ia','ficcion'],ia:['ia','inteligencia','robot','ficcion'],apocalipsis:['apocalipsis','zombis','supervivencia','ficcion'],espacio:['espacio','astronautas','nave','galaxia','ficcion']};
+  ficcion:['ficcion','futurista','futuro','robot','ia','apocalipsis','espacio'],futurista:['ficcion','futurista','futuro','robot','ia','apocalipsis','espacio'],futuro:['futuro','ficcion','futurista'],robot:['robot','androide','ia','ficcion'],ia:['ia','inteligencia','robot','ficcion'],apocalipsis:['apocalipsis','zombis','supervivencia','ficcion'],espacio:['espacio','astronautas','nave','galaxia','ficcion'],
+  munequitos:['munequitos','animacion','dibujos','animado','cuento'],animacion:['animacion','munequitos','animado','anime'],dibujos:['dibujos','munequitos','animacion'],
+  anime:['anime','donghua','japones','otaku'],donghua:['donghua','anime'],otaku:['otaku','anime']};
 function coincide(h,q){
   const texto=normalizar(h.titulo+' '+h.resumen+' '+h.tags.join(' ')+' '+(h.claves||''));
   return q.split(/\s+/).filter(t=>t.length>1).every(t=>{
@@ -471,6 +492,13 @@ function reel(h,idx,total){
 function listaActual(){
   const q=normalizar(busqueda.trim());
   const lista=historias.filter(h=>{
+    /* Muñequitos y anime viven en su categoría separada: no se mezclan
+       con las historias de personas del feed principal. Solo salen al
+       elegir su categoría, buscarlas, o en lista/seguir/me gustan */
+    const separada=h.tags[0]==='munequitos'||h.tags[0]==='anime';
+    if(separada&&tema!==h.tags[0]&&!q
+       &&filtro!=='lista'&&filtro!=='seguir'&&filtro!=='gustan'
+       &&h.id!==verDirecto)return false;
     if(tema&&!h.tags.includes(tema))return false;
     if(filtro==='nuevas'&&!h.nueva)return false;
     if(filtro==='lista'&&!miLista.includes(h.id))return false;
@@ -488,7 +516,7 @@ function listaActual(){
   lista.length=0;lista.push(...mezclada);
   /* Enlace compartido ?ver=: esa historia SIEMPRE primera y detrás,
      deslizando, todo el catálogo (nunca una sola historia) */
-  if(verDirecto&&filtro==='todas'&&!tema&&!q){
+  if(verDirecto&&filtro==='todas'&&!q){
     const i=lista.findIndex(h=>h.id===verDirecto);
     if(i>0)lista.unshift(lista.splice(i,1)[0]);
   }
@@ -500,6 +528,18 @@ function pintar(mantenerPosicion){
   const lista=listaActual();
   feed.innerHTML=lista.length
     ? lista.map((h,i)=>reel(h,i,lista.length)).join('')
+      /* Al llegar al final: comunicado de historias nuevas todos los días */
+      +'<article class="reel fin-feed"><div class="fin-tarjeta">'
+      +'<div class="fin-icono">🎬</div>'
+      +'<h2>¡Ya viste todo por ahora!</h2>'
+      +'<p>Estamos subiendo <b>historias nuevas todos los días</b>, '
+      +'<span class="fin-horario">4 veces al día</span>: '
+      +'en la mañana, al mediodía, en la tarde y en la noche.</p>'
+      +'<p>Vuelve mañana y encontrarás historias nuevas, completas y gratis. 💖</p>'
+      +'<button class="fin-pedir" data-fin-pedir="1">✉️ Pide tu historia</button>'
+      +'<button class="fin-compartir" data-fin-compartir="1">Compartir NovelaYa</button>'
+      +'<button class="fin-cuadricula" data-fin-cuadricula="1">🧩 Ver todas en cuadritos</button>'
+      +'</div></article>'
     : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra: mendigo, dragón, venganza…</div>';
   feed.scrollTop=pos;
   observarReels();
@@ -529,10 +569,13 @@ function pintarCuadricula(){
 }
 function abrirDesdeCuadricula(id){
   sonidoUI('toque');
-  /* Esa historia primera y detrás, deslizando, todo el catálogo */
-  verDirecto=id;filtro='todas';tema='';busqueda='';$('#buscador').value='';
+  /* Esa historia primera y detrás, deslizando, todo el catálogo;
+     muñequitos y anime siguen dentro de su categoría separada */
+  const h=historias.find(x=>x.id===id);
+  const separada=h&&(h.tags[0]==='munequitos'||h.tags[0]==='anime');
+  verDirecto=id;filtro='todas';tema=separada?h.tags[0]:'';busqueda='';$('#buscador').value='';
   document.querySelectorAll('[data-filtro]').forEach(x=>x.classList.toggle('activo',x.dataset.filtro==='todas'));
-  document.querySelectorAll('[data-tema]').forEach(x=>x.classList.toggle('activo',x.dataset.tema===''));
+  document.querySelectorAll('[data-tema]').forEach(x=>x.classList.toggle('activo',x.dataset.tema===tema));
   $('#panelBuscar').classList.remove('abierto');
   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   pintar();
@@ -596,6 +639,10 @@ function destruirFeed(el){
   el.dataset.estado='portada';feedPlayers.delete(el.dataset.reel);
 }
 function activarReel(el){
+  if(!el.dataset.reel){ /* tarjeta final: pausa lo anterior, sin video */
+    [...feedPlayers.values()].forEach(e=>pausarFeed(e.el));
+    reelActivo=el;return;
+  }
   if(reelActivo&&reelActivo!==el)sonidoUI('deslizar');
   reelActivo=el;
   if(!ajustes.autoplay){[...feedPlayers.values()].forEach(e=>destruirFeed(e.el));return;}
@@ -673,7 +720,25 @@ function irAlCatalogo(){
   toast('Desliza para seguir viendo historias completas');
   setTimeout(()=>{if(reelActivo)activarReel(reelActivo);},450);
 }
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-fin-pedir]')){
+    sonidoUI('toque');pintarPedidos();$('#panelPide').classList.add('abierto');return;
+  }
+  if(e.target.closest('[data-fin-cuadricula]')){
+    sonidoUI('toque');pintarCuadricula();$('#panelBuscar').classList.add('abierto');return;
+  }
+  if(e.target.closest('[data-fin-compartir]')){
+    sonidoUI('compartir');
+    const url=location.origin+location.pathname;
+    const texto='¿Te dejaron una historia a medias? En NovelaYa están completas y gratis, sin monedas, con historias nuevas todos los días:';
+    if(navigator.share){
+      try{await navigator.share({title:'NovelaYa — Historias completas, gratis',text:texto,url});return;}
+      catch(err){if(err.name==='AbortError')return;}
+    }
+    try{await navigator.clipboard.writeText(texto+' '+url);toast('Enlace copiado, pégalo en WhatsApp o Facebook');}
+    catch(err){window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+url),'_blank');}
+    return;
+  }
   const cuadrito=e.target.closest('[data-cuadrito]');
   if(cuadrito){abrirDesdeCuadricula(cuadrito.dataset.cuadrito);return;}
   if(e.target.closest('[data-ver-mas]')){sonidoUI('toque');irAlCatalogo();return;}
@@ -951,6 +1016,12 @@ fetch('historias.json?v=12',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   /* Una historia de un solo video puede venir sin «partes»: se normaliza
      para que nunca rompa el feed entero */
   historias.forEach(h=>{if(!h.partes||!h.partes.length)h.partes=[{n:'Historia completa',t:0,yt:h.yt}];});
+  /* Enlace compartido de muñequitos/anime: abre en su categoría separada */
+  const compartida=verDirecto&&historias.find(h=>h.id===verDirecto);
+  if(compartida&&(compartida.tags[0]==='munequitos'||compartida.tags[0]==='anime')){
+    tema=compartida.tags[0];
+    document.querySelectorAll('[data-tema]').forEach(x=>x.classList.toggle('activo',x.dataset.tema===tema));
+  }
   pintar();
   /* Guardar las primeras de esta visita para no repetirlas al volver */
   guardar('ny_primeras_anterior',
