@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yissy &amp; Félix — Historias completas</title>
-<meta name="description" content="Historias de drama completas, ordenadas por capítulos. Desliza, elige y mírala completa.">
+<title>Historias completas en español — míralas como reels</title>
+<meta name="description" content="Historias de drama y fantasía completas en español, con todos sus capítulos en orden. Desliza como en Facebook, busca la tuya y mírala completa gratis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Historias completas en español">
+<meta property="og:description" content="Aquí las historias están completas, con todos sus capítulos. Desliza, busca la tuya y mírala completa.">
+<meta property="og:url" content="https://felixvaldoria.github.io/historias/">
+<meta property="og:image" content="https://felixvaldoria.github.io/historias/portadas-hd/fantasia-estrella-navidad.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -13,10 +19,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .barra{position:fixed;top:0;left:0;right:0;z-index:10;padding:10px 14px 6px;
   background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
 .barra .fila1{display:flex;align-items:center;gap:8px}
-.barra h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.3px}
-.barra h1 .corazon{color:#ff4d6d}
-.barra .teamo{font-size:13px;color:rgba(255,255,255,.85)}
-.barra .actualizado{margin-left:auto;color:rgba(255,255,255,.75);font-size:11px;text-align:right;line-height:1.3}
+.barra h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.3px}
+.barra .teamo{margin-left:auto;font-size:11.5px;color:rgba(255,255,255,.65);white-space:nowrap}
+.barra .teamo .corazon{color:#ff4d6d}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(16px);z-index:30;
+  background:rgba(20,20,20,.92);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;
+  opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+#toast.visible{opacity:1;transform:translateX(-50%)}
 .barra input{width:100%;margin-top:8px;padding:9px 14px;border-radius:999px;border:none;
   background:rgba(255,255,255,.18);color:#fff;font-size:15px;outline:none}
 .barra input::placeholder{color:rgba(255,255,255,.8)}
@@ -31,27 +40,30 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 #feed::-webkit-scrollbar{display:none}
 .reel{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#111}
 .reel img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.reel .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 55%,rgba(0,0,0,.82) 92%)}
-.reel .info{position:absolute;left:0;right:70px;bottom:0;padding:16px 4px 26px 16px}
+/* Video autoplay tipo Facebook: cubre la pantalla, sin controles, toque = sonido */
+.reel .video-fondo{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .45s;background:#000}
+.reel .video-fondo.activo{opacity:1}
+.reel .video-fondo iframe{position:absolute;top:50%;left:50%;border:none;pointer-events:none;
+  width:max(100vw,177.78dvh);height:max(56.25vw,100dvh);transform:translate(-50%,-50%)}
+/* Velo solo abajo para leer el título: la foto queda nítida, sin difuminar */
+.reel .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 68%,rgba(0,0,0,.72) 96%)}
+.reel .info{position:absolute;left:0;right:70px;bottom:0;padding:12px 4px 30px 14px}
 .reel .insignia{display:inline-block;background:#ff4d6d;color:#fff;border-radius:6px;
-  padding:2px 8px;font-size:11px;font-weight:700;margin-bottom:8px}
+  padding:2px 8px;font-size:11px;font-weight:700;margin-bottom:7px}
 .reel .insignia.vista{background:rgba(255,255,255,.3)}
-.reel h2{margin:0 0 6px;font-size:clamp(19px,5.2vw,26px);font-weight:700;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.reel p{margin:0 0 7px;color:rgba(255,255,255,.92);font-size:13.5px;line-height:1.45;
+/* Muy poca letra, como en reels de Facebook: solo título corto */
+.reel h2{margin:0 0 11px;font-size:16.5px;font-weight:600;line-height:1.32;
+  text-shadow:0 1px 8px rgba(0,0,0,.65);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.reel .etiquetas{font-size:12px;color:rgba(255,255,255,.75);margin-bottom:12px}
-.ver-completa{display:inline-block;border:none;cursor:pointer;border-radius:999px;padding:12px 24px;
-  font-size:16px;font-weight:700;color:#000;background:#fff}
+.ver-completa{display:inline-block;border:none;cursor:pointer;border-radius:999px;padding:11px 22px;
+  font-size:15.5px;font-weight:700;color:#000;background:#fff}
 .ver-completa:active{transform:scale(.96)}
 /* Columna lateral tipo reel de Facebook */
-.lateral{position:absolute;right:10px;bottom:88px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.lateral{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;gap:16px;align-items:center}
 .lateral button{width:48px;height:48px;border-radius:50%;border:none;
-  background:rgba(0,0,0,.35);color:#fff;font-size:21px;cursor:pointer}
+  background:rgba(0,0,0,.32);color:#fff;font-size:21px;cursor:pointer}
 .lateral button:active{transform:scale(.9)}
 .lateral button.marcado{background:#fff;color:#e0245e}
-.lateral .rotulo{color:#fff;font-size:10.5px;text-align:center;margin-top:-13px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-.pista-desliza{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:rgba(255,255,255,.75);
-  font-size:11.5px;pointer-events:none}
 .vacio{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;color:#ccc;padding:30px;font-size:16px;line-height:1.6}
 /* Reproductor mínimo */
 .reproductor{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
@@ -78,11 +90,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 <body>
 <header class="barra">
   <div class="fila1">
-    <h1><span class="corazon">❤</span> Yissy &amp; Félix</h1>
-    <span class="teamo">Te amo</span>
-    <span class="actualizado" id="actualizado"></span>
+    <h1>Historias completas</h1>
+    <span class="teamo"><span class="corazon">❤</span> Yissy &amp; Félix · Te amo</span>
   </div>
-  <input id="buscador" type="search" placeholder="Buscar una historia…" aria-label="Buscar una historia">
+  <input id="buscador" type="search" placeholder="🔎 Busca tu historia… ej. mendigo millonario" aria-label="Buscar una historia">
   <div class="filtros" aria-label="Filtrar historias">
     <button data-filtro="todas" class="activo">Todas</button>
     <button data-filtro="nuevas">Nuevas</button>
@@ -102,6 +113,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 </header>
 
 <main id="feed" aria-label="Historias, desliza hacia abajo para ver otra"></main>
+<div id="toast" role="status"></div>
 
 <div class="reproductor" id="reproductor" role="dialog" aria-label="Reproductor">
   <div class="cabecera">
@@ -154,24 +166,29 @@ function coincide(h,q){
 }
 const esc=s=>(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function reel(h,idx,total){
-  const insignia=h.nueva?'<span class="insignia">Nueva</span>'
-    :(vistas[h.id]?'<span class="insignia vista">Ya la viste</span>':'');
-  return '<article class="reel" data-reel="'+h.id+'">'
-    +'<img class="fondo" loading="'+(idx<2?'eager':'lazy')+'" src="portadas/'+h.id+'.jpg" alt="Portada de '+esc(h.titulo)+'">'
+  const insignia='<span class="insignia'+(vistas[h.id]&&!h.nueva?' vista':'')+'">'
+    +(h.nueva?'Nueva · ':'')+(vistas[h.id]?'Ya la viste · ':'')+'✓ Completa</span>';
+  /* Portada nítida en alta resolución servida desde la propia página para que
+     no se difumine a pantalla completa; respaldo: YouTube y luego la local */
+  const yt=h.partes.length?h.partes[0].yt:'';
+  const portada='portadas-hd/'+h.id+'.jpg';
+  const respaldo='if(!this.dataset.r){this.dataset.r=1;this.src=\'https://i.ytimg.com/vi/'+yt+'/maxresdefault.jpg\'}'
+    +'else{this.onerror=null;this.src=\'portadas/'+h.id+'.jpg\'}';
+  const chica='if(this.naturalWidth<=120&&!this.src.includes(\'portadas/\'))this.src=\'portadas/'+h.id+'.jpg\'';
+  return '<article class="reel" data-reel="'+h.id+'" data-estado="portada">'
+    +'<img class="fondo" loading="'+(idx<2?'eager':'lazy')+'" decoding="async" src="'+portada+'" onerror="'+respaldo+'" onload="'+chica+'" alt="Portada de '+esc(h.titulo)+'">'
+    +'<div class="video-fondo" data-video="'+h.id+'"></div>'
     +'<div class="velo"></div>'
     +'<div class="info">'+insignia
-    +'<h2>'+h.titulo+'</h2><p>'+h.resumen+'</p>'
-    +'<div class="etiquetas">'+h.tags.map(t=>'#'+t).join(' ')+' · '
-    +(h.partes.length>1?h.partes.length+' capítulos':'historia completa')+'</div>'
+    +'<h2>'+h.titulo+'</h2>'
     +'<button class="ver-completa" data-completa="'+h.id+'">▶ Ver completa</button>'
     +'</div>'
     +'<div class="lateral">'
     +'<button data-gusta="'+h.id+'" class="'+(gustos[h.id]===1?'marcado':'')+'" aria-label="Me gusta">❤</button>'
-    +'<div class="rotulo">Me gusta</div>'
     +'<button data-nogusta="'+h.id+'" class="'+(gustos[h.id]===-1?'marcado':'')+'" aria-label="No me gusta">👎</button>'
-    +'<div class="rotulo">No me gusta</div>'
+    +'<button data-sonido="'+h.id+'" aria-label="Activar o quitar el sonido">🔇</button>'
+    +'<button data-compartir="'+h.id+'" aria-label="Compartir esta historia">↗</button>'
     +'</div>'
-    +(idx<total-1?'<div class="pista-desliza">desliza ↓ otra historia</div>':'')
     +'</article>';
 }
 function pintar(mantenerPosicion){
@@ -197,20 +214,140 @@ function pintar(mantenerPosicion){
     ? lista.map((h,i)=>reel(h,i,lista.length)).join('')
     : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra, mi amor.</div>';
   feed.scrollTop=pos;
+  observarReels();
+}
+/* ---- Autoplay tipo Facebook: visible reproduce en silencio, al salir pausa.
+   Ligero: solo el reel visible y como máximo el siguiente precargado. ---- */
+let sonido=false,reproductorAbierto=false,reelActivo=null,observador=null,temporizador=null;
+const feedPlayers=new Map();
+function actualizarSonido(){
+  document.querySelectorAll('[data-sonido]').forEach(b=>
+    b.textContent=sonido?'🔊':'🔇');
+}
+function alternarSonido(){
+  sonido=!sonido;actualizarSonido();
+  const e=reelActivo&&feedPlayers.get(reelActivo.dataset.reel);
+  if(e&&e.listo&&e.player){try{
+    if(sonido){e.player.unMute();e.player.setVolume(100);e.player.playVideo();}
+    else e.player.mute();
+  }catch(_){}}
+}
+function crearPlayerFeed(el,reproducir){
+  const id=el.dataset.reel,previo=feedPlayers.get(id);
+  if(previo){previo.quierePlay=reproducir;return previo;}
+  const h=historias.find(x=>x.id===id);if(!h||!h.partes.length)return null;
+  const p=h.partes[0],caja=el.querySelector('.video-fondo');
+  caja.innerHTML='<div id="feed-'+id+'"></div>';
+  const entrada={el,player:null,listo:false,quierePlay:reproducir};
+  feedPlayers.set(id,entrada);el.dataset.estado='cargando';
+  const crear=()=>{
+    if(!feedPlayers.has(id))return;
+    entrada.player=new YT.Player('feed-'+id,{videoId:p.yt,
+      playerVars:{autoplay:0,mute:1,controls:0,rel:0,playsinline:1,loop:1,playlist:p.yt,
+        modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:p.t||0},
+      events:{
+        onReady:e=>{entrada.listo=true;try{
+          e.target.setPlaybackQuality('small');
+          if(sonido&&el===reelActivo){e.target.unMute();e.target.setVolume(100);}
+          else e.target.mute();
+          if(entrada.quierePlay&&el===reelActivo&&!reproductorAbierto)e.target.playVideo();
+        }catch(_){}},
+        onStateChange:e=>{
+          if(e.data===YT.PlayerState.PLAYING){el.dataset.estado='reproduciendo';caja.classList.add('activo');}
+          else if(e.data===YT.PlayerState.PAUSED)el.dataset.estado='pausado';
+        }}});
+  };
+  if(window.YT&&YT.Player)crear();
+  else{const t=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(t);crear();}},200);}
+  return entrada;
+}
+function pausarFeed(el){
+  const e=feedPlayers.get(el.dataset.reel);
+  if(e&&e.listo&&e.player&&e.player.pauseVideo){try{e.player.pauseVideo();}catch(_){}}
+  if(el.dataset.estado==='reproduciendo')el.dataset.estado='pausado';
+}
+function destruirFeed(el){
+  const e=feedPlayers.get(el.dataset.reel);if(!e)return;
+  if(e.player&&e.player.destroy){try{e.player.destroy();}catch(_){}}
+  const caja=el.querySelector('.video-fondo');
+  if(caja){caja.innerHTML='';caja.classList.remove('activo');}
+  el.dataset.estado='portada';feedPlayers.delete(el.dataset.reel);
+}
+function activarReel(el){
+  reelActivo=el;
+  const reels=[...document.querySelectorAll('.reel')];
+  const siguiente=reels[reels.indexOf(el)+1]||null;
+  [...feedPlayers.values()].forEach(e=>{
+    if(e.el!==el&&e.el!==siguiente)destruirFeed(e.el);
+    else if(e.el!==el)pausarFeed(e.el);
+  });
+  const entrada=crearPlayerFeed(el,true);
+  if(entrada&&entrada.listo&&entrada.player&&!reproductorAbierto){
+    try{
+      if(sonido){entrada.player.unMute();entrada.player.setVolume(100);}
+      else entrada.player.mute();
+      entrada.player.playVideo();
+    }catch(_){}
+  }
+  if(siguiente)setTimeout(()=>{if(reelActivo===el)crearPlayerFeed(siguiente,false);},700);
+}
+function observarReels(){
+  if(observador)observador.disconnect();
+  [...feedPlayers.values()].forEach(e=>destruirFeed(e.el));
+  reelActivo=null;
+  observador=new IntersectionObserver(entradas=>{
+    entradas.forEach(en=>{
+      if(en.isIntersecting&&en.intersectionRatio>=0.6){
+        clearTimeout(temporizador);
+        temporizador=setTimeout(()=>activarReel(en.target),200);
+      }else if(en.target===reelActivo&&en.intersectionRatio<0.6){
+        pausarFeed(en.target);
+      }
+    });
+  },{root:$('#feed'),threshold:[0,0.6]});
+  document.querySelectorAll('.reel').forEach(r=>observador.observe(r));
+  actualizarSonido();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!reelActivo)return;
+  if(document.hidden)pausarFeed(reelActivo);
+  else if(!reproductorAbierto)activarReel(reelActivo);
+});
+let toastTimer=null;
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('visible');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),2600);
+}
+async function compartir(id){
+  const h=historias.find(x=>x.id===id);if(!h)return;
+  const url=location.origin+location.pathname+'?ver='+id;
+  const texto='Mira esta historia completa: '+h.titulo;
+  if(navigator.share){
+    try{await navigator.share({title:h.titulo,text:texto,url});return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  try{await navigator.clipboard.writeText(texto+' '+url);toast('Enlace copiado, pégalo en WhatsApp o Facebook');}
+  catch(e){window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+url),'_blank');}
 }
 document.addEventListener('click',e=>{
   const completa=e.target.closest('[data-completa]'),parte=e.target.closest('[data-parte]'),
-        gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]');
-  if(completa)abrir(completa.dataset.completa,0);
-  if(parte){const[id,i]=parte.dataset.parte.split(':');abrir(id,+i);}
-  if(gusta)votar(gusta.dataset.gusta,1);
-  if(nogusta)votar(nogusta.dataset.nogusta,-1);
+        gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]'),
+        btnSonido=e.target.closest('[data-sonido]'),btnCompartir=e.target.closest('[data-compartir]');
+  if(completa){abrir(completa.dataset.completa,0);return;}
+  if(parte){const[id,i]=parte.dataset.parte.split(':');abrir(id,+i);return;}
+  if(gusta){votar(gusta.dataset.gusta,1);return;}
+  if(nogusta){votar(nogusta.dataset.nogusta,-1);return;}
+  if(btnCompartir){compartir(btnCompartir.dataset.compartir);return;}
+  if(btnSonido){alternarSonido();return;}
+  if(e.target.closest('.reel'))alternarSonido();
 });
 function votar(id,v){
   const h=historias.find(x=>x.id===id);if(!h)return;
   gustos[id]=gustos[id]===v?0:v;
   h.tags.forEach(t=>pesos[t]=(pesos[t]||0)+v*2);
-  guardar('yf_gustos',gustos);guardar('yf_pesos',pesos);pintar(true);
+  guardar('yf_gustos',gustos);guardar('yf_pesos',pesos);
+  /* Sin repintar: votar no interrumpe el video que se está viendo */
+  document.querySelectorAll('[data-gusta="'+id+'"]').forEach(b=>b.classList.toggle('marcado',gustos[id]===1));
+  document.querySelectorAll('[data-nogusta="'+id+'"]').forEach(b=>b.classList.toggle('marcado',gustos[id]===-1));
 }
 $('#buscador').addEventListener('input',e=>{busqueda=e.target.value;pintar();});
 document.querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>{
@@ -236,6 +373,8 @@ function abrir(id,i){
   vistas[id]=true;vistas[id+':'+i]=true;guardar('yf_vistas',vistas);
   actual.tags.forEach(t=>pesos[t]=(pesos[t]||0)+1);guardar('yf_pesos',pesos);
   $('#repTitulo').textContent=actual.titulo+' — '+p.n;
+  reproductorAbierto=true;
+  if(reelActivo)pausarFeed(reelActivo);
   $('#reproductor').classList.add('abierto');
   $('#anterior').style.visibility=i>0?'visible':'hidden';
   $('#siguiente').style.visibility=i<actual.partes.length-1?'visible':'hidden';
@@ -248,7 +387,6 @@ function abrir(id,i){
   };
   if(apiLista&&window.YT&&YT.Player)crear();
   else{const t=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(t);crear();}},200);}
-  pintar(true);
 }
 $('#calidad').addEventListener('change',e=>{
   if(jugador&&jugador.setPlaybackQuality)jugador.setPlaybackQuality(e.target.value);
@@ -256,14 +394,14 @@ $('#calidad').addEventListener('change',e=>{
 $('#cerrar').addEventListener('click',()=>{
   $('#reproductor').classList.remove('abierto');
   if(jugador&&jugador.stopVideo)jugador.stopVideo();
-  pintar(true);
+  reproductorAbierto=false;
+  if(reelActivo)activarReel(reelActivo);
 });
 $('#siguiente').addEventListener('click',()=>{if(actual&&indice<actual.partes.length-1)abrir(actual.id,indice+1);});
 $('#anterior').addEventListener('click',()=>{if(actual&&indice>0)abrir(actual.id,indice-1);});
 
-fetch('historias.json?v=8').then(r=>r.json()).then(d=>{
+fetch('historias.json?v=9').then(r=>r.json()).then(d=>{
   historias=d.historias;
-  $('#actualizado').innerHTML='Actualizado el '+d.actualizado+'<br>'+historias.length+' historias completas';
   pintar();
   const v=new URLSearchParams(location.search).get('ver');
   if(v&&historias.some(h=>h.id===v)){
