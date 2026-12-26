@@ -4514,12 +4514,11 @@
    "titulo": "Domador renacido: mantis rango F, evolución infinita",
    "resumen": "Renace en el ritual de despertar, rechaza el huevo de dragón y elige una mantis despreciada que evoluciona sin parar hasta hacerlo famoso.",
    "tags": [
-    "anime",
     "donghua",
     "renacimiento",
     "fantasia"
    ],
-   "claves": "anime donghua domador mantis evolucion infinita renacido completo subtitulado",
+   "claves": "donghua animacion china subtitulado anime donghua domador mantis evolucion infinita renacido completo subtitulado",
    "yt": "cu95zZVqRto",
    "partes": [
     {
@@ -4602,12 +4601,11 @@
    "titulo": "De tigre inferior a bestia sagrada: evolución sin límites",
    "resumen": "Kane renace como cachorro de tigre despreciado y despierta un sistema de devoración que rompe los límites de su sangre hasta ser Tigre Sagrado.",
    "tags": [
-    "anime",
     "donghua",
     "renacimiento",
     "fantasia"
    ],
-   "claves": "anime donghua tigre bestia sagrada evolucion completa subtitulado",
+   "claves": "donghua animacion china subtitulado anime donghua tigre bestia sagrada evolucion completa subtitulado",
    "yt": "cUezuLj_HUU",
    "partes": [
     {
@@ -4624,18 +4622,83 @@
    "titulo": "Reencarné en un simple cocinero y desperté una leyenda marcial",
    "resumen": "Un soldado despierta en el cuerpo de Chen Xuan, el sirviente más humilde de la mansión, y emprende su camino hasta convertirse en leyenda marcial.",
    "tags": [
-    "anime",
     "donghua",
     "renacimiento",
     "artes-marciales"
    ],
-   "claves": "anime donghua cocinero leyenda marcial reencarnacion completa",
+   "claves": "donghua animacion china subtitulado anime donghua cocinero leyenda marcial reencarnacion completa",
    "yt": "WkVkNwurj3E",
    "partes": [
     {
      "n": "Historia completa",
      "t": 0,
      "yt": "WkVkNwurj3E"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "donghua-espadachin-invencible",
+   "titulo": "Viajé a otro mundo como un inútil y regresó el espadachín invencible",
+   "resumen": "Chen Ye, despreciado por todos y abandonado por su prometida, regresa como legendario inmortal de la espada. Película completa subtitulada.",
+   "tags": [
+    "donghua",
+    "cultivacion",
+    "renacimiento",
+    "fantasia"
+   ],
+   "claves": "donghua animacion china espadachin invencible cultivacion inutils subtitulado completo",
+   "yt": "JZAByO52_6U",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "JZAByO52_6U"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "donghua-nueve-abismos",
+   "titulo": "Me convertí en el señor de los nueve abismos",
+   "resumen": "Xu Qingyun llega a un mundo de cultivadores y se convierte en discípulo de Jiang Ningshuang, la mujer más temida de Dongzhou, hasta dominar los nueve abismos.",
+   "tags": [
+    "donghua",
+    "cultivacion",
+    "fantasia",
+    "secreto"
+   ],
+   "claves": "donghua animacion china nueve abismos cultivacion discipulo subtitulado completo",
+   "yt": "RmEEFQr--Aw",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "RmEEFQr--Aw"
+    }
+   ],
+   "foco": 50,
+   "nueva": true
+  },
+  {
+   "id": "donghua-mundo-cartas",
+   "titulo": "Transmigra al mundo de cartas y desbloquea copia infinita",
+   "resumen": "En el mundo de las cartas mágicas solo despierta cartas blancas inútiles, pero activa un sistema de copia infinita que lo lleva al primer puesto.",
+   "tags": [
+    "donghua",
+    "sistema",
+    "fantasia",
+    "renacimiento"
+   ],
+   "claves": "donghua animacion china mundo cartas copia infinita sistema subtitulado completo",
+   "yt": "yK-j__vflcw",
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "yK-j__vflcw"
     }
    ],
    "foco": 50,
