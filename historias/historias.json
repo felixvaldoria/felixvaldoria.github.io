@@ -4330,8 +4330,7 @@
      "yt": "eAvcCeryKnY"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "munequitos-llorona",
@@ -4352,8 +4351,7 @@
      "yt": "JFjv_yf1sE4"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "munequitos-cuna-abedul",
@@ -4374,8 +4372,7 @@
      "yt": "cGj1U9-eA2M"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "munequitos-moises",
@@ -4396,8 +4393,7 @@
      "yt": "xVxI8_pOOq0"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "munequitos-turno-noche",
@@ -4418,8 +4414,7 @@
      "yt": "qmrQGTBeMDo"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "munequitos-bruno-andrea",
@@ -4440,8 +4435,7 @@
      "yt": "5sMZWX-gETo"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "munequitos-tu-decides",
@@ -4462,8 +4456,7 @@
      "yt": "VdIfyMYucJM"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-maquia",
@@ -4484,8 +4477,7 @@
      "yt": "xwKe7eI646Q"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-hokkaido-gals",
@@ -4506,8 +4498,7 @@
      "yt": "s91-QFKFgyk"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-domador-mantis",
@@ -4527,8 +4518,7 @@
      "yt": "cu95zZVqRto"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-tinta-viva",
@@ -4549,8 +4539,7 @@
      "yt": "r-Qfh0BEX9U"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-shinka-no-mi",
@@ -4571,8 +4560,7 @@
      "yt": "E9jHigpLaeY"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-death-march",
@@ -4593,8 +4581,7 @@
      "yt": "LVCewKsxQmM"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-tigre-sagrada",
@@ -4614,8 +4601,7 @@
      "yt": "cUezuLj_HUU"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "anime-cocinero-marcial",
@@ -4635,8 +4621,7 @@
      "yt": "WkVkNwurj3E"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "donghua-espadachin-invencible",
@@ -4657,8 +4642,7 @@
      "yt": "JZAByO52_6U"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "donghua-nueve-abismos",
@@ -4679,8 +4663,7 @@
      "yt": "RmEEFQr--Aw"
     }
    ],
-   "foco": 50,
-   "nueva": true
+   "foco": 50
   },
   {
    "id": "donghua-mundo-cartas",
@@ -4701,8 +4684,234 @@
      "yt": "yK-j__vflcw"
     }
    ],
+   "foco": 50
+  },
+  {
+   "claves": "fantasia dragon kairos magia reino princesa cascada destino leyenda cuento aventura bestia",
+   "id": "fantasia-kairos-dragon",
+   "resumen": "Película completa de fantasía: una joven salva la vida del gran dragón Kairos junto a la cascada y ese acto de valor cambia su destino para siempre.",
+   "tags": [
+    "fantasia",
+    "dragon",
+    "magia",
+    "reino",
+    "destino",
+    "aventura"
+   ],
+   "titulo": "Ella le salvó la vida al dragón Kairos… y él cambió su destino",
+   "yt": "b3aqCKKti-0",
+   "portada": "portadas-hd/fantasia-kairos-dragon.jpg",
+   "completa": true,
+   "foco": 68,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "b3aqCKKti-0"
+    }
+   ]
+  },
+  {
+   "claves": "ficcion ia inteligencia artificial robot futuro 2061 apocalipsis distopia maquinas control humanidad aura",
+   "id": "ficcion-ia-control-2061",
+   "resumen": "Año 2061: nadie pasa hambre ni enferma, porque la humanidad le entregó el control a AURA, una inteligencia artificial. Pero hay gente dispuesta a morir por destruirlo todo.",
+   "tags": [
+    "ficcion",
+    "ia",
+    "robot",
+    "futuro",
+    "apocalipsis",
+    "distopia"
+   ],
+   "titulo": "El último error humano: en 2061 la IA tomó el control",
+   "yt": "8tS7FwdOuR8",
+   "portada": "portadas-hd/ficcion-ia-control-2061.jpg",
+   "completa": true,
+   "foco": 65,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "8tS7FwdOuR8"
+    }
+   ]
+  },
+  {
+   "claves": "matrimonio contrato un ano esposo esposa millonario mansion rivales trampa amor acuerdo boda falsa",
+   "id": "matrimonio-contrato-un-ano",
+   "resumen": "Dominic Reyes acepta un matrimonio por contrato de un año con Nora Vance para parecer estable ante sus rivales, los Castellano. El instinto de Nora descubre la trampa y el frío acuerdo se vuelve lealtad… y amor.",
+   "tags": [
+    "matrimonio-contrato",
+    "millonario",
+    "amor",
+    "secreto",
+    "venganza"
+   ],
+   "titulo": "Se casó por contrato por un año… y su esposa descubrió la trampa de sus rivales",
+   "yt": "RKa3p1Zd6CY",
+   "portada": "portadas-hd/matrimonio-contrato-un-ano.jpg",
+   "completa": true,
    "foco": 50,
-   "nueva": true
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "RKa3p1Zd6CY"
+    }
+   ]
+  },
+  {
+   "claves": "suegra nuera lluvia echo casa cirujana hospital arrodillada broche esposo justicia perdon",
+   "id": "suegra-echo-lluvia-cirujana",
+   "resumen": "Elena aguantó tres años el desprecio de su suegra Mercedes, que la echa de casa bajo la lluvia acusándola de robar un broche. Nadie sabía que la «florista» era una gran cirujana cardíaca, la única capaz de salvar a su hijo.",
+   "tags": [
+    "suegra",
+    "nuera",
+    "hospital",
+    "justicia",
+    "humillacion"
+   ],
+   "titulo": "Su suegra la echó bajo la lluvia… una semana después se arrodilló ante ella en el hospital",
+   "yt": "oDcSsZLPv8E",
+   "portada": "portadas-hd/suegra-echo-lluvia-cirujana.jpg",
+   "completa": true,
+   "foco": 55,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "oDcSsZLPv8E"
+    }
+   ]
+  },
+  {
+   "claves": "humillacion panadera pan directora banco justicia karma desprecio pobre rica venganza",
+   "id": "humillacion-panadera-directora-banco",
+   "resumen": "Humillan a la panadera tirándole el pan delante de todos, sin imaginar que la mujer que desprecian es la directora del banco y que la justicia les va a llegar en su propia cara.",
+   "tags": [
+    "humillacion",
+    "justicia",
+    "panadera",
+    "banco",
+    "venganza"
+   ],
+   "titulo": "Le tiraron el pan a la panadera… sin saber que era la directora del banco",
+   "yt": "BL4cNq0hQ4c",
+   "portada": "portadas-hd/humillacion-panadera-directora-banco.jpg",
+   "completa": true,
+   "foco": 62,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "BL4cNq0hQ4c"
+    }
+   ]
+  },
+  {
+   "claves": "amor cajera anciana perdida hijo millonario esposa suegra tienda bondad romance",
+   "id": "amor-cajera-anciana-millonario",
+   "resumen": "Una cajera humilde acompaña a casa a una anciana perdida sin pedir nada a cambio. Lo que no sabe es que la señora andaba buscando esposa para su hijo millonario… y ya la encontró.",
+   "tags": [
+    "amor",
+    "millonario",
+    "cajera",
+    "anciana",
+    "familia"
+   ],
+   "titulo": "La cajera acompañó a casa a una anciana perdida… y ella le buscaba esposa a su hijo millonario",
+   "yt": "_MU-DgUTgFk",
+   "portada": "portadas-hd/amor-cajera-anciana-millonario.jpg",
+   "completa": true,
+   "foco": 45,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "_MU-DgUTgFk"
+    }
+   ]
+  },
+  {
+   "claves": "pueblo terreno barato miseria helada campo superacion anciana tierra cosecha vida",
+   "id": "pueblo-terreno-helada",
+   "resumen": "En el pueblo se rieron de ella por comprar por una miseria el terreno que nadie quería. La noche de la gran helada, ese pedazo de tierra olvidado le cambió la vida para siempre.",
+   "tags": [
+    "pueblo",
+    "superacion",
+    "campo",
+    "helada",
+    "familia"
+   ],
+   "titulo": "Compró el terreno que nadie quería por una miseria… y la noche de la helada cambió su vida",
+   "yt": "VExu38X8Kwk",
+   "portada": "portadas-hd/pueblo-terreno-helada.jpg",
+   "completa": true,
+   "foco": 82,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "VExu38X8Kwk"
+    }
+   ]
+  },
+  {
+   "claves": "jefa empleada limpieza duena torre incognito humillacion oficina justicia karma empresa",
+   "id": "jefa-limpieza-duena-torre",
+   "resumen": "Renata entra de incógnito con uniforme de limpieza a la torre que construyó su padre: le patean la cubeta y la hacen limpiar zapatos de rodillas. La junta del lunes va a cambiarlo todo.",
+   "tags": [
+    "jefa",
+    "empleada",
+    "limpieza",
+    "justicia",
+    "empresa"
+   ],
+   "titulo": "La humillaron por ser la de limpieza… y era la dueña de la torre",
+   "yt": "ezuntS7fyZw",
+   "portada": "portadas-hd/jefa-limpieza-duena-torre.jpg",
+   "completa": true,
+   "foco": 74,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "ezuntS7fyZw"
+    }
+   ]
+  },
+  {
+   "claves": "madre hija pintura azul limpieza galeria cuadro obra pintora humillacion justicia dignidad",
+   "id": "madre-pintura-limpiadora-galeria",
+   "resumen": "Consuelo, la señora de la limpieza, dice en voz baja que el cuadro más caro de la galería está al revés y la dueña le vacía una lata de pintura azul encima. Una historia de dignidad y de amor de madre e hija.",
+   "tags": [
+    "madre",
+    "hija",
+    "limpieza",
+    "justicia",
+    "humillacion"
+   ],
+   "titulo": "Le echó pintura a la señora de limpieza por decir «está al revés»… sin saber que la obra era suya",
+   "yt": "UoDAW0t2pn8",
+   "portada": "portadas-hd/madre-pintura-limpiadora-galeria.jpg",
+   "completa": true,
+   "foco": 30,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "UoDAW0t2pn8"
+    }
+   ]
   }
  ]
 }
