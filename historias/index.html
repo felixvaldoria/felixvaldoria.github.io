@@ -284,6 +284,8 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
   <div class="hoja">
     <button class="cerrarP" id="cerrarPanel" aria-label="Cerrar">✕</button>
     <div id="cuentaContenido"></div>
+    <h3>📊 Visitas de NovelaYa</h3>
+    <div id="visitasNovelaYa"><span class="vacia">Cargando visitas…</span></div>
     <h3>▶ Seguir viendo</h3>
     <div class="listaPanel" id="seguirLista"></div>
     <h3>🔖 Mi lista</h3>
@@ -930,7 +932,31 @@ function aplicarAjustes(){
   document.querySelectorAll('.ver-completa').forEach(b=>b.textContent=en?'▶ Watch complete':'▶ Ver completa');
 }
 function guardarAjustes(){guardar('ny_ajustes',ajustes);aplicarAjustes();}
+/* Visitas en español: el panel de LibreCounter está en inglés, así que
+   mostramos los números aquí. Se intenta leer en vivo y, si el navegador
+   lo bloquea, se usa visitas.json, que se refresca en cada actualización. */
+async function cargarVisitas(){
+  const caja=$('#visitasNovelaYa');if(!caja)return;
+  let d=null;
+  try{const r=await fetch('https://librecounter.org/felixvaldoria.github.io/siteStats?days=30');if(r.ok)d=await r.json();}catch(e){}
+  if(!d){try{const r=await fetch('visitas.json',{cache:'no-store'});if(r.ok)d=await r.json();}catch(e){}}
+  if(!d){caja.innerHTML='<span class="vacia">Ahora mismo no se pudieron cargar las visitas. Prueba de nuevo en un rato.</span>';return;}
+  const hoyStr=new Date().toLocaleDateString('en-CA');
+  const hoy=(d.byDay||[]).filter(x=>String(x.day).startsWith(hoyStr)).reduce((s,x)=>s+x.value,0);
+  const novelas=(d.byPage&&d.byPage['/historias/'])||0;
+  const paises={CU:'🇨🇺 Cuba',US:'🇺🇸 Estados Unidos',VE:'🇻🇪 Venezuela',MX:'🇲🇽 México',ES:'🇪🇸 España',CO:'🇨🇴 Colombia',AR:'🇦🇷 Argentina',PE:'🇵🇪 Perú',CL:'🇨🇱 Chile',DO:'🇩🇴 Dominicana',PR:'🇵🇷 Puerto Rico',EC:'🇪🇨 Ecuador',GT:'🇬🇹 Guatemala',HN:'🇭🇳 Honduras',NI:'🇳🇮 Nicaragua',PA:'🇵🇦 Panamá',CR:'🇨🇷 Costa Rica',UY:'🇺🇾 Uruguay',PY:'🇵🇾 Paraguay',BO:'🇧🇴 Bolivia',BR:'🇧🇷 Brasil',CA:'🇨🇦 Canadá',IT:'🇮🇹 Italia',FR:'🇫🇷 Francia',DE:'🇩🇪 Alemania',GB:'🇬🇧 Reino Unido'};
+  const listaPaises=Object.entries(d.byCountry||{}).sort((a,b)=>b[1]-a[1])
+    .map(([c,n])=>(paises[c]||c)+': <b>'+n+'</b>').join(' · ');
+  caja.innerHTML='<div class="stats"><div><b>'+hoy+'</b><span>visitas hoy<br>(todo el sitio)</span></div>'
+    +'<div><b>'+novelas+'</b><span>visitas a NovelaYa<br>(últimos 30 días)</span></div>'
+    +'<div><b>'+(d.total||0)+'</b><span>total del sitio<br>(últimos 30 días)</span></div></div>'
+    +(listaPaises?'<p class="sub" style="margin-top:10px">De dónde entran: '+listaPaises+'</p>':'')
+    +'<p class="sub">Cuenta visitas, no personas: si alguien entra dos veces, cuenta dos. '
+    +'Los números se refrescan en cada actualización del día (8, 12, 17 y 22).'
+    +(d.actualizado?' Última vez: '+esc(d.actualizado)+'.':'')+'</p>';
+}
 function pintarPanel(){
+  cargarVisitas();
   const vistasN=Object.keys(vistas).filter(k=>!k.includes(':')).length;
   const gustanN=Object.values(gustos).filter(v=>v===1).length;
   $('#cuentaContenido').innerHTML=perfil
