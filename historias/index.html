@@ -160,6 +160,9 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
 </header>
 
 <main id="feed" aria-label="Historias, desliza hacia abajo para ver otra"></main>
+<div id="avisoPedido" style="display:none;position:fixed;top:132px;left:12px;right:12px;z-index:15;
+  background:#ff4d6d;color:#fff;border-radius:16px;padding:13px 15px;font-size:14.5px;
+  box-shadow:0 8px 28px rgba(0,0,0,.45)"></div>
 <div id="toast" role="status"></div>
 
 <div class="panel" id="panelCuenta" role="dialog" aria-label="Mi cuenta y ajustes">
@@ -202,7 +205,11 @@ body.claro .panel .filaAjuste{border-bottom-color:#e5e5e8}
     <div style="height:14px"></div>
     <button class="btnPrincipal" id="enviarPedido">Enviar mi pedido</button>
     <p class="sub" style="margin-top:12px">Al enviar se abre WhatsApp o compartir para que nos llegue.
-      Tu pedido también queda guardado en este teléfono.</p>
+      Tu pedido también queda guardado en este teléfono: cuando la historia entre al catálogo,
+      al abrir NovelaYa verás el aviso «Tu historia ya está».</p>
+    <button class="btnPrincipal" id="btnNotificaciones" style="background:#232326">🔔 Avisarme en este teléfono (opcional)</button>
+    <p class="sub" style="margin-top:10px">El aviso del navegador solo funciona si el teléfono lo permite;
+      en iPhone puede no llegar con la página cerrada. El aviso dentro de NovelaYa siempre aparece al entrar.</p>
     <h3>Mis pedidos</h3>
     <div class="listaPanel" id="misPedidos"></div>
   </div>
@@ -626,9 +633,41 @@ $('#enviarPedido').addEventListener('click',()=>{
   enviarPedido(p);
 });
 
+$('#btnNotificaciones').addEventListener('click',async()=>{
+  if(!('Notification' in window)){toast('Este teléfono no permite avisos del navegador');return;}
+  const p=await Notification.requestPermission();
+  toast(p==='granted'?'Avisos activados en este teléfono 🔔':'Sin permiso: te avisaremos dentro de NovelaYa');
+});
+function revisarPedidos(){
+  const pendientes=pedidos.filter(p=>!p.avisado);
+  for(const p of pendientes){
+    const palabras=normalizar(p.titulo).split(/\s+/).filter(w=>w.length>3);
+    if(!palabras.length)continue;
+    const h=historias.find(x=>{
+      const texto=normalizar(x.titulo+' '+(x.claves||''));
+      return palabras.filter(w=>texto.includes(w)).length>=Math.ceil(palabras.length*0.6);
+    });
+    if(!h)continue;
+    p.avisado=true;guardar('ny_pedidos',pedidos);
+    const aviso=$('#avisoPedido');
+    aviso.innerHTML='🎉 <b>Tu historia ya está:</b> '+esc(h.titulo)
+      +' <button id="verPedida" style="margin-left:8px;border:none;border-radius:999px;'
+      +'padding:7px 14px;font-weight:700;background:#fff;color:#000;cursor:pointer">Verla ▶</button>'
+      +' <button id="cerrarAviso" style="border:none;background:none;color:#fff;font-size:16px;cursor:pointer">✕</button>';
+    aviso.style.display='block';
+    $('#verPedida').addEventListener('click',()=>{aviso.style.display='none';abrir(h.id,0);});
+    $('#cerrarAviso').addEventListener('click',()=>aviso.style.display='none');
+    if('Notification' in window&&Notification.permission==='granted'){
+      try{new Notification('NovelaYa: tu historia ya está 🎉',{body:h.titulo});}catch(e){}
+    }
+    break;
+  }
+}
+
 fetch('historias.json?v=10').then(r=>r.json()).then(d=>{
   historias=d.historias;
   pintar();
+  revisarPedidos();
   const v=new URLSearchParams(location.search).get('ver');
   if(v&&historias.some(h=>h.id===v)){
     const el=document.querySelector('[data-reel="'+v+'"]');
