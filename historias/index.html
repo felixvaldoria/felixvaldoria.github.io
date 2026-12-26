@@ -399,10 +399,9 @@ function reel(h,idx,total){
     +'<div class="lateral">'
     +botonLateral('data-gusta',h.id,ICONOS.gusta,'Me gusta',gustos[h.id]===1)
     +botonLateral('data-nogusta',h.id,ICONOS.nogusta,'No',gustos[h.id]===-1)
-    +botonLateral('data-comentar',h.id,ICONOS.comentar,'Pedir',false)
     +botonLateral('data-guardar',h.id,ICONOS.guardar,'Guardar',miLista.includes(h.id))
     +botonLateral('data-sonido',h.id,sonido?ICONOS.sonidoSi:ICONOS.sonidoNo,'Sonido',false)
-    +botonLateral('data-compartir',h.id,ICONOS.compartir,'Compartir',false)
+    +botonLateral('data-compartir',h.id,ICONOS.compartir,'Compartir esta historia',false)
     +'</div>'
     +'</article>';
 }
@@ -538,7 +537,11 @@ function toast(msg){
 }
 async function compartir(id){
   const h=historias.find(x=>x.id===id);if(!h)return;
-  const url=location.origin+location.pathname+'?ver='+id;
+  /* Compartir es solo compartir esta historia: ningún panel de buscar o
+     pedir se mezcla. Esos viven únicamente en la lupa de arriba. */
+  document.querySelectorAll('.panel.abierto').forEach(p=>p.classList.remove('abierto'));
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  const url=location.origin+location.pathname+'?ver='+encodeURIComponent(id);
   const texto='Aquí está completa 👇 «'+h.titulo+'» — mírala gratis en NovelaYa, sin monedas:';
   if(navigator.share){
     try{await navigator.share({title:h.titulo,text:texto,url});return;}catch(e){if(e.name==='AbortError')return;}
@@ -550,7 +553,7 @@ document.addEventListener('click',e=>{
   const completa=e.target.closest('[data-completa]'),parte=e.target.closest('[data-parte]'),
         gusta=e.target.closest('[data-gusta]'),nogusta=e.target.closest('[data-nogusta]'),
         btnSonido=e.target.closest('[data-sonido]'),btnCompartir=e.target.closest('[data-compartir]'),
-        btnGuardar=e.target.closest('[data-guardar]'),btnComentar=e.target.closest('[data-comentar]');
+        btnGuardar=e.target.closest('[data-guardar]');
   if(completa){sonidoUI('toque');abrir(completa.dataset.completa,0);return;}
   if(parte){const[id,i]=parte.dataset.parte.split(':');abrir(id,+i);return;}
   if(gusta){
@@ -560,10 +563,6 @@ document.addEventListener('click',e=>{
     return;
   }
   if(nogusta){animarIcono(nogusta);sonidoUI('nogusta');votar(nogusta.dataset.nogusta,-1);return;}
-  if(btnComentar){
-    animarIcono(btnComentar);sonidoUI('comentar');
-    pintarPedidos();$('#panelPide').classList.add('abierto');return;
-  }
   if(btnGuardar){
     animarIcono(btnGuardar);sonidoUI('guardar');
     const id=btnGuardar.dataset.guardar;
@@ -811,8 +810,10 @@ fetch('historias.json?v=11').then(r=>r.json()).then(d=>{
   historias.forEach(h=>{if(!h.partes||!h.partes.length)h.partes=[{n:'Historia completa',t:0,yt:h.yt}];});
   pintar();
   revisarPedidos();
-  if(location.hash==='#buscar')$('#panelBuscar').classList.add('abierto');
   const v=new URLSearchParams(location.search).get('ver');
+  /* Un enlace compartido cae directo en la historia, nunca en el buscador */
+  if(location.hash==='#buscar'&&!v)$('#panelBuscar').classList.add('abierto');
+  if(v&&location.hash)history.replaceState(null,'',location.pathname+location.search);
   if(v&&historias.some(h=>h.id===v)){
     const el=document.querySelector('[data-reel="'+v+'"]');
     if(el)el.scrollIntoView();
