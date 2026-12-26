@@ -4703,7 +4703,6 @@
    "portada": "portadas-hd/fantasia-kairos-dragon.jpg",
    "completa": true,
    "foco": 68,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4729,7 +4728,6 @@
    "portada": "portadas-hd/ficcion-ia-control-2061.jpg",
    "completa": true,
    "foco": 65,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4754,7 +4752,6 @@
    "portada": "portadas-hd/matrimonio-contrato-un-ano.jpg",
    "completa": true,
    "foco": 50,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4779,7 +4776,6 @@
    "portada": "portadas-hd/suegra-echo-lluvia-cirujana.jpg",
    "completa": true,
    "foco": 55,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4804,7 +4800,6 @@
    "portada": "portadas-hd/humillacion-panadera-directora-banco.jpg",
    "completa": true,
    "foco": 62,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4829,7 +4824,6 @@
    "portada": "portadas-hd/amor-cajera-anciana-millonario.jpg",
    "completa": true,
    "foco": 45,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4854,7 +4848,6 @@
    "portada": "portadas-hd/pueblo-terreno-helada.jpg",
    "completa": true,
    "foco": 82,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4879,7 +4872,6 @@
    "portada": "portadas-hd/jefa-limpieza-duena-torre.jpg",
    "completa": true,
    "foco": 74,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
@@ -4904,12 +4896,236 @@
    "portada": "portadas-hd/madre-pintura-limpiadora-galeria.jpg",
    "completa": true,
    "foco": 30,
-   "nueva": true,
    "partes": [
     {
      "n": "Historia completa",
      "t": 0,
      "yt": "UoDAW0t2pn8"
+    }
+   ]
+  },
+  {
+   "claves": "robot novia ia androide baile escuela nerd amor futurista inteligencia artificial",
+   "id": "ficcion-nerd-novia-robot-baile",
+   "resumen": "Un adolescente tímido compra una robot con IA programada como pareja perfecta para no ir solo al baile de graduación. Comedia romántica futurista completa en español.",
+   "tags": [
+    "ficcion",
+    "robot",
+    "ia",
+    "amor",
+    "escuela"
+   ],
+   "titulo": "Compró una novia robot para llevarla al baile de la escuela",
+   "yt": "ae-nSkg4KoI",
+   "portada": "portadas-hd/ficcion-nerd-novia-robot-baile.jpg",
+   "completa": true,
+   "foco": 22,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "ae-nSkg4KoI"
+    }
+   ]
+  },
+  {
+   "claves": "esposa robot androide ia revivir amor tecnologia cyber bride futurista",
+   "id": "ficcion-esposa-robot-cyber-bride",
+   "resumen": "Tras la muerte de su esposa, un hombre encuentra un servicio que promete revivirla como androide. Amor, obsesión y robots fuera de control en esta película completa doblada al español.",
+   "tags": [
+    "ficcion",
+    "robot",
+    "ia",
+    "esposa",
+    "amor"
+   ],
+   "titulo": "Perdió a su esposa y la tecnología prometió traerla de vuelta",
+   "yt": "IzxXQY2jx2c",
+   "portada": "portadas-hd/ficcion-esposa-robot-cyber-bride.jpg",
+   "completa": true,
+   "foco": 50,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "IzxXQY2jx2c"
+    }
+   ]
+  },
+  {
+   "claves": "androide policia robot ia futuro 2045 detective inteligencia artificial",
+   "id": "ficcion-android-cop-policia-futuro",
+   "resumen": "Un detective veterano debe trabajar con un androide de última generación. Juntos descubren una conspiración que amenaza a humanos y máquinas. Película completa en español.",
+   "tags": [
+    "ficcion",
+    "androide",
+    "ia",
+    "policia",
+    "futuro"
+   ],
+   "titulo": "En 2045, su nuevo compañero policía es un androide con IA",
+   "yt": "7D5ITnozGaY",
+   "portada": "portadas-hd/ficcion-android-cop-policia-futuro.jpg",
+   "completa": true,
+   "foco": 78,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "7D5ITnozGaY"
+    }
+   ]
+  },
+  {
+   "claves": "androides robots ia rebelion guerra futuro maquinas inteligencia artificial",
+   "id": "ficcion-guerra-androides-futuro",
+   "resumen": "La humanidad libra su batalla final contra una legión de androides implacables tras la rebelión de la inteligencia artificial. Película completa en español latino.",
+   "tags": [
+    "ficcion",
+    "androides",
+    "ia",
+    "guerra",
+    "rebelion"
+   ],
+   "titulo": "La IA se rebeló y los androides declararon la guerra",
+   "yt": "uz0AdgqvjZw",
+   "portada": "portadas-hd/ficcion-guerra-androides-futuro.jpg",
+   "completa": true,
+   "foco": 50,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "uz0AdgqvjZw"
+    }
+   ]
+  },
+  {
+   "claves": "robot madre ia niña humanidad apocalipsis androide inteligencia artificial",
+   "id": "ficcion-robot-madre-ultima-humana",
+   "resumen": "Tras casi extinguirse la humanidad, un robot cría a una niña en una base remota. La llegada de otro humano la hace dudar de todo. Película completa en español latino.",
+   "tags": [
+    "ficcion",
+    "robot",
+    "ia",
+    "madre",
+    "apocalipsis"
+   ],
+   "titulo": "Un robot crió a la última niña de la humanidad",
+   "yt": "vmWPJTZIktA",
+   "portada": "portadas-hd/ficcion-robot-madre-ultima-humana.jpg",
+   "completa": true,
+   "foco": 50,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "vmWPJTZIktA"
+    }
+   ]
+  },
+  {
+   "claves": "robots combate ia militar guerra empresa robotica inteligencia artificial",
+   "id": "ficcion-robots-guerra-monstruos",
+   "resumen": "Una empresa de robótica cruza cualquier límite para ganar un contrato militar millonario y suelta robots con inteligencia letal. Película completa en español.",
+   "tags": [
+    "ficcion",
+    "robots",
+    "ia",
+    "guerra",
+    "militar"
+   ],
+   "titulo": "Crearon robots de combate para vender una guerra",
+   "yt": "ZMId-MuX0No",
+   "portada": "portadas-hd/ficcion-robots-guerra-monstruos.jpg",
+   "completa": true,
+   "foco": 50,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "ZMId-MuX0No"
+    }
+   ]
+  },
+  {
+   "claves": "humano vs ia inteligencia artificial robots futuro maquinas",
+   "id": "ficcion-humano-vs-ia",
+   "resumen": "¿Hasta dónde puede llegar la inteligencia artificial cuando deja de obedecer? Película futurista completa en español latino.",
+   "tags": [
+    "ficcion",
+    "ia",
+    "humano",
+    "futuro",
+    "robots"
+   ],
+   "titulo": "Humano contra inteligencia artificial",
+   "yt": "bVxveZhYAQ4",
+   "portada": "portadas-hd/ficcion-humano-vs-ia.jpg",
+   "completa": true,
+   "foco": 50,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "bVxveZhYAQ4"
+    }
+   ]
+  },
+  {
+   "claves": "ciborg humano artificial robot ia rebelion futuro inteligencia artificial",
+   "id": "ficcion-ciborg-humano-artificial",
+   "resumen": "Un cíborg diseñado como máquina de combate desafía su programación y huye de quienes lo crearon para conservar su humanidad. Película completa en español.",
+   "tags": [
+    "ficcion",
+    "ciborg",
+    "robot",
+    "ia",
+    "rebelion"
+   ],
+   "titulo": "Crearon un humano artificial y se rebeló contra sus creadores",
+   "yt": "2T70OXQ4jOw",
+   "portada": "portadas-hd/ficcion-ciborg-humano-artificial.jpg",
+   "completa": true,
+   "foco": 50,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "2T70OXQ4jOw"
+    }
+   ]
+  },
+  {
+   "claves": "androide ia espacio astronauta robot amor inteligencia artificial maquinas",
+   "id": "ficcion-androide-ascenso-maquinas",
+   "resumen": "En una misión espacial, un astronauta convive con una androide con IA que empieza a desarrollar emociones. Película completa en español latino.",
+   "tags": [
+    "ficcion",
+    "androide",
+    "ia",
+    "espacio",
+    "amor"
+   ],
+   "titulo": "Viajó al espacio con una androide que aprendió a sentir",
+   "yt": "QlKteJdGSkE",
+   "portada": "portadas-hd/ficcion-androide-ascenso-maquinas.jpg",
+   "completa": true,
+   "foco": 35,
+   "nueva": true,
+   "partes": [
+    {
+     "n": "Historia completa",
+     "t": 0,
+     "yt": "QlKteJdGSkE"
     }
    ]
   }
