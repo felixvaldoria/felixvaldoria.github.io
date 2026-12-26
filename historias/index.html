@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Historias completas en español — míralas como reels</title>
-<meta name="description" content="Historias de drama y fantasía completas en español, con todos sus capítulos en orden. Desliza como en Facebook, busca la tuya y mírala completa gratis.">
+<title>NovelaYa — Historias completas en español, gratis</title>
+<meta name="description" content="NovelaYa: historias de drama y fantasía completas en español, con todos sus capítulos en orden y sin monedas. Desliza como en Facebook, busca la tuya y mírala completa gratis.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Historias completas en español">
-<meta property="og:description" content="Aquí las historias están completas, con todos sus capítulos. Desliza, busca la tuya y mírala completa.">
+<meta property="og:title" content="NovelaYa — Historias completas, gratis">
+<meta property="og:description" content="Aquí las historias están completas, con todos sus capítulos y sin pagar monedas. Desliza, busca la tuya y mírala completa.">
 <meta property="og:url" content="https://felixvaldoria.github.io/historias/">
 <meta property="og:image" content="https://felixvaldoria.github.io/historias/portadas-hd/fantasia-estrella-navidad.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,9 +19,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .barra{position:fixed;top:0;left:0;right:0;z-index:10;padding:10px 14px 6px;
   background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
 .barra .fila1{display:flex;align-items:center;gap:8px}
-.barra h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.3px}
-.barra .teamo{margin-left:auto;font-size:11.5px;color:rgba(255,255,255,.65);white-space:nowrap}
-.barra .teamo .corazon{color:#ff4d6d}
+.barra h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:7px}
+.barra h1 .logo{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border-radius:8px;background:#ff4d6d;color:#fff;font-size:13px}
+.barra h1 .ya{color:#ff4d6d}
+.barra .promesa{margin-left:auto;background:rgba(255,255,255,.92);color:#000;font-size:11px;
+  font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(16px);z-index:30;
   background:rgba(20,20,20,.92);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;
   opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
@@ -90,8 +93,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 <body>
 <header class="barra">
   <div class="fila1">
-    <h1>Historias completas</h1>
-    <span class="teamo"><span class="corazon">❤</span> Yissy &amp; Félix · Te amo</span>
+    <h1><span class="logo">▶</span><span>Novela<span class="ya">Ya</span></span></h1>
+    <span class="promesa">✓ 100% completas · gratis</span>
   </div>
   <input id="buscador" type="search" placeholder="🔎 Busca tu historia… ej. mendigo millonario" aria-label="Buscar una historia">
   <div class="filtros" aria-label="Filtrar historias">
@@ -102,13 +105,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
     <span class="sep"></span>
     <button data-tema="">🎲 De todo</button>
     <button data-tema="fantasia">✨ Fantasía</button>
-    <button data-tema="amor">💘 Amor</button>
+    <button data-tema="millonario">💰 Millonario</button>
     <button data-tema="venganza">🔥 Venganza</button>
+    <button data-tema="amor">💘 Amor</button>
     <button data-tema="secreto">🤫 Secreto</button>
-    <button data-tema="familia">👨‍👩‍👧 Familia</button>
+    <button data-tema="epoca">👑 Época</button>
     <button data-tema="herencia">🏠 Herencia</button>
-    <button data-tema="suegra">😤 Suegra</button>
-    <button data-tema="mendigo">💰 Mendigo</button>
+    <button data-tema="familia">👨‍👩‍👧 Familia</button>
+    <button data-tema="mendigo">🥺 Mendigo</button>
   </div>
 </header>
 
@@ -212,7 +216,7 @@ function pintar(mantenerPosicion){
   lista.length=0;lista.push(...mezclada);
   feed.innerHTML=lista.length
     ? lista.map((h,i)=>reel(h,i,lista.length)).join('')
-    : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra, mi amor.</div>';
+    : '<div class="vacio">No encontré esa historia.<br>Prueba con otra palabra: mendigo, dragón, venganza…</div>';
   feed.scrollTop=pos;
   observarReels();
 }
@@ -321,7 +325,7 @@ function toast(msg){
 async function compartir(id){
   const h=historias.find(x=>x.id===id);if(!h)return;
   const url=location.origin+location.pathname+'?ver='+id;
-  const texto='Mira esta historia completa: '+h.titulo;
+  const texto='Mira esta historia completa y gratis en NovelaYa: '+h.titulo;
   if(navigator.share){
     try{await navigator.share({title:h.titulo,text:texto,url});return;}catch(e){if(e.name==='AbortError')return;}
   }
